@@ -3,9 +3,11 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using BluffHouse.Core;
 using BluffHouse.Game.Bootstrap;
 using BluffHouse.Net.Client;
+using BluffHouse.Net.Protocol;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +20,7 @@ namespace BluffHouse.UI.Screens
         private AppFlow? _flow;
         private TextMeshProUGUI? _targetRankLabel;
         private TextMeshProUGUI? _turnTimerLabel;
+        private TextMeshProUGUI? _seatsSummaryLabel;
         private TextMeshProUGUI? _lastPlayLabel;
         private TextMeshProUGUI? _selfStatusLabel;
         private TextMeshProUGUI? _eventBannerLabel;
@@ -29,6 +32,8 @@ namespace BluffHouse.UI.Screens
         private readonly TextMeshProUGUI?[] _cardLabels = new TextMeshProUGUI?[5];
         private readonly Image?[] _cardImages = new Image?[5];
         private readonly HashSet<int> _selectedCardIds = new HashSet<int>();
+        private readonly List<int> _staleSelectedBuffer = new List<int>(5);
+        private readonly StringBuilder _sb = new StringBuilder(128);
 
         /// <summary>绑定流程控制器并构建灰盒牌桌控件。</summary>
         public void Initialize(AppFlow flow)
@@ -36,18 +41,19 @@ namespace BluffHouse.UI.Screens
             _flow = flow;
             RectTransform root = GreyboxUiFactory.CreatePanel(transform, "TableBg", new Color(0.08f, 0.14f, 0.11f, 1f));
 
-            _selfStatusLabel = GreyboxUiFactory.CreateLabel(root, "SelfStatus", "SEAT 0 | ALIVE", 22f, TextAlignmentOptions.TopLeft, new Vector2(-420f, 290f), new Vector2(320f, 44f));
-            _targetRankLabel = GreyboxUiFactory.CreateLabel(root, "TargetRank", "TARGET: K", 52f, TextAlignmentOptions.Center, new Vector2(0f, 260f), new Vector2(460f, 70f));
-            _turnTimerLabel = GreyboxUiFactory.CreateLabel(root, "TurnTimer", "TURN 1 | 25s", 24f, TextAlignmentOptions.Center, new Vector2(0f, 195f), new Vector2(560f, 40f));
+            _selfStatusLabel = GreyboxUiFactory.CreateLabel(root, "SelfStatus", "YOU: SEAT 0 | ALIVE", 22f, TextAlignmentOptions.TopLeft, new Vector2(-420f, 300f), new Vector2(360f, 44f));
+            _targetRankLabel = GreyboxUiFactory.CreateLabel(root, "TargetRank", "TARGET: K", 52f, TextAlignmentOptions.Center, new Vector2(0f, 265f), new Vector2(460f, 70f));
+            _turnTimerLabel = GreyboxUiFactory.CreateLabel(root, "TurnTimer", "TURN 1 | 25s", 24f, TextAlignmentOptions.Center, new Vector2(0f, 200f), new Vector2(620f, 40f));
+            _seatsSummaryLabel = GreyboxUiFactory.CreateLabel(root, "SeatsSummary", "S0:5  |  S1:5  |  S2:5  |  S3:5", 20f, TextAlignmentOptions.Center, new Vector2(0f, 145f), new Vector2(960f, 38f));
 
-            _lastPlayLabel = GreyboxUiFactory.CreateLabel(root, "LastPlay", "LAST PLAY: 0", 30f, TextAlignmentOptions.Center, new Vector2(0f, 50f), new Vector2(540f, 60f));
-            _eventBannerLabel = GreyboxUiFactory.CreateLabel(root, "EventBanner", string.Empty, 22f, TextAlignmentOptions.Center, new Vector2(0f, -20f), new Vector2(760f, 48f));
+            _lastPlayLabel = GreyboxUiFactory.CreateLabel(root, "LastPlay", "LAST PLAY: NONE", 30f, TextAlignmentOptions.Center, new Vector2(0f, 60f), new Vector2(640f, 56f));
+            _eventBannerLabel = GreyboxUiFactory.CreateLabel(root, "EventBanner", string.Empty, 20f, TextAlignmentOptions.Center, new Vector2(0f, -10f), new Vector2(960f, 54f));
 
             for (int i = 0; i < 5; i++)
             {
                 int slotIndex = i;
                 float x = -280f + (i * 140f);
-                Button btn = GreyboxUiFactory.CreateButton(root, "Card_" + i, "--", new Vector2(x, -170f), new Vector2(120f, 150f), new Color(0.22f, 0.24f, 0.28f, 1f), () => ToggleSelectCard(slotIndex));
+                Button btn = GreyboxUiFactory.CreateButton(root, "Card_" + i, "--", new Vector2(x, -165f), new Vector2(120f, 150f), new Color(0.22f, 0.24f, 0.28f, 1f), () => ToggleSelectCard(slotIndex));
                 _cardButtons[i] = btn;
                 _cardImages[i] = btn.GetComponent<Image>();
                 _cardLabels[i] = btn.GetComponentInChildren<TextMeshProUGUI>();
@@ -64,17 +70,22 @@ namespace BluffHouse.UI.Screens
             if (_flow?.Client == null) return;
             ClientStateMirror state = _flow.Client.State;
             bool isMyTurn = state.Phase == MatchPhase.AwaitingPlay && state.ActiveSeat == state.MySeat;
+            PruneStaleSelection(state.MyHandIds);
 
             if (_targetRankLabel != null)
             {
                 _targetRankLabel.text = "TARGET: " + state.TargetRank.ToString().ToUpperInvariant();
             }
 
-            long remainSec = Math.Max(0L, (state.DeadlineMs - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) / 1000L);
+            long remainMs = Math.Max(0L, state.DeadlineMs - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+            long remainSec = (remainMs + 999L) / 1000L;
             if (_turnTimerLabel != null)
             {
-                _turnTimerLabel.text = string.Format(CultureInfo.InvariantCulture, "TURN #{0} | ACTIVE: SEAT {1} | {2}s", state.TurnSeq, state.ActiveSeat, remainSec);
+                string turnOwner = isMyTurn ? "YOUR TURN" : string.Format(CultureInfo.InvariantCulture, "SEAT {0}", state.ActiveSeat);
+                _turnTimerLabel.text = string.Format(CultureInfo.InvariantCulture, "TURN #{0} | {1} | {2}s", state.TurnSeq, turnOwner, remainSec);
             }
+
+            RefreshSeatsSummary(state);
 
             if (_lastPlayLabel != null)
             {
@@ -89,16 +100,87 @@ namespace BluffHouse.UI.Screens
                 _selfStatusLabel.text = string.Format(CultureInfo.InvariantCulture, "YOU: SEAT {0} | {1}", state.MySeat, alive);
             }
 
-            if (_eventBannerLabel != null && state.LastError.HasValue)
-            {
-                _eventBannerLabel.text = "ERR: " + state.LastError.Value.Message;
-            }
-
+            RefreshEventBanner(state);
             RefreshHandButtons(state, isMyTurn);
 
             if (_playBtn != null) _playBtn.interactable = isMyTurn && _selectedCardIds.Count > 0;
             if (_challengeBtn != null) _challengeBtn.interactable = isMyTurn && state.CanChallenge;
             if (_passBtn != null) _passBtn.interactable = isMyTurn && state.MyHandIds.Count == 0;
+        }
+
+        private void RefreshSeatsSummary(ClientStateMirror state)
+        {
+            if (_seatsSummaryLabel == null) return;
+            int count = Math.Min(4, Math.Max(state.PlayerCount, 0));
+            _sb.Clear();
+            for (int i = 0; i < count; i++)
+            {
+                if (i > 0) _sb.Append("   |   ");
+                if (i == state.ActiveSeat) _sb.Append("* ");
+                _sb.Append("S").Append(i);
+                if (i == state.MySeat) _sb.Append("(YOU)");
+                _sb.Append(':');
+                if (state.AliveFlags[i] == 1)
+                {
+                    _sb.Append(state.HandCounts[i]).Append(" cards");
+                }
+                else
+                {
+                    _sb.Append("OUT");
+                }
+            }
+
+            _seatsSummaryLabel.text = _sb.ToString();
+        }
+
+        private void RefreshEventBanner(ClientStateMirror state)
+        {
+            if (_eventBannerLabel == null) return;
+            if (state.LastError.HasValue)
+            {
+                _eventBannerLabel.text = "ERR: " + state.LastError.Value.Message;
+                return;
+            }
+
+            if (state.LastRoulette.HasValue && state.LastChallenge.HasValue)
+            {
+                ChallengeResolvedMsg cr = state.LastChallenge.Value;
+                RouletteResultMsg rr = state.LastRoulette.Value;
+                string verdict = cr.Lie ? "LIAR CAUGHT" : "HONEST PLAY";
+                string shot = rr.Survived ? "CLICK (SAFE)" : "BANG (ELIMINATED)";
+                _eventBannerLabel.text = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "S{0} challenged S{1}: {2} -> S{3} {4}",
+                    cr.Challenger, cr.Target, verdict, rr.Seat, shot);
+                return;
+            }
+
+            _eventBannerLabel.text = string.Empty;
+        }
+
+        private void PruneStaleSelection(IReadOnlyList<int> hand)
+        {
+            if (_selectedCardIds.Count == 0) return;
+            _staleSelectedBuffer.Clear();
+            foreach (int id in _selectedCardIds)
+            {
+                bool exists = false;
+                for (int i = 0; i < hand.Count; i++)
+                {
+                    if (hand[i] == id)
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+
+                if (!exists) _staleSelectedBuffer.Add(id);
+            }
+
+            for (int i = 0; i < _staleSelectedBuffer.Count; i++)
+            {
+                _selectedCardIds.Remove(_staleSelectedBuffer[i]);
+            }
         }
 
         private void RefreshHandButtons(ClientStateMirror state, bool isMyTurn)

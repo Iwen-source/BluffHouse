@@ -92,7 +92,8 @@ namespace BluffHouse.UI.Screens
 
         private void OnClickAddBot()
         {
-            _flow?.Server?.AddBotToLobby("Bot");
+            int nextIndex = _flow?.Server != null ? _flow.Server.Registry.OccupiedCount : 1;
+            _flow?.Server?.AddBotToLobby("Bot_" + nextIndex);
         }
 
         private void OnClickLeave()

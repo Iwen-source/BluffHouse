@@ -67,7 +67,7 @@ namespace FishNet.Component.Prediction
                 #if UNITY_6000_1_OR_NEWER
                 Velocity = rb.linearVelocity;
                 #else
-                Velocity = rb.velocity;
+                Velocity = rb.linearVelocity;
                 #endif
                 AngularVelocity = rb.angularVelocity;
                 IsKinematic = rb.isKinematic;
@@ -137,7 +137,7 @@ namespace FishNet.Component.Prediction
                 #if UNITY_6000_1_OR_NEWER
                 Velocity = rb.linearVelocity;
                 #else
-                Velocity = rb.velocity;
+                Velocity = rb.linearVelocity;
                 #endif
 
                 AngularVelocity = rb.angularVelocity;
@@ -389,7 +389,7 @@ namespace FishNet.Component.Prediction
                     #if UNITY_6000_1_OR_NEWER
                     rb.linearVelocity = data.Velocity;
                     #else
-                    rb.velocity = data.Velocity;
+                    rb.linearVelocity = data.Velocity;
                     #endif
                     rb.angularVelocity = data.AngularVelocity;
                 }
@@ -439,7 +439,7 @@ namespace FishNet.Component.Prediction
                     #if UNITY_6000_1_OR_NEWER
                     rb.linearVelocity = data.Velocity;
                     #else
-                    rb.velocity = data.Velocity;
+                    rb.linearVelocity = data.Velocity;
                     #endif
                     rb.angularVelocity = data.AngularVelocity;
                 }

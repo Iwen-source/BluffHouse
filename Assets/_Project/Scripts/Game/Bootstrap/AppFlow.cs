@@ -37,6 +37,7 @@ namespace BluffHouse.Game.Bootstrap
         private MatchClient? _client;
         private string _lastHostAddress = "127.0.0.1";
         private ushort _lastPort = DefaultPort;
+        private bool _pendingFillBots;
 
         /// <summary>当前所处界面状态。</summary>
         public AppScreenState CurrentScreen { get; private set; } = AppScreenState.MainMenu;
@@ -69,16 +70,16 @@ namespace BluffHouse.Game.Bootstrap
                 return false;
             }
 
-            if (fillWithAi)
-            {
-                _server.AddBotToLobby("Bot_Gambler");
-                _server.AddBotToLobby("Bot_Lady");
-                _server.AddBotToLobby("Bot_Elder");
-            }
-
+            _pendingFillBots = fillWithAi;
             _clientSession = new FishNetSession();
             _client = CreateBoundClient(_clientSession);
-            _client.Connect("127.0.0.1", port, nickname, 10001UL);
+            if (!_client.Connect("127.0.0.1", port, nickname, 10001UL))
+            {
+                OnNoticeKey?.Invoke("ui.error.host_failed");
+                ShutdownSessions();
+                return false;
+            }
+
             SetScreen(AppScreenState.Lobby);
             return true;
         }
@@ -152,7 +153,14 @@ namespace BluffHouse.Game.Bootstrap
 
         private void HandleClientMessage(INetMessage msg)
         {
-            if (msg is MatchStartMsg || msg is SnapshotMsg)
+            if (msg is HelloAckMsg ack && ack.Ok && _pendingFillBots && _server != null)
+            {
+                _pendingFillBots = false;
+                _server.AddBotToLobby("Bot_Gambler");
+                _server.AddBotToLobby("Bot_Lady");
+                _server.AddBotToLobby("Bot_Elder");
+            }
+            else if (msg is MatchStartMsg || msg is SnapshotMsg)
             {
                 if (_client != null && _client.State.Phase != MatchPhase.Ended && _client.State.Phase != MatchPhase.Lobby)
                 {
@@ -173,6 +181,7 @@ namespace BluffHouse.Game.Bootstrap
 
         private void ShutdownSessions()
         {
+            _pendingFillBots = false;
             if (_client != null)
             {
                 _client.State.OnStateChanged -= HandleClientMessage;

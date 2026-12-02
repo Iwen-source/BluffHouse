@@ -240,10 +240,24 @@ namespace BluffHouse.Net.Server
             _matchEventLog = new EventLog();
             _machine = new MatchStateMachine(config, names, matchSeed, _matchEventLog);
 
+            for (int i = 0; i < players.Count; i++)
+            {
+                SeatRegistration playerReg = players[i];
+                if (!playerReg.IsBot && playerReg.IsConnected && playerReg.ConnectionId >= 0 && playerReg.Seat != i)
+                {
+                    _dispatcher.SendTo(playerReg.ConnectionId, new HelloAckMsg(true, (byte)i, playerReg.ReconnectToken, "seat_remap"));
+                }
+            }
+
+            if (_nowMs <= 0)
+            {
+                _nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            }
+
             _dispatcher.Broadcast(new MatchStartMsg(_matchId, matchSeed, (byte)players.Count));
             int beforeCount = _matchEventLog.Count;
-            _machine.Start();
             _machine.Tick(_nowMs);
+            _machine.Start();
             _timer.Reset(_nowMs);
             DispatchNewLogEvents(beforeCount);
         }

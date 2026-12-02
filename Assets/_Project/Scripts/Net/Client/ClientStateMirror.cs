@@ -97,6 +97,9 @@ namespace BluffHouse.Net.Client
                     WinnerSeat = -1;
                     LastPlaySeat = -1;
                     LastPlayCount = 0;
+                    LastError = null;
+                    LastChallenge = null;
+                    LastRoulette = null;
                     for (int i = 0; i < 4; i++)
                     {
                         _aliveFlags[i] = i < start.PlayerCount ? (byte)1 : (byte)0;

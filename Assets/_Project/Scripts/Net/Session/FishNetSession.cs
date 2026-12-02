@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using BluffHouse.Net.Protocol;
 using FishNet.Transporting;
 using FishNet.Transporting.Tugboat;
@@ -15,6 +16,7 @@ namespace BluffHouse.Net.Session
         private readonly GameObject _ownerObject;
         private readonly bool _ownsObject;
         private readonly Transport _transport;
+        private readonly Action? _tugboatPollSocket;
         private readonly HashSet<int> _connectedClients = new HashSet<int>();
         private bool _disposed;
 
@@ -63,6 +65,7 @@ namespace BluffHouse.Net.Session
                 _ownsObject = true;
             }
 
+            _tugboatPollSocket = CreateTugboatPollDelegate(_transport);
             _transport.OnServerConnectionState += HandleServerState;
             _transport.OnClientConnectionState += HandleClientState;
             _transport.OnRemoteConnectionState += HandleRemoteState;
@@ -77,8 +80,17 @@ namespace BluffHouse.Net.Session
             _transport.SetPort(port);
             _transport.SetMaximumClients(8);
             bool started = _transport.StartConnection(true);
-            IsActive = started;
-            return started;
+            if (!started)
+            {
+                IsActive = false;
+                return false;
+            }
+
+            _tugboatPollSocket?.Invoke();
+            _transport.IterateIncoming(true);
+            LocalConnectionState state = _transport.GetConnectionState(true);
+            IsActive = state == LocalConnectionState.Started || state == LocalConnectionState.Starting;
+            return IsActive;
         }
 
         /// <summary>作为客户端连接到指定 IP 与端口。</summary>
@@ -89,6 +101,12 @@ namespace BluffHouse.Net.Session
             _transport.SetPort(port);
             bool started = _transport.StartConnection(false);
             IsActive = started;
+            if (started)
+            {
+                _tugboatPollSocket?.Invoke();
+                _transport.IterateIncoming(false);
+            }
+
             return started;
         }
 
@@ -150,12 +168,14 @@ namespace BluffHouse.Net.Session
             }
         }
 
-        /// <summary>每帧轮询驱动 FishNet 底层收发队列。</summary>
+        /// <summary>每帧轮询驱动 FishNet 底层套接字事件与收发队列。</summary>
         public void Poll(long nowMs)
         {
             if (!IsActive) return;
             bool asServer = IsHost;
+            _tugboatPollSocket?.Invoke();
             _transport.IterateIncoming(asServer);
+            if (!IsActive) return;
             _transport.IterateOutgoing(asServer);
         }
 
@@ -175,6 +195,16 @@ namespace BluffHouse.Net.Session
             {
                 UnityEngine.Object.Destroy(_ownerObject);
             }
+        }
+
+        private static Action? CreateTugboatPollDelegate(Transport transport)
+        {
+            if (!(transport is Tugboat tugboat)) return null;
+            MethodInfo? method = typeof(Tugboat).GetMethod(
+                "TimeManager_OnUpdate",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            if (method == null) return null;
+            return (Action)Delegate.CreateDelegate(typeof(Action), tugboat, method);
         }
 
         private void HandleServerState(ServerConnectionStateArgs args)
