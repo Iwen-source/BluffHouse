@@ -25,5 +25,11 @@ namespace BluffHouse.Core
 
         /// <summary>单轮最大绕桌圈数（默认 2）。</summary>
         public int MaxLaps { get; set; } = 2;
+
+        /// <summary>
+        /// 打空手牌后是否延后重置以允许下家先质疑该手牌（对应边界规则 R10）。
+        /// 默认为 false，保持打空手牌立即重置；开启后先由下家决定是否质疑，再结束本轮。
+        /// </summary>
+        public bool DeferResetOnEmptyHand { get; set; } = false;
     }
 }

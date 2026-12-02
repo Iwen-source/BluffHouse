@@ -8,9 +8,13 @@ namespace BluffHouse.Core
     /// <summary>吹牛牌局（Liars' Deck）权威对局状态机。纯 C# 实现，不依赖引擎与网络。</summary>
     public sealed class MatchStateMachine
     {
+        private enum CommandKind { None = 0, Play = 1, Challenge = 2, Pass = 3 }
+
         private readonly MatchConfig _config;
         private readonly DeterministicRng _rng;
         private readonly IEventSink _sink;
+        private readonly RouletteService _roulette;
+        private readonly RoundResolver _roundResolver;
         private readonly List<PlayerState> _players;
         private readonly List<Card> _tableCards;
         private readonly List<Card> _lastPlayCards;
@@ -20,11 +24,13 @@ namespace BluffHouse.Core
         private int _playsInRound;
         private long _nowUnixMs;
 
+        private int _lastCommittedTurnSeq = -1;
+        private int _lastCommittedSeat = -1;
+        private CommandKind _lastCommittedKind = CommandKind.None;
+        private int[]? _lastCommittedCardIds;
+        private CommandResult _lastCommittedResult;
+
         /// <summary>初始化吹牛牌局对局状态机。</summary>
-        /// <param name="config">规则配置参数。</param>
-        /// <param name="names">按座位顺序排列的玩家昵称数组。</param>
-        /// <param name="seed">确定性随机种子。</param>
-        /// <param name="sink">领域事件输出接收器。</param>
         public MatchStateMachine(MatchConfig config, string[] names, int seed, IEventSink sink)
         {
             RuleValidator.ValidateConstructorArgs(config, names, sink);
@@ -32,6 +38,8 @@ namespace BluffHouse.Core
             Seed = seed;
             _rng = new DeterministicRng(seed);
             _sink = sink;
+            _roulette = new RouletteService(config, _rng);
+            _roundResolver = new RoundResolver(config, _rng);
             _players = new List<PlayerState>(config.PlayerCount);
             _tableCards = new List<Card>(52);
             _lastPlayCards = new List<Card>(config.MaxCardsPerPlay);
@@ -77,6 +85,23 @@ namespace BluffHouse.Core
         /// <summary>当前桌面已打出但尚未回收的牌张数。</summary>
         public int TableCardCount => _tableCards.Count;
 
+        /// <summary>已缓存的全部轮盘结果历史（供断线重连后补播，对应 R12）。</summary>
+        public IReadOnlyList<RouletteResult> CachedRouletteResults => _roulette.History;
+
+        /// <summary>最近一次轮盘结果（无记录时为 null）。</summary>
+        public RouletteResult? LastRouletteResult => _roulette.Latest;
+
+        /// <summary>更新指定座位的在线连接状态（不影响权威结算照常执行）。</summary>
+        public void SetPlayerConnection(int seat, bool isConnected)
+        {
+            if (seat < 0 || seat >= _players.Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(seat), "座位号超出范围。");
+            }
+
+            _players[seat].SetConnected(isConnected);
+        }
+
         /// <summary>启动对局：洗牌、发起始手牌、抽取目标点数与首轮起始座位。</summary>
         public void Start()
         {
@@ -101,21 +126,27 @@ namespace BluffHouse.Core
                 Emit(new CardsDealt(player.Seat, new List<Card>(player.Hand)), batch);
             }
 
-            Rank targetRank = DrawNextTargetRank(null);
+            Rank targetRank = _roundResolver.DrawNextTargetRank(null);
             int startSeat = _rng.Next(_players.Count);
             _playsInRound = 0;
             _lastPlaySeat = -1;
             _lastPlayCards.Clear();
             _tableCards.Clear();
+            _lastCommittedTurnSeq = -1;
 
             Phase = MatchPhase.AwaitingPlay;
             CurrentTurn = new TurnContext(1, startSeat, targetRank, ComputeDeadline(), 1);
             Emit(new TurnStarted(CurrentTurn, targetRank), batch);
         }
 
-        /// <summary>提交出牌命令并推进状态机。</summary>
+        /// <summary>提交出牌命令并推进状态机（同一回合重复提交相同命令按 R07 幂等返回上次结果）。</summary>
         public CommandResult Submit(PlayCardsCommand cmd)
         {
+            if (TryGetIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Play, cmd.CardIds, out CommandResult cached))
+            {
+                return cached;
+            }
+
             ErrorCode err = RuleValidator.ValidatePlay(Phase, CurrentTurn, _config, _players, cmd);
             if (err != ErrorCode.None)
             {
@@ -136,26 +167,35 @@ namespace BluffHouse.Core
             _playsInRound++;
             Emit(new PlayAccepted(cmd.Seat, _lastPlayCards.Count, CurrentTurn.TargetRank, cmd.TurnSeq), batch);
 
-            int aliveCount = CountAlivePlayers();
+            int aliveCount = _roundResolver.CountAlivePlayers(_players);
             bool reachedMaxLaps = _config.MaxLaps > 0 && _playsInRound >= aliveCount * _config.MaxLaps;
-            if (player.Hand.Count == 0 || reachedMaxLaps)
+            bool immediateEmptyReset = player.Hand.Count == 0 && !_config.DeferResetOnEmptyHand;
+
+            if (immediateEmptyReset || reachedMaxLaps)
             {
                 ResetRound(cmd.Seat, batch);
             }
             else
             {
-                int nextSeat = FindNextAliveSeat(cmd.Seat);
+                int nextSeat = _roundResolver.FindNextAliveSeat(_players, cmd.Seat);
                 int nextLap = (_playsInRound / aliveCount) + 1;
                 CurrentTurn = new TurnContext(CurrentTurn.TurnSeq + 1, nextSeat, CurrentTurn.TargetRank, ComputeDeadline(), nextLap);
                 Emit(new TurnStarted(CurrentTurn, CurrentTurn.TargetRank), batch);
             }
 
-            return CommandResult.Success(batch);
+            CommandResult result = CommandResult.Success(batch);
+            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Play, cmd.CardIds, result);
+            return result;
         }
 
-        /// <summary>提交质疑命令，翻开上一手牌并执行俄罗斯轮盘结算。</summary>
+        /// <summary>提交质疑命令，翻开上一手牌并执行俄罗斯轮盘结算（支持 R07 幂等）。</summary>
         public CommandResult Submit(ChallengeCommand cmd)
         {
+            if (TryGetIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Challenge, null, out CommandResult cached))
+            {
+                return cached;
+            }
+
             ErrorCode err = RuleValidator.ValidateChallenge(Phase, CurrentTurn, _lastPlaySeat, _lastPlayCards.Count, cmd);
             if (err != ErrorCode.None)
             {
@@ -181,13 +221,32 @@ namespace BluffHouse.Core
             Emit(new ChallengeResolved(cmd.Seat, targetSeat, revealed, lieDetected, loserSeat), batch);
 
             Phase = MatchPhase.Roulette;
-            ResolveRoulette(loserSeat, cmd.Seat, batch);
-            return CommandResult.Success(batch);
+            _roulette.SpinAndApply(loserSeat, _players, _deck, e => Emit(e, batch));
+
+            if (_roundResolver.CountAlivePlayers(_players) <= 1)
+            {
+                RecycleTableCards();
+                Phase = MatchPhase.Ended;
+                Emit(new MatchEnded(_roundResolver.FindFirstAliveSeat(_players)), batch);
+            }
+            else
+            {
+                ResetRound(cmd.Seat, batch);
+            }
+
+            CommandResult result = CommandResult.Success(batch);
+            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Challenge, null, result);
+            return result;
         }
 
-        /// <summary>提交过牌命令（仅当手牌为空且当前轮到该玩家时合法）。</summary>
+        /// <summary>提交过牌命令（仅当手牌为空且当前轮到该玩家时合法，支持 R07 幂等）。</summary>
         public CommandResult Submit(PassCommand cmd)
         {
+            if (TryGetIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Pass, null, out CommandResult cached))
+            {
+                return cached;
+            }
+
             ErrorCode err = RuleValidator.ValidatePass(Phase, CurrentTurn, _players, cmd);
             if (err != ErrorCode.None)
             {
@@ -196,11 +255,13 @@ namespace BluffHouse.Core
 
             List<DomainEvent> batch = new List<DomainEvent>(12);
             ResetRound(cmd.Seat, batch);
-            return CommandResult.Success(batch);
+
+            CommandResult result = CommandResult.Success(batch);
+            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Pass, null, result);
+            return result;
         }
 
         /// <summary>推进状态机时钟；若当前回合已超时，自动通过 Submit 执行最小合法动作。</summary>
-        /// <param name="nowUnixMs">当前 Unix 毫秒时间戳。</param>
         public void Tick(long nowUnixMs)
         {
             _nowUnixMs = nowUnixMs;
@@ -229,36 +290,6 @@ namespace BluffHouse.Core
             Submit(new PlayCardsCommand(CurrentTurn.TurnSeq, player.Seat, new[] { chosenCardId }));
         }
 
-        private void ResolveRoulette(int loserSeat, int actorSeat, List<DomainEvent> batch)
-        {
-            int chamberIndex = _rng.Next(_config.Chambers);
-            bool survived = chamberIndex >= _config.Bullets;
-            Emit(new RouletteResult(loserSeat, survived, chamberIndex, _config.Chambers), batch);
-
-            if (!survived)
-            {
-                PlayerState loser = _players[loserSeat];
-                loser.Eliminate();
-                List<Card> discarded = loser.ClearHand();
-                if (discarded.Count > 0 && _deck != null)
-                {
-                    _deck.Discard(discarded);
-                }
-
-                Emit(new PlayerEliminated(loserSeat), batch);
-            }
-
-            if (CountAlivePlayers() <= 1)
-            {
-                RecycleTableCards();
-                Phase = MatchPhase.Ended;
-                Emit(new MatchEnded(FindFirstAliveSeat()), batch);
-                return;
-            }
-
-            ResetRound(actorSeat, batch);
-        }
-
         private void ResetRound(int lastActorSeat, List<DomainEvent> batch)
         {
             Phase = MatchPhase.RoundReset;
@@ -269,24 +300,9 @@ namespace BluffHouse.Core
                 throw new InvalidOperationException("牌堆尚未初始化。");
             }
 
-            for (int i = 0; i < _players.Count; i++)
-            {
-                PlayerState player = _players[i];
-                if (!player.IsAlive)
-                {
-                    continue;
-                }
-
-                while (player.Hand.Count < _config.StartingHand)
-                {
-                    player.AddCard(_deck.Draw());
-                }
-
-                Emit(new CardsDealt(player.Seat, new List<Card>(player.Hand)), batch);
-            }
-
-            Rank nextRank = DrawNextTargetRank(CurrentTurn.TargetRank);
-            int startSeat = FindNextAliveSeat(lastActorSeat);
+            _roundResolver.RefillAliveHands(_players, _deck, e => Emit(e, batch));
+            Rank nextRank = _roundResolver.DrawNextTargetRank(CurrentTurn.TargetRank);
+            int startSeat = _roundResolver.FindNextAliveSeat(_players, lastActorSeat);
             Emit(new RoundReset(nextRank, startSeat), batch);
 
             Phase = MatchPhase.AwaitingPlay;
@@ -306,58 +322,57 @@ namespace BluffHouse.Core
             _lastPlaySeat = -1;
         }
 
-        private Rank DrawNextTargetRank(Rank? previousRank)
+        private bool TryGetIdempotentResult(
+            int turnSeq,
+            int seat,
+            CommandKind kind,
+            int[]? cardIds,
+            out CommandResult result)
         {
-            if (!previousRank.HasValue)
+            if (_lastCommittedTurnSeq >= 0 &&
+                turnSeq == _lastCommittedTurnSeq &&
+                seat == _lastCommittedSeat &&
+                kind == _lastCommittedKind &&
+                AreSameIds(_lastCommittedCardIds, cardIds))
             {
-                return (Rank)(_rng.Next(13) + 1);
+                result = _lastCommittedResult;
+                return true;
             }
 
-            int prevValue = (int)previousRank.Value;
-            int offset = _rng.Next(12) + 1;
-            return (Rank)(((prevValue - 1 + offset) % 13) + 1);
+            result = default(CommandResult);
+            return false;
         }
 
-        private int FindNextAliveSeat(int fromSeat)
+        private void RecordCommitted(int turnSeq, int seat, CommandKind kind, int[]? cardIds, CommandResult result)
         {
-            int count = _players.Count;
-            for (int step = 1; step <= count; step++)
+            _lastCommittedTurnSeq = turnSeq;
+            _lastCommittedSeat = seat;
+            _lastCommittedKind = kind;
+            _lastCommittedCardIds = cardIds != null ? (int[])cardIds.Clone() : null;
+            _lastCommittedResult = result;
+        }
+
+        private static bool AreSameIds(int[]? left, int[]? right)
+        {
+            if (left == null && right == null)
             {
-                int candidate = (fromSeat + step) % count;
-                if (_players[candidate].IsAlive)
+                return true;
+            }
+
+            if (left == null || right == null || left.Length != right.Length)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < left.Length; i++)
+            {
+                if (left[i] != right[i])
                 {
-                    return candidate;
+                    return false;
                 }
             }
 
-            return fromSeat;
-        }
-
-        private int FindFirstAliveSeat()
-        {
-            for (int i = 0; i < _players.Count; i++)
-            {
-                if (_players[i].IsAlive)
-                {
-                    return i;
-                }
-            }
-
-            return -1;
-        }
-
-        private int CountAlivePlayers()
-        {
-            int alive = 0;
-            for (int i = 0; i < _players.Count; i++)
-            {
-                if (_players[i].IsAlive)
-                {
-                    alive++;
-                }
-            }
-
-            return alive;
+            return true;
         }
 
         private long ComputeDeadline()

@@ -187,4 +187,29 @@ namespace BluffHouse.Core
             WinnerSeat = winnerSeat;
         }
     }
+
+    /// <summary>AI 决策诊断事件（通过 IEventSink 输出，不直接写控制台日志）。</summary>
+    public sealed class AiDecided : DomainEvent
+    {
+        /// <summary>AI 所在座位号。</summary>
+        public int Seat { get; }
+
+        /// <summary>大脑名称。</summary>
+        public string BrainName { get; }
+
+        /// <summary>选择的动作名称。</summary>
+        public string Action { get; }
+
+        /// <summary>简短可解释决策理由。</summary>
+        public string Reason { get; }
+
+        /// <summary>初始化 AI 决策事件。</summary>
+        public AiDecided(int seat, string brainName, string action, string reason)
+        {
+            Seat = seat;
+            BrainName = brainName ?? string.Empty;
+            Action = action ?? string.Empty;
+            Reason = reason ?? string.Empty;
+        }
+    }
 }
