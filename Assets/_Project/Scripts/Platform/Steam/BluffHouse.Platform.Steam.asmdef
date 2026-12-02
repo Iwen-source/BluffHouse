@@ -1,0 +1,20 @@
+{
+    "name": "BluffHouse.Platform.Steam",
+    "rootNamespace": "BluffHouse.Platform.Steam",
+    "references": [
+        "BluffHouse.Core",
+        "BluffHouse.Net",
+        "BluffHouse.Game",
+        "FishNet.Runtime",
+        "com.rlabrecque.steamworks.net"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

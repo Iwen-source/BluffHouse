@@ -122,6 +122,17 @@ namespace BluffHouse.Tests.PlayMode
             using MatchClient remoteClient = new MatchClient(remoteSession);
 
             Assert.IsTrue(hostClient.Connect("127.0.0.1", port, "Alice", 2001UL));
+            long hostWait = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            while (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - hostWait < 4000L)
+            {
+                long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                server.Poll(now);
+                hostClient.Poll(now);
+                if (hostClient.State.IsJoined) break;
+                yield return null;
+            }
+
+            Assert.IsTrue(hostClient.State.IsJoined, "Alice 应先连入成为房主");
             Assert.IsTrue(remoteClient.Connect("127.0.0.1", port, "Bob", 2002UL));
 
             long waitStart = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();

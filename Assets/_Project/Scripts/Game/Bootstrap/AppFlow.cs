@@ -14,13 +14,10 @@ namespace BluffHouse.Game.Bootstrap
     {
         /// <summary>主菜单界面。</summary>
         MainMenu = 0,
-
         /// <summary>联机大厅界面。</summary>
         Lobby = 1,
-
         /// <summary>牌桌对局界面。</summary>
         Table = 2,
-
         /// <summary>对局结算界面。</summary>
         Result = 3
     }
@@ -42,6 +39,39 @@ namespace BluffHouse.Game.Bootstrap
         /// <summary>当前所处界面状态。</summary>
         public AppScreenState CurrentScreen { get; private set; } = AppScreenState.MainMenu;
 
+        /// <summary>当前是否处于平台联机模式（如 Steam P2P；false 表示直连回落模式）。</summary>
+        public bool IsPlatformLobbyMode { get; private set; }
+
+        /// <summary>当前运行模式对应的本地化提示键。</summary>
+        public string PlatformModeNoticeKey { get; private set; } = "ui.mode.direct_ip";
+
+        /// <summary>本机平台账号 ID（无平台时默认为 0）。</summary>
+        public ulong LocalAccountId { get; set; }
+
+        /// <summary>平台提供的默认昵称（可选）。</summary>
+        public string DefaultNickname { get; set; } = string.Empty;
+
+        /// <summary>自定义 Host 会话工厂（未设置时默认创建 Tugboat UDP 会话）。</summary>
+        public Func<INetworkSession>? HostSessionFactory { get; set; }
+
+        /// <summary>自定义 Client 会话工厂（未设置时默认创建 Tugboat UDP 会话）。</summary>
+        public Func<INetworkSession>? ClientSessionFactory { get; set; }
+
+        /// <summary>平台建房拦截回调（如先建 Steam Lobby 再启动会话；返回 true 表示已接管）。</summary>
+        public Func<string, ushort, bool, bool>? PlatformHostInterceptor { get; set; }
+
+        /// <summary>平台好友邀请触发回调。</summary>
+        public Action? PlatformInviteHandler { get; set; }
+
+        /// <summary>离开房间时的平台清理回调。</summary>
+        public Action? PlatformLeaveHandler { get; set; }
+
+        /// <summary>对局开始/结束时的平台状态同步回调。</summary>
+        public Action<bool>? PlatformMatchStateHandler { get; set; }
+
+        /// <summary>客户端准备状态变化时的平台同步回调。</summary>
+        public Action<bool>? PlatformReadyHandler { get; set; }
+
         /// <summary>当前权威服务端实例（仅房主非空）。</summary>
         public MatchServer? Server => _server;
 
@@ -54,14 +84,47 @@ namespace BluffHouse.Game.Bootstrap
         /// <summary>状态提示文本键通知事件。</summary>
         public event Action<string>? OnNoticeKey;
 
+        /// <summary>设置当前联机平台模式与提示键。</summary>
+        public void SetPlatformMode(bool isPlatformLobbyMode, string noticeKey)
+        {
+            IsPlatformLobbyMode = isPlatformLobbyMode;
+            PlatformModeNoticeKey = string.IsNullOrEmpty(noticeKey) ? "ui.mode.direct_ip" : noticeKey;
+            OnNoticeKey?.Invoke(PlatformModeNoticeKey);
+        }
+
+        /// <summary>向界面推送一条本地化状态提示键。</summary>
+        public void NotifyNoticeKey(string noticeKey)
+        {
+            if (!string.IsNullOrEmpty(noticeKey))
+            {
+                OnNoticeKey?.Invoke(noticeKey);
+            }
+        }
+
         /// <summary>以房主身份开房并接入本机客户端（可选自动补齐 3 个 AI 方便单机试玩）。</summary>
         public bool HostRoom(string nickname, ushort port = DefaultPort, bool fillWithAi = false)
         {
+            if (!fillWithAi && PlatformHostInterceptor != null && PlatformHostInterceptor(nickname, port, false))
+            {
+                return true;
+            }
+
+            return StartHostedSession("127.0.0.1", nickname, port, fillWithAi, usePlatformFactory: false);
+        }
+
+        /// <summary>直接启动权威服务端与本机客户端会话（供直连模式或平台大厅建房完成后调用）。</summary>
+        public bool StartHostedSession(
+            string localConnectAddress,
+            string nickname,
+            ushort port,
+            bool fillWithAi,
+            bool usePlatformFactory)
+        {
             ShutdownSessions();
-            _lastHostAddress = "127.0.0.1";
+            _lastHostAddress = string.IsNullOrWhiteSpace(localConnectAddress) ? "127.0.0.1" : localConnectAddress.Trim();
             _lastPort = port;
 
-            _hostSession = new FishNetSession();
+            _hostSession = usePlatformFactory && HostSessionFactory != null ? HostSessionFactory() : new FishNetSession();
             _server = new MatchServer(_hostSession);
             if (!_server.Start(port))
             {
@@ -71,9 +134,10 @@ namespace BluffHouse.Game.Bootstrap
             }
 
             _pendingFillBots = fillWithAi;
-            _clientSession = new FishNetSession();
+            _clientSession = usePlatformFactory && ClientSessionFactory != null ? ClientSessionFactory() : new FishNetSession();
             _client = CreateBoundClient(_clientSession);
-            if (!_client.Connect("127.0.0.1", port, nickname, 10001UL))
+            ulong accountId = LocalAccountId != 0UL ? LocalAccountId : 10001UL;
+            if (!_client.Connect(_lastHostAddress, port, nickname, accountId))
             {
                 OnNoticeKey?.Invoke("ui.error.host_failed");
                 ShutdownSessions();
@@ -84,16 +148,22 @@ namespace BluffHouse.Game.Bootstrap
             return true;
         }
 
-        /// <summary>以客户端身份直连指定 IP 与端口加入房间。</summary>
+        /// <summary>以客户端身份直连指定 IP/地址与端口加入房间。</summary>
         public bool JoinRoom(string address, ushort port, string nickname)
+        {
+            return JoinRoomWithSession(address, port, nickname, usePlatformFactory: false);
+        }
+
+        /// <summary>以客户端身份通过指定工厂（直连或平台 P2P）连接目标房主。</summary>
+        public bool JoinRoomWithSession(string address, ushort port, string nickname, bool usePlatformFactory)
         {
             ShutdownSessions();
             _lastHostAddress = string.IsNullOrWhiteSpace(address) ? "127.0.0.1" : address.Trim();
             _lastPort = port;
 
-            _clientSession = new FishNetSession();
+            _clientSession = usePlatformFactory && ClientSessionFactory != null ? ClientSessionFactory() : new FishNetSession();
             _client = CreateBoundClient(_clientSession);
-            if (!_client.Connect(_lastHostAddress, _lastPort, nickname, 0UL))
+            if (!_client.Connect(_lastHostAddress, _lastPort, nickname, LocalAccountId))
             {
                 OnNoticeKey?.Invoke("ui.error.join_failed");
                 ShutdownSessions();
@@ -102,6 +172,18 @@ namespace BluffHouse.Game.Bootstrap
 
             SetScreen(AppScreenState.Lobby);
             return true;
+        }
+
+        /// <summary>触发平台好友邀请窗口（仅平台联机模式有效）。</summary>
+        public void RequestInviteFriend()
+        {
+            PlatformInviteHandler?.Invoke();
+        }
+
+        /// <summary>通知平台同步本地准备状态。</summary>
+        public void NotifyReadyChanged(bool ready)
+        {
+            PlatformReadyHandler?.Invoke(ready);
         }
 
         /// <summary>尝试使用当前保存的令牌重连最近房间。</summary>
@@ -115,6 +197,7 @@ namespace BluffHouse.Game.Bootstrap
         public void LeaveToMenu()
         {
             ShutdownSessions();
+            PlatformLeaveHandler?.Invoke();
             SetScreen(AppScreenState.MainMenu);
         }
 
@@ -127,6 +210,7 @@ namespace BluffHouse.Game.Bootstrap
                 return;
             }
 
+            PlatformMatchStateHandler?.Invoke(false);
             SetScreen(AppScreenState.Lobby);
         }
 
@@ -164,6 +248,7 @@ namespace BluffHouse.Game.Bootstrap
             {
                 if (_client != null && _client.State.Phase != MatchPhase.Ended && _client.State.Phase != MatchPhase.Lobby)
                 {
+                    if (msg is MatchStartMsg) PlatformMatchStateHandler?.Invoke(true);
                     SetScreen(AppScreenState.Table);
                 }
             }

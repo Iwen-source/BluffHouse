@@ -23,13 +23,21 @@ namespace BluffHouse.UI.Screens
             { "ui.lobby.unready", "CANCEL_READY" },
             { "ui.lobby.start", "START_MATCH" },
             { "ui.lobby.add_bot", "ADD_AI" },
+            { "ui.lobby.invite", "INVITE_FRIEND" },
             { "ui.lobby.leave", "LEAVE" },
             { "ui.table.play", "PLAY_SELECTED" },
             { "ui.table.challenge", "LIAR!" },
             { "ui.table.pass", "PASS" },
             { "ui.result.title", "MATCH_RESULT" },
             { "ui.result.again", "PLAY_AGAIN" },
-            { "ui.result.lobby", "BACK_TO_LOBBY" }
+            { "ui.result.lobby", "BACK_TO_LOBBY" },
+            { "ui.mode.direct_ip", "DIRECT_IP_MODE (127.0.0.1:7777)" },
+            { "ui.mode.steam", "STEAM_P2P_MODE" },
+            { "ui.steam.room_full", "ROOM_FULL" },
+            { "ui.steam.match_in_progress", "MATCH_IN_PROGRESS" },
+            { "ui.steam.host_left", "HOST_LEFT" },
+            { "ui.steam.create_failed", "STEAM_CREATE_FAILED" },
+            { "ui.steam.join_failed", "STEAM_JOIN_FAILED" }
         };
 
         /// <summary>按本地化键获取显示文本（M5 接入 Unity Localization 表后替换实现）。</summary>

@@ -7,7 +7,8 @@
         "BluffHouse.Core",
         "BluffHouse.Net",
         "BluffHouse.Game",
-        "BluffHouse.UI"
+        "BluffHouse.UI",
+        "BluffHouse.Platform.Steam"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

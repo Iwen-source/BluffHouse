@@ -20,3 +20,10 @@
 - 遗留问题：实机多开（编辑器 + Build 127.0.0.1:7777）人工联机体验待用户本机打开 `Boot.unity` 实测。
 - 下一步：按需进入 M3（Steamworks.NET 20.2.0+、Steam Lobby、SteamNetworkingSockets SDR 中继与无 Steam 回落直连），或先进入 M4（3D 酒吧包间、第一人称坐姿、3D 手牌与轮盘演出、音频与 UI 精修）。
 - 改动文件：`Assets/ThirdParty/FishNet/**`, `Assets/_Project/Scripts/{Net,Game,UI}/**`, `Assets/_Project/Tests/PlayMode/**`, `Assets/_Project/Scenes/Boot.unity`, `Assets/_Project/Tools/SimRunner/GreyboxSceneBuilder.cs`, `docs/STATE.md`。
+
+## M3（自动化已验收，待双机人工验收后打 tag `m3-done`）
+- 完成内容：引入官方 `Steamworks.NET 2025.165.0`（SDK 1.65）至 `Assets/ThirdParty/Steamworks.NET/`；交付独立平台程序集 `BluffHouse.Platform.Steam`（`SteamConfig`、`SteamLobbyMember`、`SteamService`、`SteamPresence`、`SteamLobbyService`、`SteamInviteHandler`、`SteamSocketDriver`、`SteamTransport`、`SteamFlowBridge`）；集成 `AppFlow`/`GameBootstrap`/主菜单与大厅 UI 的 Steam P2P 接管与无 Steam 自动回落直连模式；`Core/`、`MatchServer.cs`、`ClientStateMirror.cs` 及既有 4 个业务 asmdef 零改动。
+- 验收结果：编译 `Assets/_Project` 0 error / 0 warning；全项目 `.cs` 单文件均 ≤ 400 行；无硬编码 AppID（`480`）；EditMode 全量 `47/47 Passed`（含 `Steam_LobbyKeys_AreStable` 等 3 条新增）；PlayMode 全量 `9/9 Passed`（M2 6 条 + 真 Tugboat UDP 2 条 + `Steam_Transport_FallsBack_WhenUnavailable` 1 条）。
+- 待人工实机验收项（`docs/13-P3-Steam接入.md` §5.2）：① 两台机器 Steam 好友邀请进房 ② 不同网络（手机热点）SDR 中继连通 ③ 4 人满员拒绝第 5 人 ④ 对局中断网 10s 自动重连 ⑤ 房主关游戏全员回主菜单 ⑥ 不开 Steam 启动回落直连模式。
+- 下一步：完成上述双机 Steam 人工验收后打 `m3-done`，或直接推进 M4（3D 酒吧场景、第一人称牌桌与轮盘演出、音效与 UI 精修）。
+- 改动文件：`Assets/ThirdParty/Steamworks.NET/**`, `Assets/_Project/Scripts/Platform/Steam/**`, `Assets/_Project/Scripts/Game/Bootstrap/{AppFlow,GameBootstrap}.cs`, `Assets/_Project/Scripts/UI/Screens/{GreyboxUiFactory,MainMenuScreen,LobbyScreen}.cs`, `Assets/_Project/Tests/{EditMode/SteamLobbyKeyTests,PlayMode/SteamFallbackTests,PlayMode/FishNetUdpTests}.cs`, `docs/STATE.md`。
