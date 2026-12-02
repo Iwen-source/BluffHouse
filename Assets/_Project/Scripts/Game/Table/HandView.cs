@@ -1,0 +1,279 @@
+#nullable enable
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using BluffHouse.Game.Audio;
+using UnityEngine;
+
+namespace BluffHouse.Game.Table
+{
+    /// <summary>第一人称 3D 扇形手牌与桌面弃牌堆管理器（间距 0.085m，扇角 -12°..+12°，悬停上浮 12mm）。</summary>
+    public sealed class HandView : MonoBehaviour
+    {
+        /// <summary>手牌横向间距（米）。</summary>
+        public const float CardSpacing = 0.085f;
+        /// <summary>扇形半张角（度，-12°..+12°）。</summary>
+        public const float FanHalfAngle = 12f;
+        /// <summary>悬停上浮高度（12mm）。</summary>
+        public const float HoverLiftMeters = 0.012f;
+        /// <summary>选中额外上浮高度（24mm）。</summary>
+        public const float SelectedLiftMeters = 0.024f;
+        /// <summary>选牌动画时长（0.12s）。</summary>
+        public const float SelectAnimDuration = 0.12f;
+
+        [SerializeField] private Transform? _handAnchor;
+        [SerializeField] private Transform? _deckOrigin;
+        [SerializeField] private Transform? _tablePileAnchor;
+        [SerializeField] private Material? _sharedCardMaterial;
+
+        private readonly List<CardView> _handCards = new List<CardView>(5);
+        private readonly List<CardView> _tableCards = new List<CardView>(16);
+        private readonly HashSet<int> _selectedCardIds = new HashSet<int>();
+
+        private int _hoveredCardId = -1;
+        private bool _interactionLocked;
+
+        /// <summary>当前已选中的牌 Id 只读集合。</summary>
+        public IReadOnlyCollection<int> SelectedCardIds => _selectedCardIds;
+
+        /// <summary>选中集合变更通知事件。</summary>
+        public event Action? OnSelectionChanged;
+
+        /// <summary>显式配置锚点与共享图集材质（供场景构建器与测试使用）。</summary>
+        public void Configure(Transform handAnchor, Transform deckOrigin, Transform tablePileAnchor, Material sharedCardMaterial)
+        {
+            _handAnchor = handAnchor;
+            _deckOrigin = deckOrigin;
+            _tablePileAnchor = tablePileAnchor;
+            _sharedCardMaterial = sharedCardMaterial;
+        }
+
+        /// <summary>锁定或解锁 3D 手牌点击/悬停交互（动画演出期间锁输入）。</summary>
+        public void SetInteractionLocked(bool locked) => _interactionLocked = locked;
+
+        /// <summary>清空当前选中手牌并复位高度。</summary>
+        public void ClearSelection()
+        {
+            if (_selectedCardIds.Count == 0) return;
+            _selectedCardIds.Clear();
+            RelayoutHand(SelectAnimDuration);
+            OnSelectionChanged?.Invoke();
+        }
+
+        /// <summary>切换指定牌 Id 的选中状态（最多选 3 张，选牌动画 0.12s）。</summary>
+        public void ToggleCardSelection(int cardId)
+        {
+            if (_interactionLocked) return;
+            if (_selectedCardIds.Contains(cardId))
+            {
+                _selectedCardIds.Remove(cardId);
+            }
+            else if (_selectedCardIds.Count < 3)
+            {
+                _selectedCardIds.Add(cardId);
+            }
+
+            AudioDirector.Active?.PlayUi(SfxId.CardSelect);
+            RelayoutHand(SelectAnimDuration);
+            OnSelectionChanged?.Invoke();
+        }
+
+        /// <summary>立即按最新手牌同步 3D 手牌对象（支持断线重连快照重建）。</summary>
+        public void SyncHandImmediate(IReadOnlyList<int> cardIds)
+        {
+            ClearList(_handCards);
+            _selectedCardIds.Clear();
+            _hoveredCardId = -1;
+            if (_handAnchor == null || cardIds == null) return;
+
+            for (int i = 0; i < cardIds.Count; i++)
+            {
+                CardView card = SpawnCardObject("HandCard_" + i, _handAnchor, interactive: true);
+                card.Bind(cardIds[i], showFace: true);
+                _handCards.Add(card);
+            }
+
+            RelayoutHand(0f);
+            OnSelectionChanged?.Invoke();
+        }
+
+        /// <summary>播放发牌动画：每张 0.45s、间隔 0.08s 从牌堆飞向扇形手牌位。</summary>
+        public IEnumerator CoDealHand(IReadOnlyList<int> cardIds, float perCardDuration = 0.45f, float stagger = 0.08f)
+        {
+            ClearList(_handCards);
+            _selectedCardIds.Clear();
+            _hoveredCardId = -1;
+            if (_handAnchor == null || cardIds == null) yield break;
+
+            int count = cardIds.Count;
+            Vector3 spawnWorld = _deckOrigin != null ? _deckOrigin.position : Vector3.up * 0.78f;
+            for (int i = 0; i < count; i++)
+            {
+                CardView card = SpawnCardObject("HandCard_" + i, _handAnchor, interactive: true);
+                card.Bind(cardIds[i], showFace: true);
+                card.transform.position = spawnWorld;
+                card.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                _handCards.Add(card);
+
+                ComputeFanPose(i, count, false, false, out Vector3 targetLocalPos, out Quaternion targetLocalRot);
+                AudioDirector.Active?.Play(SfxId.Deal, spawnWorld);
+                card.AnimateLocalTo(targetLocalPos, targetLocalRot, perCardDuration);
+                if (stagger > 0f && i < count - 1) yield return new WaitForSeconds(stagger);
+            }
+
+            yield return new WaitForSeconds(Mathf.Min(perCardDuration, 0.35f));
+            OnSelectionChanged?.Invoke();
+        }
+
+        /// <summary>播放出牌动画（0.35s）：从指定座位起点飞向桌面中心，背面朝上堆叠。</summary>
+        public IEnumerator CoPlayCardsToTable(Vector3 sourceWorldPos, int count, float duration = 0.35f)
+        {
+            if (_tablePileAnchor == null || count <= 0) yield break;
+            int clamped = Mathf.Clamp(count, 1, 3);
+            for (int i = 0; i < clamped; i++)
+            {
+                CardView card = SpawnCardObject("TableCard_" + _tableCards.Count, _tablePileAnchor, interactive: false);
+                card.Bind(-1, showFace: false);
+                card.transform.position = sourceWorldPos;
+                card.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                _tableCards.Add(card);
+
+                float stackY = _tableCards.Count * 0.0022f;
+                float jitterX = ((_tableCards.Count % 3) - 1) * 0.022f;
+                float jitterZ = (((_tableCards.Count + 1) % 3) - 1) * 0.016f;
+                float yaw = ((_tableCards.Count * 37) % 50) - 25f;
+                Vector3 dstWorld = _tablePileAnchor.TransformPoint(new Vector3(jitterX, stackY, jitterZ));
+                Quaternion dstRot = _tablePileAnchor.rotation * Quaternion.Euler(90f, yaw, 0f);
+                card.AnimateWorldArcTo(dstWorld, dstRot, duration, 0.14f);
+            }
+
+            yield return new WaitForSeconds(duration);
+            AudioDirector.Active?.Play(SfxId.CardPlay, _tablePileAnchor.position);
+        }
+
+        /// <summary>质疑摊牌：逐张将桌面最新牌翻开（0.35s/张）。</summary>
+        public IEnumerator CoRevealCards(IReadOnlyList<int> revealedCardIds, float perCardDuration = 0.35f)
+        {
+            if (_tablePileAnchor == null || revealedCardIds == null || revealedCardIds.Count == 0) yield break;
+            int n = revealedCardIds.Count;
+            for (int i = 0; i < n; i++)
+            {
+                CardView card;
+                int reuseIndex = _tableCards.Count - n + i;
+                if (reuseIndex >= 0 && reuseIndex < _tableCards.Count)
+                {
+                    card = _tableCards[reuseIndex];
+                }
+                else
+                {
+                    card = SpawnCardObject("RevealCard_" + i, _tablePileAnchor, interactive: false);
+                    _tableCards.Add(card);
+                }
+
+                float offsetX = (i - ((n - 1) * 0.5f)) * 0.095f;
+                card.transform.localPosition = new Vector3(offsetX, 0.025f, 0.05f);
+                card.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                AudioDirector.Active?.Play(SfxId.CardFlip, card.transform.position);
+                yield return card.AnimateFlipToFace(revealedCardIds[i], perCardDuration);
+            }
+        }
+
+        /// <summary>清空桌面牌堆（轮次重置时调用）。</summary>
+        public void ClearTablePile() => ClearList(_tableCards);
+
+        private void Update()
+        {
+            if (_interactionLocked || _handCards.Count == 0) return;
+
+            if (Input.GetMouseButtonDown(1))
+            {
+                ClearSelection();
+                return;
+            }
+
+            Camera? cam = Camera.main;
+            if (cam == null) return;
+            Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+            int hitCardId = -1;
+            if (Physics.Raycast(ray, out RaycastHit hit, 3.5f))
+            {
+                CardView? view = hit.collider.GetComponentInParent<CardView>();
+                if (view != null && _handCards.Contains(view))
+                {
+                    hitCardId = view.CardId;
+                }
+            }
+
+            if (hitCardId != _hoveredCardId)
+            {
+                _hoveredCardId = hitCardId;
+                if (_hoveredCardId >= 0) AudioDirector.Active?.PlayUi(SfxId.CardHover);
+                RelayoutHand(SelectAnimDuration);
+            }
+
+            if (hitCardId >= 0 && Input.GetMouseButtonDown(0))
+            {
+                ToggleCardSelection(hitCardId);
+            }
+        }
+
+        private void RelayoutHand(float duration)
+        {
+            int count = _handCards.Count;
+            for (int i = 0; i < count; i++)
+            {
+                CardView card = _handCards[i];
+                bool selected = _selectedCardIds.Contains(card.CardId);
+                bool hovered = card.CardId == _hoveredCardId;
+                ComputeFanPose(i, count, hovered, selected, out Vector3 pos, out Quaternion rot);
+                card.AnimateLocalTo(pos, rot, duration);
+            }
+        }
+
+        private static void ComputeFanPose(int index, int count, bool hovered, bool selected, out Vector3 localPos, out Quaternion localRot)
+        {
+            float center = (count - 1) * 0.5f;
+            float offset = index - center;
+            float norm = count > 1 ? offset / center : 0f;
+            float x = offset * CardSpacing;
+            float arcY = -(norm * norm) * 0.014f;
+            float lift = (hovered ? HoverLiftMeters : 0f) + (selected ? SelectedLiftMeters : 0f);
+            float z = (index * -0.0025f) + (selected ? -0.015f : 0f);
+            float rollZ = -norm * FanHalfAngle;
+            float tiltX = selected ? -10f : (hovered ? -5f : 0f);
+
+            localPos = new Vector3(x, arcY + lift, z);
+            localRot = Quaternion.Euler(tiltX, 0f, rollZ);
+        }
+
+        private CardView SpawnCardObject(string cardName, Transform parent, bool interactive)
+        {
+            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = cardName;
+            go.transform.SetParent(parent, false);
+            go.transform.localScale = new Vector3(CardView.CardWidth, CardView.CardHeight, CardView.CardThickness);
+            if (!interactive)
+            {
+                Collider? col = go.GetComponent<Collider>();
+                if (col != null) Destroy(col);
+            }
+
+            MeshRenderer mr = go.GetComponent<MeshRenderer>();
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            CardView view = go.AddComponent<CardView>();
+            view.Configure(mr, _sharedCardMaterial!);
+            return view;
+        }
+
+        private static void ClearList(List<CardView> list)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null) Destroy(list[i].gameObject);
+            }
+
+            list.Clear();
+        }
+    }
+}

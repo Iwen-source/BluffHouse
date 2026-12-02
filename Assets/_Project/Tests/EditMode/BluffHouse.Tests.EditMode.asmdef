@@ -5,6 +5,7 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "BluffHouse.Core",
+        "BluffHouse.Game",
         "BluffHouse.Platform.Steam"
     ],
     "includePlatforms": [

@@ -27,3 +27,10 @@
 - 待人工实机验收项（`docs/13-P3-Steam接入.md` §5.2）：① 两台机器 Steam 好友邀请进房 ② 不同网络（手机热点）SDR 中继连通 ③ 4 人满员拒绝第 5 人 ④ 对局中断网 10s 自动重连 ⑤ 房主关游戏全员回主菜单 ⑥ 不开 Steam 启动回落直连模式。
 - 下一步：完成上述双机 Steam 人工验收后打 `m3-done`，或直接推进 M4（3D 酒吧场景、第一人称牌桌与轮盘演出、音效与 UI 精修）。
 - 改动文件：`Assets/ThirdParty/Steamworks.NET/**`, `Assets/_Project/Scripts/Platform/Steam/**`, `Assets/_Project/Scripts/Game/Bootstrap/{AppFlow,GameBootstrap}.cs`, `Assets/_Project/Scripts/UI/Screens/{GreyboxUiFactory,MainMenuScreen,LobbyScreen}.cs`, `Assets/_Project/Tests/{EditMode/SteamLobbyKeyTests,PlayMode/SteamFallbackTests,PlayMode/FishNetUdpTests}.cs`, `docs/STATE.md`。
+
+## M4（自动化已验收，待实机画质与录屏人工验收后打 tag `m4-done`）
+- 完成内容：绑定 URP 管线资产（`BluffHouse_URP_Asset`、`BluffHouse_URP_Renderer`）与后处理 `TablePostProcessProfile`（Bloom / Vignette / ColorAdjustments）；生成 2048×2048 扑克牌图集（52 面 + 1 复古酒馆牌背）、酒吧环境贴图、4 个原创半身角色 Prefab（酒保/赌徒/女郎/老头）与 20 个合成 WAV 音效资产及 `AudioBank`；交付 `Localizer`、`Loc_zh-Hans.csv`、`AudioDirector`（支持轮盘 12dB 压低、0.5s 扣扳机静音窗与 `settings.json` 持久化）、`CameraRig`（1.15m 坐姿、`yaw ±70°`/`pitch ±25°`）、`CardView`/`HandView`（1.2mm 3D 扇形手牌）、`SeatView`、`RevolverView`、`EventPlayer`、`TableController`、`Table.unity` 6×6×3m 封闭酒吧包间及全本地化 8px 栅格 4px 圆角三态 UI 重做；`Core/` 与 `Net/` 零改动。
+- 验收结果：编译 `Assets/_Project` 0 error / 0 warning；单文件行数全 ≤ 400；0 非 URP 材质；EditMode 全量 `50/50 Passed`（含 M4 资产/URP/本地化/音量持久化 3 条新增）；PlayMode 全量 `10/10 Passed`（含 `TableScene_PlaysFullPresentationSequence_WithoutErrors` 完整发牌→出牌→质疑翻牌→轮盘→中弹→结算演出流）。
+- 待人工实机验收项（`docs/14-P4-表现层与发布.md` §4）：1080p 与 720p 帧率/Draw Call/SetPass 面板核验、肉眼确认无粉色材质/占位文案、录制 60 秒对局演示视频。
+- 下一步：人工验收 M4 视觉与手感后进入 M5（Steam Voice 语音、举报/屏蔽、8 个成就统计、新手引导、中英双语本地化与一键构建/上传管线）。
+- 改动文件：`Assets/_Project/Art/**`, `Assets/_Project/Audio/**`, `Assets/_Project/Settings/{URP,Localization}/**`, `Assets/_Project/Scenes/{Boot,Table}.unity`, `Assets/_Project/Scripts/Game/{Audio,Localization,Presentation,Table}/**`, `Assets/_Project/Scripts/UI/Screens/**`, `Assets/_Project/Tools/SimRunner/{M4AssetBuilder,M4TableSceneBuilder}.cs`, `Assets/_Project/Tests/{EditMode/M4AssetAndLocTests,PlayMode/TablePresentationTests}.cs`, `ProjectSettings/{EditorBuildSettings,GraphicsSettings,QualitySettings}.asset`, `docs/STATE.md`。

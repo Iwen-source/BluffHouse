@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7191c7aa51bf36d47aa1387aad9d2a9a, type: 3}
+  m_Name: AudioBank
+  m_EditorClassIdentifier: 
+  _sfxEntries:
+  - _id: 0
+    _clip: {fileID: 8300000, guid: ba2b91597eb477d4ca1974cc58097aa5, type: 3}
+    _volumeScale: 0.75
+  - _id: 1
+    _clip: {fileID: 8300000, guid: 6605718895174a84e98cfd54965423c0, type: 3}
+    _volumeScale: 0.45
+  - _id: 2
+    _clip: {fileID: 8300000, guid: 3fb0d182ee6bd9748a7444ada8971ff6, type: 3}
+    _volumeScale: 0.75
+  - _id: 3
+    _clip: {fileID: 8300000, guid: 02d0c46449d5df1418495d88d91d8d45, type: 3}
+    _volumeScale: 0.9
+  - _id: 4
+    _clip: {fileID: 8300000, guid: 2c016f5e8b0362249ab80b5924645033, type: 3}
+    _volumeScale: 0.85
+  - _id: 5
+    _clip: {fileID: 8300000, guid: 8687f5e325616f34794f69b06cd15313, type: 3}
+    _volumeScale: 1
+  - _id: 6
+    _clip: {fileID: 8300000, guid: 9b9141092e1da01459fe62b788bbeecb, type: 3}
+    _volumeScale: 0.65
+  - _id: 7
+    _clip: {fileID: 8300000, guid: 196730b8be736e54fa4965ed8fd21c69, type: 3}
+    _volumeScale: 0.55
+  - _id: 8
+    _clip: {fileID: 8300000, guid: e271e0140b4418241ad1428c0c54ebb2, type: 3}
+    _volumeScale: 0.7
+  - _id: 9
+    _clip: {fileID: 8300000, guid: 7de00dab979403b4e8563df7de0efd9a, type: 3}
+    _volumeScale: 0.9
+  - _id: 10
+    _clip: {fileID: 8300000, guid: 05372edfd1175df408d9f197993b63c9, type: 3}
+    _volumeScale: 0.9
+  - _id: 11
+    _clip: {fileID: 8300000, guid: 9eb01252fbec48d458f52724afe8e182, type: 3}
+    _volumeScale: 0.7
+  - _id: 12
+    _clip: {fileID: 8300000, guid: c5351847438419f40b88c6b2ff32d6bb, type: 3}
+    _volumeScale: 0.95
+  - _id: 13
+    _clip: {fileID: 8300000, guid: e58f431223c906349a7e4e645152049d, type: 3}
+    _volumeScale: 0.85
+  - _id: 14
+    _clip: {fileID: 8300000, guid: 145ab482613c3d445bb9984bd474bc3c, type: 3}
+    _volumeScale: 1
+  - _id: 15
+    _clip: {fileID: 8300000, guid: fed5a136fc8c94c4b80900e665d64385, type: 3}
+    _volumeScale: 0.95
+  - _id: 16
+    _clip: {fileID: 8300000, guid: e0994cedbc8ef3b4dae8691031c1335e, type: 3}
+    _volumeScale: 1
+  - _id: 17
+    _clip: {fileID: 8300000, guid: 63011a919258d8344913e1b1e9a033fb, type: 3}
+    _volumeScale: 0.8
+  _ambientClip: {fileID: 8300000, guid: bb815f74983f3c842be9913840ab19c0, type: 3}
+  _musicClip: {fileID: 8300000, guid: 18333a07bb0a04f44af3d79853e4b261, type: 3}

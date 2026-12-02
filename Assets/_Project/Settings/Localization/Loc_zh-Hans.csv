@@ -1,0 +1,82 @@
+key,value
+ui.title,吹牛酒馆
+ui.subtitle,第一人称四人心理博弈牌桌
+ui.menu.host,创建房间
+ui.menu.host_ai,单人试玩（vs 3 AI）
+ui.menu.join,加入房间
+ui.menu.settings,音频设置
+ui.menu.quit,退出游戏
+ui.menu.nick_label,玩家昵称
+ui.menu.addr_label,主机地址
+ui.mode.direct_ip,直连模式（127.0.0.1:7777）
+ui.mode.steam,Steam P2P 联机模式
+ui.lobby.title,联机大厅
+ui.lobby.room_code,房间码：{0}  |  座位：{1}
+ui.lobby.seat_empty,座位 {0}：空位
+ui.lobby.host_tag,[房主]
+ui.lobby.ready_tag,[已准备]
+ui.lobby.wait_tag,[等待中]
+ui.lobby.ready,准备
+ui.lobby.unready,取消准备
+ui.lobby.start,开始对局
+ui.lobby.add_bot,添加 AI
+ui.lobby.invite,邀请好友
+ui.lobby.leave,离开房间
+ui.table.target,本轮目标：{0}
+ui.table.turn_you,第 {0} 回合 | 轮到你行动 | {1}s
+ui.table.turn_other,第 {0} 回合 | {1} 行动中 | {2}s
+ui.table.last_play,上一手：{0} 打出 {1} 张
+ui.table.last_play_none,上一手：暂无出牌
+ui.table.self_alive,座位 {0}（存活）
+ui.table.self_dead,座位 {0}（已出局）
+ui.table.play,打出选中牌
+ui.table.challenge,骗子！质疑
+ui.table.challenge_confirm,确认质疑！
+ui.table.pass,过牌
+ui.table.leave,离开牌桌
+ui.table.cards_unit,张
+ui.table.seat_out,已出局
+ui.table.you_tag,你
+ui.table.banner_play,{0} 声称打出了 {1} 张 {2}
+ui.table.banner_challenge_lie,{0} 质疑 {1}：抓到撒谎！{2} 接受左轮惩罚
+ui.table.banner_challenge_truth,{0} 质疑 {1}：全为真牌！{2} 接受左轮惩罚
+ui.table.banner_roulette_safe,{0} 扣下扳机……咔哒，空枪逃生！
+ui.table.banner_roulette_dead,{0} 扣下扳机……砰！中弹淘汰！
+ui.table.banner_round_reset,新一轮开始，目标点数切换为 {0}
+ui.table.banner_error,操作被拒绝：{0}
+ui.table.hint_controls,鼠标移动环顾桌面 | 点击选牌（1-3张）| 右键取消选牌
+ui.result.title,对局结算
+ui.result.winner,本局胜者：{0}
+ui.result.winner_you,恭喜你笑到最后！
+ui.result.again,再来一局
+ui.result.lobby,返回大厅
+ui.settings.title,音频与音量设置
+ui.settings.master,主音量
+ui.settings.music,背景音乐
+ui.settings.sfx,交互与轮盘音效
+ui.settings.close,保存并关闭
+ui.notice.disconnected,已与主机断开连接
+ui.error.host_failed,建房失败（端口可能被占用）
+ui.error.join_failed,连接主机失败
+ui.steam.room_full,房间已满（最多 4 人）
+ui.steam.match_in_progress,对局已开始，无法中途加入
+ui.steam.host_left,房主已离开，房间解散
+ui.steam.create_failed,创建 Steam 大厅失败
+ui.steam.join_failed,加入 Steam 大厅失败
+char.bartender,酒保
+char.gambler,赌徒
+char.lady,女郎
+char.elder,老头
+rank.Ace,A
+rank.Two,2
+rank.Three,3
+rank.Four,4
+rank.Five,5
+rank.Six,6
+rank.Seven,7
+rank.Eight,8
+rank.Nine,9
+rank.Ten,10
+rank.Jack,J
+rank.Queen,Q
+rank.King,K
