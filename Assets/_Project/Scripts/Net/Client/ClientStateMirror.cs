@@ -1,0 +1,202 @@
+#nullable enable
+
+using System;
+using System.Collections.Generic;
+using BluffHouse.Core;
+using BluffHouse.Net.Protocol;
+
+namespace BluffHouse.Net.Client
+{
+    /// <summary>客户端本地状态镜像：仅保存公开桌面信息与本人私有手牌，完全由服务端事件驱动。</summary>
+    public sealed class ClientStateMirror
+    {
+        private readonly List<int> _myHandIds = new List<int>(8);
+        private readonly byte[] _handCounts = new byte[4];
+        private readonly byte[] _aliveFlags = { 1, 1, 1, 1 };
+
+        /// <summary>是否已通过服务端握手。</summary>
+        public bool IsJoined { get; private set; }
+        /// <summary>当前所属座位号（-1 表示未入座）。</summary>
+        public int MySeat { get; private set; } = -1;
+        /// <summary>服务端签发的重连令牌。</summary>
+        public string ReconnectToken { get; private set; } = string.Empty;
+        /// <summary>当前大厅房间码。</summary>
+        public string RoomCode { get; private set; } = string.Empty;
+        /// <summary>房主座位号。</summary>
+        public int HostSeat { get; private set; }
+        /// <summary>最近一次大厅成员列表。</summary>
+        public IReadOnlyList<LobbyPlayerInfo> LobbyPlayers { get; private set; } = Array.Empty<LobbyPlayerInfo>();
+
+        /// <summary>当前对局编号。</summary>
+        public int MatchId { get; private set; }
+        /// <summary>本局人数。</summary>
+        public int PlayerCount { get; private set; }
+        /// <summary>当前对局阶段。</summary>
+        public MatchPhase Phase { get; private set; } = MatchPhase.Lobby;
+        /// <summary>当前回合序号。</summary>
+        public int TurnSeq { get; private set; }
+        /// <summary>当前行动座位号。</summary>
+        public int ActiveSeat { get; private set; } = -1;
+        /// <summary>本轮声明目标点数。</summary>
+        public Rank TargetRank { get; private set; } = Rank.Ace;
+        /// <summary>当前回合截止时间（Unix 毫秒）。</summary>
+        public long DeadlineMs { get; private set; }
+        /// <summary>当前轮次绕桌圈数。</summary>
+        public int Lap { get; private set; }
+        /// <summary>当前是否允许发起质疑（严格由服务端下发，UI 不自行推算）。</summary>
+        public bool CanChallenge { get; private set; }
+
+        /// <summary>上一手出牌座位号（无上一手时为 -1）。</summary>
+        public int LastPlaySeat { get; private set; } = -1;
+        /// <summary>上一手打出的张数。</summary>
+        public int LastPlayCount { get; private set; }
+        /// <summary>本人私有手牌 Id 列表。</summary>
+        public IReadOnlyList<int> MyHandIds => _myHandIds;
+        /// <summary>各座位公开手牌张数。</summary>
+        public IReadOnlyList<byte> HandCounts => _handCounts;
+        /// <summary>各座位存活状态（1 存活，0 淘汰）。</summary>
+        public IReadOnlyList<byte> AliveFlags => _aliveFlags;
+
+        /// <summary>获胜座位号（未结束时为 -1）。</summary>
+        public int WinnerSeat { get; private set; } = -1;
+        /// <summary>最近一次服务端错误消息。</summary>
+        public ErrorMsg? LastError { get; private set; }
+        /// <summary>最近一次质疑翻牌结果。</summary>
+        public ChallengeResolvedMsg? LastChallenge { get; private set; }
+        /// <summary>最近一次左轮轮盘结果。</summary>
+        public RouletteResultMsg? LastRoulette { get; private set; }
+        /// <summary>已收到的消息计数。</summary>
+        public int ReceivedEventSeq { get; private set; }
+
+        /// <summary>镜像状态更新通知事件。</summary>
+        public event Action<INetMessage>? OnStateChanged;
+
+        /// <summary>将一条服务端下发的消息应用到本地镜像。</summary>
+        public void Apply(INetMessage message)
+        {
+            ReceivedEventSeq++;
+            switch (message)
+            {
+                case HelloAckMsg ack:
+                    IsJoined = ack.Ok;
+                    if (ack.Ok)
+                    {
+                        MySeat = ack.Seat;
+                        if (!string.IsNullOrEmpty(ack.Token)) ReconnectToken = ack.Token;
+                    }
+                    break;
+                case LobbyStateMsg lobby:
+                    LobbyPlayers = lobby.Players;
+                    HostSeat = lobby.HostSeat;
+                    RoomCode = lobby.RoomCode;
+                    break;
+                case MatchStartMsg start:
+                    MatchId = start.MatchId;
+                    PlayerCount = start.PlayerCount;
+                    Phase = MatchPhase.Dealing;
+                    WinnerSeat = -1;
+                    LastPlaySeat = -1;
+                    LastPlayCount = 0;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        _aliveFlags[i] = i < start.PlayerCount ? (byte)1 : (byte)0;
+                        _handCounts[i] = i < start.PlayerCount ? (byte)5 : (byte)0;
+                    }
+                    break;
+                case DealPrivateMsg deal:
+                    if (deal.Seat == MySeat)
+                    {
+                        _myHandIds.Clear();
+                        _myHandIds.AddRange(deal.CardIds);
+                        if (MySeat >= 0 && MySeat < 4) _handCounts[MySeat] = (byte)deal.CardIds.Length;
+                    }
+                    break;
+                case TurnStartMsg turn:
+                    Phase = MatchPhase.AwaitingPlay;
+                    TurnSeq = turn.TurnSeq;
+                    ActiveSeat = turn.Seat;
+                    TargetRank = (Rank)turn.TargetRank;
+                    DeadlineMs = turn.DeadlineMs;
+                    Lap = turn.Lap;
+                    CanChallenge = turn.CanChallenge;
+                    break;
+                case PlayAcceptedMsg play:
+                    LastPlaySeat = play.Seat;
+                    LastPlayCount = play.Count;
+                    if (play.Seat < 4 && _handCounts[play.Seat] >= play.Count)
+                    {
+                        _handCounts[play.Seat] = (byte)(_handCounts[play.Seat] - play.Count);
+                    }
+                    break;
+                case ChallengeResolvedMsg cr:
+                    Phase = MatchPhase.Resolving;
+                    LastChallenge = cr;
+                    break;
+                case RouletteResultMsg rr:
+                    Phase = MatchPhase.Roulette;
+                    LastRoulette = rr;
+                    break;
+                case PlayerEliminatedMsg elim:
+                    if (elim.Seat < 4)
+                    {
+                        _aliveFlags[elim.Seat] = 0;
+                        _handCounts[elim.Seat] = 0;
+                    }
+                    break;
+                case RoundResetMsg reset:
+                    Phase = MatchPhase.RoundReset;
+                    TargetRank = (Rank)reset.TargetRank;
+                    LastPlaySeat = -1;
+                    LastPlayCount = 0;
+                    for (int i = 0; i < 4 && i < reset.HandCounts.Length; i++)
+                    {
+                        _handCounts[i] = reset.HandCounts[i];
+                    }
+                    break;
+                case MatchEndedMsg ended:
+                    Phase = MatchPhase.Ended;
+                    WinnerSeat = ended.WinnerSeat;
+                    CanChallenge = false;
+                    break;
+                case ErrorMsg err:
+                    LastError = err;
+                    break;
+                case SnapshotMsg snap:
+                    TurnSeq = snap.TurnSeq;
+                    Phase = (MatchPhase)snap.Phase;
+                    TargetRank = (Rank)snap.TargetRank;
+                    ActiveSeat = snap.ActiveSeat;
+                    LastPlayCount = snap.LastPlayCount;
+                    CanChallenge = snap.CanChallenge;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        _handCounts[i] = snap.HandCounts[i];
+                        _aliveFlags[i] = snap.AliveFlags[i];
+                    }
+                    _myHandIds.Clear();
+                    _myHandIds.AddRange(snap.MyCards);
+                    break;
+            }
+
+            OnStateChanged?.Invoke(message);
+        }
+
+        /// <summary>在本地发起出牌受理后或重新进入大厅时辅助把已打出的牌从本地视图移除（等待服务端最终状态覆盖）。</summary>
+        public void RemoveLocalPlayedCards(int[] cardIds)
+        {
+            if (cardIds == null) return;
+            for (int i = 0; i < cardIds.Length; i++)
+            {
+                _myHandIds.Remove(cardIds[i]);
+            }
+        }
+
+        /// <summary>将卡牌唯一编号（0-51）还原为 Card 结构（仅限已公开或本人持有的牌）。</summary>
+        public static Card CardFromId(int id)
+        {
+            int suitIndex = id / 13;
+            int rankValue = (id % 13) + 1;
+            return new Card((Rank)rankValue, (Suit)suitIndex, id);
+        }
+    }
+}

@@ -2,7 +2,10 @@
     "name": "BluffHouse.Tools",
     "rootNamespace": "BluffHouse.Tools",
     "references": [
-        "BluffHouse.Core"
+        "BluffHouse.Core",
+        "BluffHouse.Net",
+        "BluffHouse.Game",
+        "BluffHouse.UI"
     ],
     "includePlatforms": [
         "Editor"

@@ -11,5 +11,12 @@
 - 完成内容：落地 R01–R20 全部边界规则（拆出 `RouletteService` 与 `RoundResolver` 保持单文件 ≤ 400 行）、实现 `RandomBrain`/`GreedyBrain`/`BayesianBrain` 与 `AiPlayer`、实现 FNV-1a `StateHash` 与 `ReplayRunner`、扩展 `SimRunner` 生成 `Logs/balance.csv` 与 `docs/BALANCE.md`。
 - 验收结果：编译 0 error / 0 warning；EditMode 测试 `44/44 Passed`（16 条旧测试未改 + 28 条新测试）；10000 局 mixed 压测 `OK games=10000 fails=0 avgTurns=75.58 avgRoulette=17.98 p95Turns=152 firstWin=24.40% replayOk=100/100`，最强最弱单席胜率差 19.27 个百分点（< 25%）。
 - 遗留问题：无。
-- 下一步：进入 M2（安装 FishNet 4.x 需先确认版本来源；实现协议层、LoopbackSession/FishNetSession、MatchServer、MatchClient、灰盒 UI 与 6 条 PlayMode 测试）。
+- 下一步：进入 M2（安装 FishNet 4.7.4；实现协议层、LoopbackSession/FishNetSession、MatchServer、MatchClient、灰盒 UI 与 6 条 PlayMode 测试）。
 - 改动文件：`Assets/_Project/Scripts/Core/{Ai,Replay,Rules,State,Events}/**`, `Assets/_Project/Tests/EditMode/{EdgeCaseTests,AiBrainTests,ReplayTests}.cs`, `Assets/_Project/Tools/SimRunner/SimRunner.cs`, `docs/{BALANCE,STATE}.md`。
+
+## M2（已完成）
+- 完成内容：引入 FishNet 4.7.4 至 `Assets/ThirdParty/FishNet`；实现手写小端二进制协议与 `MessageSpy` 抓包钩子、`INetworkSession`（`LoopbackSession` 与 `FishNetSession`）、Host 权威 `MatchServer`/`ClientRegistry`/`TurnTimer`/`ServerEventDispatcher`、客户端 `MatchClient`/`ClientStateMirror`、启动流 `GameBootstrap`/`AppFlow`、四屏纯色 uGUI 灰盒界面及 `Boot.unity` 启动场景。
+- 验收结果：编译 `Assets/_Project` 0 error / 0 warning；EditMode 回归 `44/44 Passed`；PlayMode 联机验收 `6/6 Passed`（四端完整对局、越权拒收、防冒充座位且不断线、`DealPrivate` 严格单播、`PlayAccepted` 10 字节无牌面、断线 5s 重连恢复手牌与 TurnSeq）；`Core/` 相对 `m1-done` 零改动。
+- 遗留问题：实机多开（编辑器 + Build 127.0.0.1:7777）人工联机体验待用户本机打开 `Boot.unity` 实测。
+- 下一步：按需进入 M3（Steamworks.NET 20.2.0+、Steam Lobby、SteamNetworkingSockets SDR 中继与无 Steam 回落直连），或先进入 M4（3D 酒吧包间、第一人称坐姿、3D 手牌与轮盘演出、音频与 UI 精修）。
+- 改动文件：`Assets/ThirdParty/FishNet/**`, `Assets/_Project/Scripts/{Net,Game,UI}/**`, `Assets/_Project/Tests/PlayMode/**`, `Assets/_Project/Scenes/Boot.unity`, `Assets/_Project/Tools/SimRunner/GreyboxSceneBuilder.cs`, `docs/STATE.md`。
