@@ -2,76 +2,117 @@
 
 using System;
 using BluffHouse.Game.Bootstrap;
+using BluffHouse.Game.Localization;
+using BluffHouse.Game.Meta;
 using TMPro;
 using UnityEngine;
 
 namespace BluffHouse.UI.Screens
 {
-    /// <summary>酒馆主菜单界面：8px 栅格与 4px 圆角风格，支持建房、单人打 AI、直连加入、音量设置与退出。</summary>
+    /// <summary>酒馆主菜单界面：支持中英实时切换、建房、单人打 AI、加入、成就、设置、隐私说明与打开日志目录。</summary>
     public sealed class MainMenuScreen : MonoBehaviour
     {
         private AppFlow? _flow;
         private Action? _onOpenSettings;
+        private Action? _onOpenAchievements;
+        private Action? _onOpenPrivacy;
         private TMP_InputField? _nameInput;
         private TMP_InputField? _addressInput;
-        private TextMeshProUGUI? _statusLabel;
 
-        /// <summary>绑定流程控制器并构建主菜单控件。</summary>
-        public void Initialize(AppFlow flow, Action? onOpenSettings = null)
+        private TextMeshProUGUI? _titleLabel;
+        private TextMeshProUGUI? _subtitleLabel;
+        private TextMeshProUGUI? _nickLabel;
+        private TextMeshProUGUI? _addrLabel;
+        private TextMeshProUGUI? _hostBtnLabel;
+        private TextMeshProUGUI? _soloBtnLabel;
+        private TextMeshProUGUI? _joinBtnLabel;
+        private TextMeshProUGUI? _achBtnLabel;
+        private TextMeshProUGUI? _settingsBtnLabel;
+        private TextMeshProUGUI? _logsBtnLabel;
+        private TextMeshProUGUI? _privacyBtnLabel;
+        private TextMeshProUGUI? _quitBtnLabel;
+        private TextMeshProUGUI? _statusLabel;
+        private string _lastNoticeKey = "ui.mode.direct_ip";
+
+        /// <summary>绑定流程控制器与弹窗回调并构建主菜单控件。</summary>
+        public void Initialize(AppFlow flow, Action? onOpenSettings = null, Action? onOpenAchievements = null, Action? onOpenPrivacy = null)
         {
             _flow = flow;
             _onOpenSettings = onOpenSettings;
-            RectTransform root = GreyboxUiFactory.CreatePanel(transform, "MainMenuBg", new Color(0.08f, 0.06f, 0.06f, 1f));
-            RectTransform card = GreyboxUiFactory.CreateCardPanel(root, "MenuCard", Vector2.zero, new Vector2(464f, 608f), new Color(0.13f, 0.10f, 0.09f, 0.96f));
+            _onOpenAchievements = onOpenAchievements;
+            _onOpenPrivacy = onOpenPrivacy;
+            _lastNoticeKey = flow.PlatformModeNoticeKey;
 
-            GreyboxUiFactory.CreateLabel(card, "Title", GreyboxUiFactory.TextOf("ui.title"), 48f, TextAlignmentOptions.Center, new Vector2(0f, 240f), new Vector2(400f, 64f));
-            GreyboxUiFactory.CreateLabel(card, "Subtitle", GreyboxUiFactory.TextOf("ui.subtitle"), 18f, TextAlignmentOptions.Center, new Vector2(0f, 192f), new Vector2(400f, 32f));
+            RectTransform root = GreyboxUiFactory.CreatePanel(transform, "MainMenuBg", new Color(0.08f, 0.06f, 0.06f, 1f));
+            RectTransform card = GreyboxUiFactory.CreateCardPanel(root, "MenuCard", Vector2.zero, new Vector2(512f, 656f), new Color(0.13f, 0.10f, 0.09f, 0.96f));
+
+            _titleLabel = GreyboxUiFactory.CreateLabel(card, "Title", string.Empty, 44f, TextAlignmentOptions.Center, new Vector2(0f, 272f), new Vector2(440f, 56f));
+            _subtitleLabel = GreyboxUiFactory.CreateLabel(card, "Subtitle", string.Empty, 17f, TextAlignmentOptions.Center, new Vector2(0f, 228f), new Vector2(440f, 28f));
 
             string defaultName = !string.IsNullOrWhiteSpace(flow.DefaultNickname) ? flow.DefaultNickname : "Player1";
-            GreyboxUiFactory.CreateLabel(card, "NickLabel", GreyboxUiFactory.TextOf("ui.menu.nick_label"), 16f, TextAlignmentOptions.MidlineLeft, new Vector2(-128f, 144f), new Vector2(128f, 24f));
-            _nameInput = GreyboxUiFactory.CreateInputField(card, "NameInput", defaultName, new Vector2(0f, 112f), new Vector2(368f, 44f));
-            GreyboxUiFactory.CreateLabel(card, "AddrLabel", GreyboxUiFactory.TextOf("ui.menu.addr_label"), 16f, TextAlignmentOptions.MidlineLeft, new Vector2(-128f, 68f), new Vector2(128f, 24f));
-            _addressInput = GreyboxUiFactory.CreateInputField(card, "AddressInput", "127.0.0.1", new Vector2(0f, 36f), new Vector2(368f, 44f));
+            _nickLabel = GreyboxUiFactory.CreateLabel(card, "NickLabel", string.Empty, 15f, TextAlignmentOptions.MidlineLeft, new Vector2(-140f, 184f), new Vector2(140f, 24f));
+            _nameInput = GreyboxUiFactory.CreateInputField(card, "NameInput", defaultName, new Vector2(0f, 152f), new Vector2(416f, 40f));
+            _addrLabel = GreyboxUiFactory.CreateLabel(card, "AddrLabel", string.Empty, 15f, TextAlignmentOptions.MidlineLeft, new Vector2(-140f, 112f), new Vector2(140f, 24f));
+            _addressInput = GreyboxUiFactory.CreateInputField(card, "AddressInput", "127.0.0.1", new Vector2(0f, 80f), new Vector2(416f, 40f));
 
-            GreyboxUiFactory.CreateButton(card, "HostBtn", GreyboxUiFactory.TextOf("ui.menu.host"), new Vector2(0f, -32f), new Vector2(368f, 48f), new Color(0.20f, 0.44f, 0.30f, 1f), OnClickHost);
-            GreyboxUiFactory.CreateButton(card, "SoloAiBtn", GreyboxUiFactory.TextOf("ui.menu.host_ai"), new Vector2(0f, -88f), new Vector2(368f, 48f), new Color(0.62f, 0.42f, 0.16f, 1f), OnClickSoloAi);
-            GreyboxUiFactory.CreateButton(card, "JoinBtn", GreyboxUiFactory.TextOf("ui.menu.join"), new Vector2(0f, -144f), new Vector2(368f, 48f), new Color(0.24f, 0.34f, 0.50f, 1f), OnClickJoin);
-            GreyboxUiFactory.CreateButton(card, "SettingsBtn", GreyboxUiFactory.TextOf("ui.menu.settings"), new Vector2(-96f, -204f), new Vector2(176f, 44f), new Color(0.28f, 0.24f, 0.22f, 1f), OnClickSettings);
-            GreyboxUiFactory.CreateButton(card, "QuitBtn", GreyboxUiFactory.TextOf("ui.menu.quit"), new Vector2(96f, -204f), new Vector2(176f, 44f), new Color(0.50f, 0.16f, 0.16f, 1f), OnClickQuit);
+            _hostBtnLabel = GreyboxUiFactory.CreateButton(card, "HostBtn", string.Empty, new Vector2(0f, 16f), new Vector2(416f, 46f), new Color(0.20f, 0.44f, 0.30f, 1f), OnClickHost).GetComponentInChildren<TextMeshProUGUI>();
+            _soloBtnLabel = GreyboxUiFactory.CreateButton(card, "SoloAiBtn", string.Empty, new Vector2(0f, -38f), new Vector2(416f, 46f), new Color(0.62f, 0.42f, 0.16f, 1f), OnClickSoloAi).GetComponentInChildren<TextMeshProUGUI>();
+            _joinBtnLabel = GreyboxUiFactory.CreateButton(card, "JoinBtn", string.Empty, new Vector2(0f, -92f), new Vector2(416f, 46f), new Color(0.24f, 0.34f, 0.50f, 1f), OnClickJoin).GetComponentInChildren<TextMeshProUGUI>();
 
-            _statusLabel = GreyboxUiFactory.CreateLabel(card, "Status", GreyboxUiFactory.TextOf(flow.PlatformModeNoticeKey), 16f, TextAlignmentOptions.Center, new Vector2(0f, -264f), new Vector2(420f, 36f));
+            _achBtnLabel = GreyboxUiFactory.CreateButton(card, "AchBtn", string.Empty, new Vector2(-108f, -150f), new Vector2(200f, 42f), new Color(0.38f, 0.30f, 0.16f, 1f), () => _onOpenAchievements?.Invoke()).GetComponentInChildren<TextMeshProUGUI>();
+            _settingsBtnLabel = GreyboxUiFactory.CreateButton(card, "SettingsBtn", string.Empty, new Vector2(108f, -150f), new Vector2(200f, 42f), new Color(0.28f, 0.24f, 0.22f, 1f), () => _onOpenSettings?.Invoke()).GetComponentInChildren<TextMeshProUGUI>();
+
+            _logsBtnLabel = GreyboxUiFactory.CreateButton(card, "LogsBtn", string.Empty, new Vector2(-140f, -204f), new Vector2(132f, 38f), new Color(0.22f, 0.20f, 0.20f, 1f), () => PrivacyMask.OpenLogDirectory()).GetComponentInChildren<TextMeshProUGUI>();
+            _privacyBtnLabel = GreyboxUiFactory.CreateButton(card, "PrivacyBtn", string.Empty, new Vector2(0f, -204f), new Vector2(136f, 38f), new Color(0.22f, 0.20f, 0.20f, 1f), () => _onOpenPrivacy?.Invoke()).GetComponentInChildren<TextMeshProUGUI>();
+            _quitBtnLabel = GreyboxUiFactory.CreateButton(card, "QuitBtn", string.Empty, new Vector2(140f, -204f), new Vector2(132f, 38f), new Color(0.50f, 0.16f, 0.16f, 1f), Application.Quit).GetComponentInChildren<TextMeshProUGUI>();
+
+            _statusLabel = GreyboxUiFactory.CreateLabel(card, "Status", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -276f), new Vector2(460f, 36f));
+
+            Localizer.OnLanguageChanged += _ => RefreshTexts();
+            RefreshTexts();
         }
 
         /// <summary>更新状态提示键文本。</summary>
         public void ShowNotice(string key)
         {
+            _lastNoticeKey = key;
             if (_statusLabel != null) _statusLabel.text = GreyboxUiFactory.TextOf(key);
+        }
+
+        /// <summary>按当前语言刷新全部主菜单静态文本。</summary>
+        public void RefreshTexts()
+        {
+            if (_titleLabel != null) _titleLabel.text = GreyboxUiFactory.TextOf("ui.title");
+            if (_subtitleLabel != null) _subtitleLabel.text = GreyboxUiFactory.TextOf("ui.subtitle");
+            if (_nickLabel != null) _nickLabel.text = GreyboxUiFactory.TextOf("ui.menu.nick_label");
+            if (_addrLabel != null) _addrLabel.text = GreyboxUiFactory.TextOf("ui.menu.addr_label");
+            if (_hostBtnLabel != null) _hostBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.host");
+            if (_soloBtnLabel != null) _soloBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.host_ai");
+            if (_joinBtnLabel != null) _joinBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.join");
+            if (_achBtnLabel != null) _achBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.achievements");
+            if (_settingsBtnLabel != null) _settingsBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.settings");
+            if (_logsBtnLabel != null) _logsBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.open_logs");
+            if (_privacyBtnLabel != null) _privacyBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.privacy");
+            if (_quitBtnLabel != null) _quitBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.quit");
+            if (_statusLabel != null) _statusLabel.text = GreyboxUiFactory.TextOf(_lastNoticeKey);
         }
 
         private void OnClickHost()
         {
             if (_flow == null) return;
-            string nick = _nameInput != null ? _nameInput.text : "Host";
-            _flow.HostRoom(nick, AppFlow.DefaultPort, false);
+            _flow.HostRoom(_nameInput != null ? _nameInput.text : "Host", AppFlow.DefaultPort, false);
         }
 
         private void OnClickSoloAi()
         {
             if (_flow == null) return;
-            string nick = _nameInput != null ? _nameInput.text : "Host";
-            _flow.HostRoom(nick, AppFlow.DefaultPort, true);
+            _flow.HostRoom(_nameInput != null ? _nameInput.text : "Host", AppFlow.DefaultPort, true);
         }
 
         private void OnClickJoin()
         {
             if (_flow == null) return;
-            string addr = _addressInput != null ? _addressInput.text : "127.0.0.1";
-            string nick = _nameInput != null ? _nameInput.text : "Client";
-            _flow.JoinRoom(addr, AppFlow.DefaultPort, nick);
+            _flow.JoinRoom(_addressInput != null ? _addressInput.text : "127.0.0.1", AppFlow.DefaultPort, _nameInput != null ? _nameInput.text : "Client");
         }
-
-        private void OnClickSettings() => _onOpenSettings?.Invoke();
-
-        private void OnClickQuit() => Application.Quit();
     }
 }

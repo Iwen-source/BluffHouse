@@ -7,25 +7,65 @@ using UnityEngine;
 
 namespace BluffHouse.Game.Localization
 {
-    /// <summary>轻量化 CSV 本地化字典：由序列化 TextAsset 装载（严禁使用 Resources.Load）。</summary>
+    /// <summary>双语 CSV 本地化字典：支持简体中文与英文即时切换并通知 UI 刷新（杜绝运行时动态资源路径加载）。</summary>
     public static class Localizer
     {
-        private static readonly Dictionary<string, string> Entries = new Dictionary<string, string>(StringComparer.Ordinal);
+        /// <summary>简体中文语言标识。</summary>
+        public const string LangZhHans = "zh-Hans";
+        /// <summary>英文语言标识。</summary>
+        public const string LangEn = "en";
 
-        /// <summary>当前已加载的词条数量。</summary>
-        public static int EntryCount => Entries.Count;
+        private static readonly Dictionary<string, Dictionary<string, string>> Tables =
+            new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
 
-        /// <summary>从 Unity TextAsset 装载 CSV 本地化表。</summary>
+        private static string _currentLanguage = LangZhHans;
+
+        /// <summary>当前激活的语言代码（zh-Hans 或 en）。</summary>
+        public static string CurrentLanguage => _currentLanguage;
+
+        /// <summary>当前语言已加载的词条数量。</summary>
+        public static int EntryCount => GetActiveTable().Count;
+
+        /// <summary>语言切换通知事件（参数为新语言代码）。</summary>
+        public static event Action<string>? OnLanguageChanged;
+
+        /// <summary>从双语配置资产一次性装载中英两份词表并切换至目标语言。</summary>
+        public static void LoadFromSettings(StringTableSettings? settings, string? preferredLanguage = null)
+        {
+            if (settings == null) return;
+            if (settings.ZhHansCsv != null) LoadLanguageAsset(LangZhHans, settings.ZhHansCsv);
+            if (settings.EnCsv != null) LoadLanguageAsset(LangEn, settings.EnCsv);
+            string target = !string.IsNullOrWhiteSpace(preferredLanguage) ? preferredLanguage! : settings.DefaultLanguage;
+            SetLanguage(target);
+        }
+
+        /// <summary>从单个 Unity TextAsset 装载到当前语言表（兼容 M4 调用）。</summary>
         public static void LoadFromAsset(TextAsset? csvAsset)
         {
             if (csvAsset == null || string.IsNullOrEmpty(csvAsset.text)) return;
-            LoadFromCsv(csvAsset.text);
+            LoadLanguageCsv(_currentLanguage, csvAsset.text);
         }
 
-        /// <summary>从 CSV 纯文本解析 key,value 词条并覆盖更新内存字典。</summary>
-        public static void LoadFromCsv(string csvText)
+        /// <summary>从指定 TextAsset 装载到目标语言表。</summary>
+        public static void LoadLanguageAsset(string languageCode, TextAsset? csvAsset)
         {
-            if (string.IsNullOrWhiteSpace(csvText)) return;
+            if (csvAsset == null || string.IsNullOrEmpty(csvAsset.text)) return;
+            LoadLanguageCsv(languageCode, csvAsset.text);
+        }
+
+        /// <summary>向当前语言表解析并写入 CSV 纯文本。</summary>
+        public static void LoadFromCsv(string csvText) => LoadLanguageCsv(_currentLanguage, csvText);
+
+        /// <summary>向指定语言表解析并写入 CSV 纯文本。</summary>
+        public static void LoadLanguageCsv(string languageCode, string csvText)
+        {
+            if (string.IsNullOrWhiteSpace(languageCode) || string.IsNullOrWhiteSpace(csvText)) return;
+            if (!Tables.TryGetValue(languageCode, out Dictionary<string, string>? dict))
+            {
+                dict = new Dictionary<string, string>(StringComparer.Ordinal);
+                Tables[languageCode] = dict;
+            }
+
             string[] lines = csvText.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
             for (int i = 0; i < lines.Length; i++)
             {
@@ -41,21 +81,52 @@ namespace BluffHouse.Game.Localization
                     val = val.Substring(1, val.Length - 2).Replace("\"\"", "\"");
                 }
 
-                Entries[key] = val;
+                dict[key] = val;
             }
         }
 
-        /// <summary>检查本地化表是否包含指定键。</summary>
-        public static bool HasKey(string key) => !string.IsNullOrEmpty(key) && Entries.ContainsKey(key);
+        /// <summary>切换当前界面语言并即时广播刷新通知。</summary>
+        public static void SetLanguage(string languageCode)
+        {
+            string normalized = string.Equals(languageCode, LangEn, StringComparison.OrdinalIgnoreCase)
+                ? LangEn
+                : LangZhHans;
+            if (string.Equals(_currentLanguage, normalized, StringComparison.Ordinal))
+            {
+                OnLanguageChanged?.Invoke(_currentLanguage);
+                return;
+            }
 
-        /// <summary>按键获取本地化文本（缺键时原样返回键名以便一眼排查遗漏）。</summary>
+            _currentLanguage = normalized;
+            OnLanguageChanged?.Invoke(_currentLanguage);
+        }
+
+        /// <summary>获取指定语言表的全部键只读集合（供双向覆盖率测试核验）。</summary>
+        public static IReadOnlyCollection<string> GetKeysForLanguage(string languageCode)
+        {
+            return Tables.TryGetValue(languageCode, out Dictionary<string, string>? dict)
+                ? (IReadOnlyCollection<string>)dict.Keys
+                : Array.Empty<string>();
+        }
+
+        /// <summary>检查当前语言表是否包含指定键。</summary>
+        public static bool HasKey(string key) => !string.IsNullOrEmpty(key) && GetActiveTable().ContainsKey(key);
+
+        /// <summary>按当前语言获取本地化文本（缺键时回退中文表，再缺返回键名）。</summary>
         public static string Get(string key)
         {
             if (string.IsNullOrEmpty(key)) return string.Empty;
-            return Entries.TryGetValue(key, out string? value) ? value : key;
+            Dictionary<string, string> active = GetActiveTable();
+            if (active.TryGetValue(key, out string? value)) return value;
+            if (Tables.TryGetValue(LangZhHans, out Dictionary<string, string>? zh) && zh.TryGetValue(key, out string? zhVal))
+            {
+                return zhVal;
+            }
+
+            return key;
         }
 
-        /// <summary>按键获取模板文本并按 InvariantCulture 填充占位参数。</summary>
+        /// <summary>按当前语言获取模板文本并以 InvariantCulture 填充参数。</summary>
         public static string Format(string key, params object[] args)
         {
             string template = Get(key);
@@ -68,6 +139,17 @@ namespace BluffHouse.Game.Localization
             {
                 return template;
             }
+        }
+
+        private static Dictionary<string, string> GetActiveTable()
+        {
+            if (!Tables.TryGetValue(_currentLanguage, out Dictionary<string, string>? dict))
+            {
+                dict = new Dictionary<string, string>(StringComparer.Ordinal);
+                Tables[_currentLanguage] = dict;
+            }
+
+            return dict;
         }
     }
 }

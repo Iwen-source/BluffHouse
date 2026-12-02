@@ -3,7 +3,10 @@
 using System.Collections;
 using BluffHouse.Game.Audio;
 using BluffHouse.Game.Bootstrap;
+using BluffHouse.Game.Localization;
+using BluffHouse.Game.Meta;
 using BluffHouse.Game.Table;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -11,12 +14,13 @@ using UnityEngine.UI;
 
 namespace BluffHouse.UI.Screens
 {
-    /// <summary>UI 根装配器：显式绑定 GameBootstrap、四块界面、设置弹窗以及进入对局时的 3D Table.unity 叠加加载。</summary>
+    /// <summary>UI 根装配器：管理双语加载、四屏流程、设置/成就/举报/隐私弹窗、新手引导、成就 Toast 与 3D Table.unity 叠加切换。</summary>
     public sealed class GreyboxAppRoot : MonoBehaviour
     {
         private const string TableSceneName = "Table";
 
         [SerializeField] private TextAsset? _localizationCsv;
+        [SerializeField] private StringTableSettings? _stringTableSettings;
         [SerializeField] private Sprite? _roundedUiSprite;
         [SerializeField] private AudioBank? _audioBank;
 
@@ -27,20 +31,40 @@ namespace BluffHouse.UI.Screens
         private TableHud? _table;
         private ResultScreen? _result;
         private SettingsPanel? _settings;
+        private AchievementsPanel? _achievements;
+        private ModerationPanel? _moderation;
+        private TutorialOverlay? _tutorial;
+        private PrivacyPanel? _privacy;
+        private RectTransform? _toastPanel;
+        private TextMeshProUGUI? _toastLabel;
+        private float _toastHideAt;
         private bool _tableSceneLoaded;
         private bool _tableSceneLoading;
 
-        /// <summary>由 Editor 构建工具注入序列化主题资源（杜绝 Resources.Load）。</summary>
-        public void ConfigureAssets(TextAsset? localizationCsv, Sprite? roundedUiSprite, AudioBank? audioBank)
+        /// <summary>由 Editor 构建工具注入序列化主题与双语表资源。</summary>
+        public void ConfigureAssets(
+            TextAsset? localizationCsv,
+            Sprite? roundedUiSprite,
+            AudioBank? audioBank,
+            StringTableSettings? stringTableSettings = null)
         {
             _localizationCsv = localizationCsv;
             _roundedUiSprite = roundedUiSprite;
             _audioBank = audioBank;
+            if (stringTableSettings != null) _stringTableSettings = stringTableSettings;
         }
 
         private void Start()
         {
-            GreyboxUiFactory.ConfigureTheme(_roundedUiSprite, _localizationCsv);
+            AudioSettingsData saved = AudioSettingsStore.Load();
+            if (_stringTableSettings != null)
+            {
+                Localizer.LoadFromSettings(_stringTableSettings, saved.languageCode);
+            }
+
+            GreyboxUiFactory.ConfigureTheme(_roundedUiSprite, _stringTableSettings == null ? _localizationCsv : null);
+            NullVoiceService.Active.IsFreeMic = saved.voiceFreeMic;
+
             _bootCamera = Camera.main;
             EnsureAudioListener();
             EnsureMenuAudioDirector();
@@ -55,14 +79,27 @@ namespace BluffHouse.UI.Screens
             _lobby = CreateScreen<LobbyScreen>(canvas.transform, "LobbyScreen");
             _table = CreateScreen<TableHud>(canvas.transform, "TableHud");
             _result = CreateScreen<ResultScreen>(canvas.transform, "ResultScreen");
+            _tutorial = CreateScreen<TutorialOverlay>(canvas.transform, "TutorialOverlay");
             _settings = CreateScreen<SettingsPanel>(canvas.transform, "SettingsPanel");
+            _achievements = CreateScreen<AchievementsPanel>(canvas.transform, "AchievementsPanel");
+            _moderation = CreateScreen<ModerationPanel>(canvas.transform, "ModerationPanel");
+            _privacy = CreateScreen<PrivacyPanel>(canvas.transform, "PrivacyPanel");
 
             _settings.Initialize();
-            _menu.Initialize(flow, _settings.Show);
+            _achievements.Initialize();
+            _moderation.Initialize();
+            _privacy.Initialize();
+            _tutorial.Initialize();
+            _menu.Initialize(flow, _settings.Show, _achievements.Show, _privacy.Show);
             _lobby.Initialize(flow);
-            _table.Initialize(flow, _settings.Show);
+            _table.Initialize(flow, _settings.Show, OpenModerationForSeat);
             _result.Initialize(flow);
 
+            _toastPanel = GreyboxUiFactory.CreateCardPanel(canvas.transform, "AchToast", new Vector2(0f, 326f), new Vector2(460f, 44f), new Color(0.62f, 0.44f, 0.14f, 0.96f));
+            _toastLabel = GreyboxUiFactory.CreateLabel(_toastPanel, "Text", string.Empty, 17f, TextAlignmentOptions.Center, Vector2.zero, new Vector2(440f, 36f));
+            _toastPanel.gameObject.SetActive(false);
+
+            AchievementService.Instance.OnAchievementUnlocked += HandleAchievementUnlocked;
             flow.OnScreenChanged += SwitchScreen;
             flow.OnNoticeKey += key => _menu.ShowNotice(key);
             SwitchScreen(flow.CurrentScreen);
@@ -70,11 +107,39 @@ namespace BluffHouse.UI.Screens
 
         private void Update()
         {
+            if (_toastPanel != null && _toastPanel.gameObject.activeSelf && Time.unscaledTime >= _toastHideAt)
+            {
+                _toastPanel.gameObject.SetActive(false);
+            }
+
             if (_bootstrap == null) return;
             AppScreenState state = _bootstrap.Flow.CurrentScreen;
             if (state == AppScreenState.Lobby) _lobby?.Refresh();
             else if (state == AppScreenState.Table) _table?.Refresh();
             else if (state == AppScreenState.Result) _result?.Refresh();
+        }
+
+        private void OnDestroy()
+        {
+            AchievementService.Instance.OnAchievementUnlocked -= HandleAchievementUnlocked;
+            NullVoiceService.Active.SetTableActive(false);
+        }
+
+        private void OpenModerationForSeat(int seat, string displayName)
+        {
+            if (_moderation == null || _bootstrap == null) return;
+            ulong reporter = _bootstrap.Flow.LocalAccountId;
+            int seed = TableController.Active != null ? TableController.Active.CurrentMatchSeed : 0;
+            _moderation.ShowForSeat(seat, displayName, (ulong)(900000 + seat), reporter, seed);
+        }
+
+        private void HandleAchievementUnlocked(string apiName)
+        {
+            if (_toastPanel == null || _toastLabel == null) return;
+            string achName = GreyboxUiFactory.TextOf("ach." + apiName + ".name");
+            _toastLabel.text = GreyboxUiFactory.FormatOf("ui.ach.toast", achName);
+            _toastPanel.gameObject.SetActive(true);
+            _toastHideAt = Time.unscaledTime + 3.2f;
         }
 
         private void SwitchScreen(AppScreenState screen)
@@ -83,6 +148,7 @@ namespace BluffHouse.UI.Screens
             if (_lobby != null) _lobby.gameObject.SetActive(screen == AppScreenState.Lobby);
             if (_table != null) _table.gameObject.SetActive(screen == AppScreenState.Table);
             if (_result != null) _result.gameObject.SetActive(screen == AppScreenState.Result);
+            if (screen != AppScreenState.Table) _moderation?.Hide();
 
             bool needTableScene = screen == AppScreenState.Table || screen == AppScreenState.Result;
             if (needTableScene && !_tableSceneLoaded && !_tableSceneLoading)
@@ -100,10 +166,7 @@ namespace BluffHouse.UI.Screens
             if (!Application.CanStreamedLevelBeLoaded(TableSceneName)) yield break;
             _tableSceneLoading = true;
             AsyncOperation? op = SceneManager.LoadSceneAsync(TableSceneName, LoadSceneMode.Additive);
-            if (op != null)
-            {
-                while (!op.isDone) yield return null;
-            }
+            if (op != null) { while (!op.isDone) yield return null; }
 
             _tableSceneLoading = false;
             _tableSceneLoaded = true;
@@ -118,6 +181,8 @@ namespace BluffHouse.UI.Screens
                     TableController.Active.EventPlayer.OnRedFlashChanged += _table.SetRedFlashAlpha;
                 }
             }
+
+            _tutorial?.Refresh();
         }
 
         private IEnumerator CoUnloadTableScene()
@@ -127,6 +192,7 @@ namespace BluffHouse.UI.Screens
                 TableController.Active.EventPlayer.OnRedFlashChanged -= _table.SetRedFlashAlpha;
             }
 
+            NullVoiceService.Active.SetTableActive(false);
             _table?.SetRedFlashAlpha(0f);
             _table?.SetHas3DSceneBackground(false);
             if (_bootCamera != null) _bootCamera.gameObject.SetActive(true);
@@ -136,10 +202,7 @@ namespace BluffHouse.UI.Screens
             if (scene.IsValid() && scene.isLoaded)
             {
                 AsyncOperation? op = SceneManager.UnloadSceneAsync(TableSceneName);
-                if (op != null)
-                {
-                    while (!op.isDone) yield return null;
-                }
+                if (op != null) { while (!op.isDone) yield return null; }
             }
         }
 

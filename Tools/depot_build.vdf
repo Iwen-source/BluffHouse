@@ -1,0 +1,14 @@
+"DepotBuildConfig"
+{
+    "DepotID" "YOUR_STEAM_DEPOT_ID"
+    "FileMapping"
+    {
+        "LocalPath" "*"
+        "DepotPath" "."
+        "recursive" "1"
+    }
+    "FileExclusion" "*.pdb"
+    "FileExclusion" "*_BurstDebugInformation_DoNotShip\*"
+    "FileExclusion" "*_BackUpThisFolder_ButDontShipItWithYourGame\*"
+    "FileExclusion" "steam_appid.txt"
+}

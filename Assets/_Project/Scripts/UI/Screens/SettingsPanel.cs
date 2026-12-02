@@ -2,15 +2,27 @@
 
 using System.Globalization;
 using BluffHouse.Game.Audio;
+using BluffHouse.Game.Localization;
+using BluffHouse.Game.Meta;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace BluffHouse.UI.Screens
 {
-    /// <summary>音频设置弹窗：提供 Master / Music / SFX 三条音量控制，即时生效并写入 settings.json。</summary>
+    /// <summary>设置弹窗：三条音量 + 中英语言即时切换 + 语音模式（按键 V / 自由麦）+ 打开日志目录，统一持久化至 settings.json。</summary>
     public sealed class SettingsPanel : MonoBehaviour
     {
+        private TextMeshProUGUI? _titleLabel;
+        private TextMeshProUGUI? _masterLabel;
+        private TextMeshProUGUI? _musicLabel;
+        private TextMeshProUGUI? _sfxLabel;
+        private TextMeshProUGUI? _langLabel;
+        private TextMeshProUGUI? _voiceLabel;
+        private TextMeshProUGUI? _voiceModeBtnLabel;
+        private TextMeshProUGUI? _voiceHintLabel;
+        private TextMeshProUGUI? _openLogsBtnLabel;
+        private TextMeshProUGUI? _closeBtnLabel;
         private Slider? _masterSlider;
         private Slider? _musicSlider;
         private Slider? _sfxSlider;
@@ -18,71 +30,118 @@ namespace BluffHouse.UI.Screens
         private TextMeshProUGUI? _musicVal;
         private TextMeshProUGUI? _sfxVal;
         private bool _updatingUi;
+        private bool _freeMic;
 
-        /// <summary>构建音频设置面板控件。</summary>
+        /// <summary>构建设置面板控件。</summary>
         public void Initialize()
         {
-            RectTransform backdrop = GreyboxUiFactory.CreatePanel(transform, "SettingsBackdrop", new Color(0.04f, 0.03f, 0.03f, 0.78f));
-            RectTransform card = GreyboxUiFactory.CreateCardPanel(backdrop, "SettingsCard", Vector2.zero, new Vector2(560f, 360f), new Color(0.14f, 0.11f, 0.10f, 0.98f));
+            RectTransform backdrop = GreyboxUiFactory.CreatePanel(transform, "SettingsBackdrop", new Color(0.04f, 0.03f, 0.03f, 0.80f));
+            RectTransform card = GreyboxUiFactory.CreateCardPanel(backdrop, "SettingsCard", Vector2.zero, new Vector2(624f, 520f), new Color(0.14f, 0.11f, 0.10f, 0.98f));
 
-            GreyboxUiFactory.CreateLabel(card, "Title", GreyboxUiFactory.TextOf("ui.settings.title"), 30f, TextAlignmentOptions.Center, new Vector2(0f, 128f), new Vector2(480f, 48f));
+            _titleLabel = GreyboxUiFactory.CreateLabel(card, "Title", string.Empty, 28f, TextAlignmentOptions.Center, new Vector2(0f, 216f), new Vector2(540f, 44f));
 
-            CreateRow(card, "Master", "ui.settings.master", 56f, out _masterSlider, out _masterVal);
-            CreateRow(card, "Music", "ui.settings.music", -8f, out _musicSlider, out _musicVal);
-            CreateRow(card, "Sfx", "ui.settings.sfx", -72f, out _sfxSlider, out _sfxVal);
+            CreateSliderRow(card, "Master", 148f, out _masterLabel, out _masterSlider, out _masterVal);
+            CreateSliderRow(card, "Music", 96f, out _musicLabel, out _musicSlider, out _musicVal);
+            CreateSliderRow(card, "Sfx", 44f, out _sfxLabel, out _sfxSlider, out _sfxVal);
 
-            GreyboxUiFactory.CreateButton(card, "CloseBtn", GreyboxUiFactory.TextOf("ui.settings.close"), new Vector2(0f, -136f), new Vector2(200f, 48f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
+            _langLabel = GreyboxUiFactory.CreateLabel(card, "LangLabel", string.Empty, 18f, TextAlignmentOptions.MidlineLeft, new Vector2(-196f, -20f), new Vector2(180f, 36f));
+            GreyboxUiFactory.CreateButton(card, "LangZhBtn", GreyboxUiFactory.TextOf("ui.settings.lang_zh"), new Vector2(12f, -20f), new Vector2(132f, 38f), new Color(0.24f, 0.36f, 0.52f, 1f), () => SelectLanguage(Localizer.LangZhHans));
+            GreyboxUiFactory.CreateButton(card, "LangEnBtn", GreyboxUiFactory.TextOf("ui.settings.lang_en"), new Vector2(160f, -20f), new Vector2(132f, 38f), new Color(0.24f, 0.36f, 0.52f, 1f), () => SelectLanguage(Localizer.LangEn));
+
+            _voiceLabel = GreyboxUiFactory.CreateLabel(card, "VoiceLabel", string.Empty, 18f, TextAlignmentOptions.MidlineLeft, new Vector2(-196f, -80f), new Vector2(180f, 36f));
+            var voiceBtn = GreyboxUiFactory.CreateButton(card, "VoiceModeBtn", string.Empty, new Vector2(86f, -80f), new Vector2(280f, 38f), new Color(0.32f, 0.28f, 0.20f, 1f), ToggleVoiceMode);
+            _voiceModeBtnLabel = voiceBtn.GetComponentInChildren<TextMeshProUGUI>();
+            _voiceHintLabel = GreyboxUiFactory.CreateLabel(card, "VoiceHint", string.Empty, 14f, TextAlignmentOptions.Center, new Vector2(0f, -124f), new Vector2(560f, 32f));
+
+            var logsBtn = GreyboxUiFactory.CreateButton(card, "OpenLogsBtn", string.Empty, new Vector2(-120f, -196f), new Vector2(216f, 44f), new Color(0.28f, 0.24f, 0.22f, 1f), () => PrivacyMask.OpenLogDirectory());
+            _openLogsBtnLabel = logsBtn.GetComponentInChildren<TextMeshProUGUI>();
+            var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(120f, -196f), new Vector2(216f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
+            _closeBtnLabel = closeBtn.GetComponentInChildren<TextMeshProUGUI>();
+
+            Localizer.OnLanguageChanged += _ => RefreshTexts();
+            RefreshTexts();
             gameObject.SetActive(false);
         }
 
-        /// <summary>打开设置弹窗并从当前音频配置刷新滑块值。</summary>
+        /// <summary>打开设置弹窗并回填最新设置值。</summary>
         public void Show()
         {
-            AudioSettingsData data = AudioDirector.Active != null
-                ? new AudioSettingsData
-                {
-                    masterVolume = AudioDirector.Active.MasterVolume,
-                    musicVolume = AudioDirector.Active.MusicVolume,
-                    sfxVolume = AudioDirector.Active.SfxVolume
-                }
-                : AudioSettingsStore.Load();
+            AudioSettingsData data = AudioSettingsStore.Load();
+            if (AudioDirector.Active != null)
+            {
+                data.masterVolume = AudioDirector.Active.MasterVolume;
+                data.musicVolume = AudioDirector.Active.MusicVolume;
+                data.sfxVolume = AudioDirector.Active.SfxVolume;
+            }
 
+            _freeMic = data.voiceFreeMic;
             _updatingUi = true;
             if (_masterSlider != null) _masterSlider.value = data.masterVolume;
             if (_musicSlider != null) _musicSlider.value = data.musicVolume;
             if (_sfxSlider != null) _sfxSlider.value = data.sfxVolume;
             _updatingUi = false;
+
             RefreshValueLabels(data.masterVolume, data.musicVolume, data.sfxVolume);
+            RefreshTexts();
             gameObject.SetActive(true);
         }
 
         /// <summary>保存设置并关闭弹窗。</summary>
         public void Hide()
         {
-            ApplyCurrentVolumes(save: true);
+            SaveAllSettings();
             gameObject.SetActive(false);
         }
 
-        private void CreateRow(
+        /// <summary>按当前语言刷新全部设置面板标签。</summary>
+        public void RefreshTexts()
+        {
+            if (_titleLabel != null) _titleLabel.text = GreyboxUiFactory.TextOf("ui.settings.title");
+            if (_masterLabel != null) _masterLabel.text = GreyboxUiFactory.TextOf("ui.settings.master");
+            if (_musicLabel != null) _musicLabel.text = GreyboxUiFactory.TextOf("ui.settings.music");
+            if (_sfxLabel != null) _sfxLabel.text = GreyboxUiFactory.TextOf("ui.settings.sfx");
+            if (_langLabel != null) _langLabel.text = GreyboxUiFactory.TextOf("ui.settings.language");
+            if (_voiceLabel != null) _voiceLabel.text = GreyboxUiFactory.TextOf("ui.settings.voice_mode");
+            if (_voiceModeBtnLabel != null) _voiceModeBtnLabel.text = GreyboxUiFactory.TextOf(_freeMic ? "ui.settings.voice_free" : "ui.settings.voice_ptt");
+            if (_voiceHintLabel != null) _voiceHintLabel.text = GreyboxUiFactory.TextOf("ui.settings.voice_hint");
+            if (_openLogsBtnLabel != null) _openLogsBtnLabel.text = GreyboxUiFactory.TextOf("ui.settings.open_logs");
+            if (_closeBtnLabel != null) _closeBtnLabel.text = GreyboxUiFactory.TextOf("ui.settings.close");
+        }
+
+        private void CreateSliderRow(
             RectTransform card,
             string id,
-            string locKey,
             float y,
+            out TextMeshProUGUI label,
             out Slider slider,
             out TextMeshProUGUI valueLabel)
         {
-            GreyboxUiFactory.CreateLabel(card, id + "Label", GreyboxUiFactory.TextOf(locKey), 20f, TextAlignmentOptions.MidlineLeft, new Vector2(-176f, y), new Vector2(180f, 40f));
-            slider = GreyboxUiFactory.CreateSlider(card, id + "Slider", new Vector2(36f, y), new Vector2(224f, 32f), 0.8f, _ => OnSliderChanged());
-            valueLabel = GreyboxUiFactory.CreateLabel(card, id + "Val", "80%", 18f, TextAlignmentOptions.MidlineRight, new Vector2(204f, y), new Vector2(80f, 40f));
+            label = GreyboxUiFactory.CreateLabel(card, id + "Label", string.Empty, 18f, TextAlignmentOptions.MidlineLeft, new Vector2(-196f, y), new Vector2(180f, 36f));
+            slider = GreyboxUiFactory.CreateSlider(card, id + "Slider", new Vector2(40f, y), new Vector2(240f, 28f), 0.8f, _ => OnSliderChanged());
+            valueLabel = GreyboxUiFactory.CreateLabel(card, id + "Val", "80%", 17f, TextAlignmentOptions.MidlineRight, new Vector2(224f, y), new Vector2(80f, 36f));
         }
 
         private void OnSliderChanged()
         {
             if (_updatingUi) return;
-            ApplyCurrentVolumes(save: true);
+            SaveAllSettings();
         }
 
-        private void ApplyCurrentVolumes(bool save)
+        private void SelectLanguage(string langCode)
+        {
+            Localizer.SetLanguage(langCode);
+            SaveAllSettings();
+        }
+
+        private void ToggleVoiceMode()
+        {
+            _freeMic = !_freeMic;
+            NullVoiceService.Active.IsFreeMic = _freeMic;
+            RefreshTexts();
+            SaveAllSettings();
+        }
+
+        private void SaveAllSettings()
         {
             float m = _masterSlider != null ? _masterSlider.value : 0.85f;
             float mu = _musicSlider != null ? _musicSlider.value : 0.60f;
@@ -91,12 +150,16 @@ namespace BluffHouse.UI.Screens
 
             if (AudioDirector.Active != null)
             {
-                AudioDirector.Active.SetVolumes(m, mu, s, saveToDisk: save);
+                AudioDirector.Active.SetVolumes(m, mu, s, saveToDisk: false);
             }
-            else if (save)
-            {
-                AudioSettingsStore.Save(new AudioSettingsData { masterVolume = m, musicVolume = mu, sfxVolume = s });
-            }
+
+            AudioSettingsData existing = AudioSettingsStore.Load();
+            existing.masterVolume = m;
+            existing.musicVolume = mu;
+            existing.sfxVolume = s;
+            existing.languageCode = Localizer.CurrentLanguage;
+            existing.voiceFreeMic = _freeMic;
+            AudioSettingsStore.Save(existing);
         }
 
         private void RefreshValueLabels(float m, float mu, float s)

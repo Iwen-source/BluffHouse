@@ -34,3 +34,18 @@
 - 待人工实机验收项（`docs/14-P4-表现层与发布.md` §4）：1080p 与 720p 帧率/Draw Call/SetPass 面板核验、肉眼确认无粉色材质/占位文案、录制 60 秒对局演示视频。
 - 下一步：人工验收 M4 视觉与手感后进入 M5（Steam Voice 语音、举报/屏蔽、8 个成就统计、新手引导、中英双语本地化与一键构建/上传管线）。
 - 改动文件：`Assets/_Project/Art/**`, `Assets/_Project/Audio/**`, `Assets/_Project/Settings/{URP,Localization}/**`, `Assets/_Project/Scenes/{Boot,Table}.unity`, `Assets/_Project/Scripts/Game/{Audio,Localization,Presentation,Table}/**`, `Assets/_Project/Scripts/UI/Screens/**`, `Assets/_Project/Tools/SimRunner/{M4AssetBuilder,M4TableSceneBuilder}.cs`, `Assets/_Project/Tests/{EditMode/M4AssetAndLocTests,PlayMode/TablePresentationTests}.cs`, `ProjectSettings/{EditorBuildSettings,GraphicsSettings,QualitySettings}.asset`, `docs/STATE.md`。
+
+## M5（自动化与独立 IL2CPP 出包全部实测通过，待主人统一人工审核后打 tag `m5-rc`）
+- 完成内容：
+  - **双语本地化**：交付 `Loc_zh-Hans.csv`、`Loc_en.csv`、`StringTable.settings.asset` 与实时切换 `Localizer`（100% 双向 key 对齐，切换即时刷新全界面并持久化至 `settings.json`）。
+  - **8 成就与统计**：交付 `AchievementId`、`AchievementService`（`FIRST_WIN` / `WIN_WITHOUT_LYING` / `CALLED_THREE_IN_A_ROW` / `SURVIVE_FIVE_SPINS` / `WIN_WITH_ONE_CARD` / `FULL_HOUSE` / `NIGHT_OWL` / `COMEBACK`，支持 `ach_test <id>` 命令与 `achievements.json` 持久化）及 `SteamAchievementSync`。
+  - **举报与屏蔽**：交付 `PrivacyMask`（SteamID 仅输出后 4 位）、`ModerationService`（`moderation.json` 持久化 + `reports.jsonl` 追加记录 + 复制举报 ID）与牌桌席位弹窗 `ModerationPanel`。
+  - **语音系统**：交付 `IVoiceService` / `NullVoiceService` 与 `SteamVoiceService`（基于 Steamworks.NET 2025.165.0 `SteamUser.GetVoice` / `DecompressVoice`，默认按键说话 `V`，支持切换自由麦、单人音量、静音屏蔽过滤、说话头像亮绿框、离桌自动关闭与无 Steam 静默降级）。
+  - **新手引导与合规入口**：交付 3 步气泡引导 `TutorialService` / `TutorialOverlay`（看牌→出牌→质疑，支持跳过且持久化不再弹出）、`PrivacyPanel`、`AchievementsPanel` 与打开日志目录按钮。
+  - **一键构建与发布管线**：交付 `M5BuildTool.cs`、`Tools/build.ps1`、`Tools/upload_steam.ps1`、`Tools/app_build.vdf`、`Tools/depot_build.vdf`、`docs/StorePage.md`、`docs/Playtest.md`；PlayerSettings 已配置 IL2CPP + .NET Standard 2.1 + Managed Stripping Level = Low + `0.5.0`。
+- 验收结果：
+  - 静态审计：`Assets/_Project` 编译 0 error / 0 warning；全项目 `.cs` 单文件均 ≤ 400 行；`Core/` 与 `Net/` 零改动。
+  - 自动化测试：EditMode 全量 `54/54 Passed`（含 M5 双语对齐、8 成就逻辑与 `ach_test`、举报脱敏、引导跳过 4 条新增）；PlayMode 全量 `11/11 Passed`（含 M5 语音降级 1 条新增）。
+  - 独立出包实测：`Tools/build.ps1` 一次性构建成功，纯净发布目录 `Build/Windows/BluffHouse.exe` 体积 **110.23 MB**（< 500 MB），分发包 `Build/BluffHouse-Windows-0.5.0.zip` 体积 **37.1 MB**；真机冷启动 `BluffHouse.exe` 5s 稳定运行且 `Player.log` **0 错误**。
+- 待主人统一人工审核项：双机 Steam 联机与语音实测、编辑器 1080p/720p 帧率/Draw Call 实测、中英界面肉眼复核与 60s 演示录屏；全部满意后可依次打 `m3-done` / `m4-done` / `m5-rc` tag。
+- 改动文件：`Assets/_Project/Settings/Localization/**`, `Assets/_Project/Scripts/Game/{Audio,Localization,Meta,Table}/**`, `Assets/_Project/Scripts/Platform/Steam/{SteamVoiceService,SteamAchievementSync,SteamFlowBridge}.cs`, `Assets/_Project/Scripts/UI/Screens/**`, `Assets/_Project/Tools/SimRunner/M5BuildTool.cs`, `Assets/_Project/Tests/{EditMode/M5MetaAndLocalizationTests,PlayMode/M5VoiceAndUiTests}.cs`, `Tools/{build.ps1,upload_steam.ps1,app_build.vdf,depot_build.vdf}`, `docs/{StorePage,Playtest,STATE}.md`, `ProjectSettings/ProjectSettings.asset`。

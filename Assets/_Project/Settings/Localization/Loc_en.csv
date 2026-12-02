@@ -1,0 +1,143 @@
+key,value
+ui.title,BluffHouse
+ui.subtitle,First-Person 4-Player Liars' Bar Table
+ui.menu.host,Host Room
+ui.menu.host_ai,Solo Practice (vs 3 AI)
+ui.menu.join,Join Room
+ui.menu.settings,Settings
+ui.menu.achievements,Achievements & Stats
+ui.menu.open_logs,Open Logs Folder
+ui.menu.privacy,Privacy & Safety
+ui.menu.quit,Quit Game
+ui.menu.nick_label,Player Name
+ui.menu.addr_label,Host Address
+ui.mode.direct_ip,Direct IP Mode (127.0.0.1:7777)
+ui.mode.steam,Steam P2P Mode
+ui.lobby.title,Online Lobby
+ui.lobby.room_code,Room Code: {0}  |  Seat: {1}
+ui.lobby.seat_empty,Seat {0}: Empty
+ui.lobby.host_tag,[HOST]
+ui.lobby.ready_tag,[READY]
+ui.lobby.wait_tag,[WAITING]
+ui.lobby.ready,Ready
+ui.lobby.unready,Cancel Ready
+ui.lobby.start,Start Match
+ui.lobby.add_bot,Add AI
+ui.lobby.invite,Invite Friend
+ui.lobby.leave,Leave Room
+ui.table.target,Target Rank: {0}
+ui.table.turn_you,Turn #{0} | Your Turn | {1}s
+ui.table.turn_other,Turn #{0} | {1}'s Turn | {2}s
+ui.table.last_play,Last Play: {0} played {1} card(s)
+ui.table.last_play_none,Last Play: None
+ui.table.self_alive,Seat {0} (Alive)
+ui.table.self_dead,Seat {0} (Eliminated)
+ui.table.play,Play Selected
+ui.table.challenge,LIAR! Challenge
+ui.table.challenge_confirm,Confirm LIAR!
+ui.table.pass,Pass
+ui.table.leave,Leave Table
+ui.table.cards_unit, cards
+ui.table.seat_out,OUT
+ui.table.you_tag,You
+ui.table.banner_play,{0} claims {1} x {2}
+ui.table.banner_challenge_lie,{0} called {1}: LIAR CAUGHT! {2} spins the revolver
+ui.table.banner_challenge_truth,{0} called {1}: ALL HONEST! {2} spins the revolver
+ui.table.banner_roulette_safe,{0} pulled the trigger... CLICK! Survived!
+ui.table.banner_roulette_dead,{0} pulled the trigger... BANG! Eliminated!
+ui.table.banner_round_reset,New round! Target rank is now {0}
+ui.table.banner_error,Action rejected: {0}
+ui.table.hint_controls,Mouse Look | Click 1-3 Cards | Right-Click Clear | Hold V Voice
+ui.table.voice_ptt,Voice: Hold V to Talk
+ui.table.voice_free,Voice: Open Mic Active
+ui.table.voice_talking,Speaking...
+ui.result.title,Match Result
+ui.result.winner,Winner: {0}
+ui.result.winner_you,Victory! You survived the bar!
+ui.result.again,Play Again
+ui.result.lobby,Back to Lobby
+ui.settings.title,Audio & Language Settings
+ui.settings.master,Master Volume
+ui.settings.music,Music Volume
+ui.settings.sfx,SFX & Roulette Volume
+ui.settings.language,Language
+ui.settings.lang_zh,简体中文
+ui.settings.lang_en,English
+ui.settings.voice_mode,Voice Mode
+ui.settings.voice_ptt,Push-to-Talk (V, Recommended)
+ui.settings.voice_free,Open Mic (Noise Gate)
+ui.settings.voice_hint,Tip: Use headphones with Push-to-Talk (V) to prevent speaker echo.
+ui.settings.open_logs,Open Logs Folder
+ui.settings.close,Save & Close
+ui.mod.title,Player Actions: {0}
+ui.mod.volume,Player Voice Volume
+ui.mod.mute,Mute Player
+ui.mod.unmute,Unmute Player
+ui.mod.block,Block Player
+ui.mod.unblock,Unblock Player
+ui.mod.report_abuse,Report: Verbal Abuse
+ui.mod.report_cheat,Report: Suspected Cheating
+ui.mod.report_grief,Report: Griefing / AFK
+ui.mod.report_saved,Report logged. ID: {0}
+ui.mod.copy_id,Copy Report ID
+ui.mod.copied,Copied to clipboard: {0}
+ui.mod.blocked_tag,[BLOCKED]
+ui.mod.close,Close
+ui.ach.title,Achievements & Statistics
+ui.ach.unlocked,UNLOCKED
+ui.ach.locked,LOCKED
+ui.ach.toast,Achievement Unlocked: {0}
+ui.ach.cmd_placeholder,Console cmd (e.g. ach_test FIRST_WIN)
+ui.ach.cmd_run,Run Cmd
+ui.ach.close,Close
+ach.FIRST_WIN.name,First Blood
+ach.FIRST_WIN.desc,Win your very first BluffHouse match
+ach.WIN_WITHOUT_LYING.name,Pure Honesty
+ach.WIN_WITHOUT_LYING.desc,Win an entire match without telling a single lie
+ach.CALLED_THREE_IN_A_ROW.name,Lie Detector
+ach.CALLED_THREE_IN_A_ROW.desc,Catch 3 liars in a row
+ach.SURVIVE_FIVE_SPINS.name,Charmed Life
+ach.SURVIVE_FIVE_SPINS.desc,Survive 5 roulette pulls in a single match
+ach.WIN_WITH_ONE_CARD.name,Last Card Turnaround
+ach.WIN_WITH_ONE_CARD.desc,Get challenged on your final card and win the match
+ach.FULL_HOUSE.name,Full House
+ach.FULL_HOUSE.desc,Complete a match with 4 human players
+ach.NIGHT_OWL.name,Night Owl
+ach.NIGHT_OWL.desc,Finish a match between 02:00 and 05:00 local time
+ach.COMEBACK.name,Empty Hand Comeback
+ach.COMEBACK.desc,Win while down to 2 players and holding 0 cards
+ui.tut.title,Bartender's Quick Guide
+ui.tut.step1,Step 1 - Check Hand: Watch the Target Rank at the top. You may bluff with mismatched cards.
+ui.tut.step2,Step 2 - Play Cards: On your turn select 1-3 cards and click Play Selected. Right-click clears selection.
+ui.tut.step3,Step 3 - Call Liar: Suspect a bluff? Hit LIAR! to reveal their cards. The loser pulls the trigger!
+ui.tut.next,Got It
+ui.tut.finish,Let's Play
+ui.tut.skip,Skip Guide
+ui.privacy.title,Privacy Policy & Reporting
+ui.privacy.body,This game collects no extra personal data. Settings, achievements and moderation reports are stored locally with masked SteamIDs (last 4 digits only). Click any player seat at the table to mute, block or report.
+ui.privacy.close,Understood
+ui.notice.disconnected,Disconnected from host
+ui.error.host_failed,Failed to host room (port may be in use)
+ui.error.join_failed,Failed to join host
+ui.steam.room_full,Room is full (max 4 players)
+ui.steam.match_in_progress,Match already in progress
+ui.steam.host_left,Host left the room
+ui.steam.create_failed,Failed to create Steam lobby
+ui.steam.join_failed,Failed to join Steam lobby
+char.bartender,Bartender
+char.gambler,Gambler
+char.lady,Lady
+char.elder,Elder
+rank.Ace,A
+rank.Two,2
+rank.Three,3
+rank.Four,4
+rank.Five,5
+rank.Six,6
+rank.Seven,7
+rank.Eight,8
+rank.Nine,9
+rank.Ten,10
+rank.Jack,J
+rank.Queen,Q
+rank.King,K

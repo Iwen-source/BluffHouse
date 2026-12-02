@@ -2,13 +2,15 @@
 
 using System;
 using System.Globalization;
+using BluffHouse.Game.Audio;
 using BluffHouse.Game.Bootstrap;
+using BluffHouse.Game.Meta;
 using BluffHouse.Net.Session;
 using UnityEngine;
 
 namespace BluffHouse.Platform.Steam
 {
-    /// <summary>Steam 平台与 AppFlow 的运行时桥接器：Steam 可用时接管大厅/P2P/邀请，不可用时无缝回落直连模式。</summary>
+    /// <summary>Steam 平台与 AppFlow 的运行时桥接器：Steam 可用时接管大厅/P2P/邀请/语音/成就，不可用时无缝回落直连模式。</summary>
     public sealed class SteamFlowBridge : IDisposable
     {
         private static SteamFlowBridge? _activeBridge;
@@ -17,6 +19,7 @@ namespace BluffHouse.Platform.Steam
         private readonly SteamService _service;
         private readonly SteamLobbyService _lobby;
         private readonly SteamInviteHandler _invites;
+        private SteamVoiceService? _voiceService;
         private SteamTransport? _sharedTransport;
         private GameObject? _transportHost;
         private string _pendingHostNick = "Player";
@@ -78,6 +81,10 @@ namespace BluffHouse.Platform.Steam
             _flow.PlatformReadyHandler = ready => _lobby.SetReady(ready);
             _flow.SetPlatformMode(true, "ui.mode.steam");
 
+            AchievementService.Instance.SteamUnlockSync = apiName => SteamAchievementSync.TrySyncUnlock(apiName);
+            _voiceService = new SteamVoiceService { IsFreeMic = AudioSettingsStore.Load().voiceFreeMic };
+            NullVoiceService.Active = _voiceService;
+
             if (_invites.TryConsumePendingLobby(out ulong pendingLobbyId))
             {
                 _lobby.JoinLobby(pendingLobbyId);
@@ -96,6 +103,16 @@ namespace BluffHouse.Platform.Steam
             _invites.OnJoinLobbyRequested -= HandleJoinLobbyRequested;
             _invites.Dispose();
             _lobby.Dispose();
+            if (_voiceService != null)
+            {
+                _voiceService.Dispose();
+                if (ReferenceEquals(NullVoiceService.Active, _voiceService))
+                {
+                    NullVoiceService.Active = new NullVoiceService();
+                }
+
+                _voiceService = null;
+            }
             if (_transportHost != null)
             {
                 UnityEngine.Object.Destroy(_transportHost);

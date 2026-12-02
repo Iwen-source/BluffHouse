@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace BluffHouse.Game.Audio
 {
-    /// <summary>持久化音频设置数据结构（写入 Application.persistentDataPath/settings.json）。</summary>
+    /// <summary>持久化用户设置数据结构（写入 Application.persistentDataPath/settings.json）。</summary>
     [Serializable]
     public struct AudioSettingsData
     {
@@ -16,20 +16,29 @@ namespace BluffHouse.Game.Audio
         public float musicVolume;
         /// <summary>交互与轮盘音效音量（0..1）。</summary>
         public float sfxVolume;
+        /// <summary>界面语言代码（zh-Hans 或 en）。</summary>
+        public string languageCode;
+        /// <summary>语音是否为自由麦（false 表示默认按键说话 V）。</summary>
+        public bool voiceFreeMic;
+        /// <summary>新手引导是否已完成或跳过。</summary>
+        public bool tutorialCompleted;
 
-        /// <summary>创建默认平衡音量配置。</summary>
+        /// <summary>创建默认平衡配置。</summary>
         public static AudioSettingsData CreateDefault()
         {
             return new AudioSettingsData
             {
                 masterVolume = 0.85f,
                 musicVolume = 0.60f,
-                sfxVolume = 0.90f
+                sfxVolume = 0.90f,
+                languageCode = "zh-Hans",
+                voiceFreeMic = false,
+                tutorialCompleted = false
             };
         }
     }
 
-    /// <summary>负责将三条音量设置安全读写到 settings.json。</summary>
+    /// <summary>负责将音量、语言、语音模式与新手引导状态安全读写到 settings.json。</summary>
     public static class AudioSettingsStore
     {
         private const string FileName = "settings.json";
@@ -37,7 +46,7 @@ namespace BluffHouse.Game.Audio
         /// <summary>获取默认 settings.json 绝对路径。</summary>
         public static string DefaultPath => Path.Combine(Application.persistentDataPath, FileName);
 
-        /// <summary>从指定路径读取音量设置（缺失或损坏时回退默认值）。</summary>
+        /// <summary>从指定路径读取用户设置（缺失或损坏时回退默认值）。</summary>
         public static AudioSettingsData Load(string? pathOverride = null)
         {
             string path = string.IsNullOrEmpty(pathOverride) ? DefaultPath : pathOverride!;
@@ -47,7 +56,7 @@ namespace BluffHouse.Game.Audio
                 string json = File.ReadAllText(path);
                 if (string.IsNullOrWhiteSpace(json)) return AudioSettingsData.CreateDefault();
                 AudioSettingsData data = JsonUtility.FromJson<AudioSettingsData>(json);
-                return Clamp(data);
+                return Sanitize(data);
             }
             catch (Exception ex)
             {
@@ -56,7 +65,7 @@ namespace BluffHouse.Game.Audio
             }
         }
 
-        /// <summary>将三条音量设置写入 settings.json。</summary>
+        /// <summary>将用户设置写入 settings.json。</summary>
         public static bool Save(AudioSettingsData data, string? pathOverride = null)
         {
             string path = string.IsNullOrEmpty(pathOverride) ? DefaultPath : pathOverride!;
@@ -68,7 +77,7 @@ namespace BluffHouse.Game.Audio
                     Directory.CreateDirectory(dir);
                 }
 
-                string json = JsonUtility.ToJson(Clamp(data), true);
+                string json = JsonUtility.ToJson(Sanitize(data), true);
                 File.WriteAllText(path, json);
                 return true;
             }
@@ -79,11 +88,12 @@ namespace BluffHouse.Game.Audio
             }
         }
 
-        private static AudioSettingsData Clamp(AudioSettingsData data)
+        private static AudioSettingsData Sanitize(AudioSettingsData data)
         {
             data.masterVolume = Mathf.Clamp01(data.masterVolume);
             data.musicVolume = Mathf.Clamp01(data.musicVolume);
             data.sfxVolume = Mathf.Clamp01(data.sfxVolume);
+            if (string.IsNullOrWhiteSpace(data.languageCode)) data.languageCode = "zh-Hans";
             return data;
         }
     }

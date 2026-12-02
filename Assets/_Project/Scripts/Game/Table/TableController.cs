@@ -4,6 +4,7 @@ using System;
 using BluffHouse.Game.Audio;
 using BluffHouse.Game.Bootstrap;
 using BluffHouse.Game.Localization;
+using BluffHouse.Game.Meta;
 using BluffHouse.Game.Presentation;
 using BluffHouse.Net.Client;
 using BluffHouse.Net.Protocol;
@@ -11,7 +12,7 @@ using UnityEngine;
 
 namespace BluffHouse.Game.Table
 {
-    /// <summary>Table.unity 唯一场景总控入口：桥接 ClientStateMirror 下行事件到 3D 表现队列与音频，不写游戏规则。</summary>
+    /// <summary>Table.unity 唯一场景总控入口：桥接 ClientStateMirror 下行事件到 3D 表现队列、音频、语音与成就统计，不写游戏规则。</summary>
     public sealed class TableController : MonoBehaviour
     {
         [SerializeField] private TextAsset? _localizationCsv;
@@ -24,6 +25,11 @@ namespace BluffHouse.Game.Table
 
         private AppFlow? _flow;
         private ClientStateMirror? _boundMirror;
+        private int _currentMatchSeed;
+        private int _aliveBeforeWin = 4;
+
+        /// <summary>当前对局随机种子（供举报日志留痕）。</summary>
+        public int CurrentMatchSeed => _currentMatchSeed;
 
         /// <summary>当前激活的场景总控实例。</summary>
         public static TableController? Active { get; private set; }
@@ -71,6 +77,9 @@ namespace BluffHouse.Game.Table
             _boundMirror.OnStateChanged += HandleMirrorMessage;
             SyncFromCurrentState(_boundMirror);
             _audioDirector?.StartTableAmbience();
+            AchievementService.Instance.BeginMatch();
+            TutorialService.Instance.TryStartForMatch();
+            NullVoiceService.Active.SetTableActive(true);
         }
 
         /// <summary>供 UI 获取指定席位角色本地化名称。</summary>
@@ -101,9 +110,15 @@ namespace BluffHouse.Game.Table
             WireSubsystems();
         }
 
+        private void Update()
+        {
+            NullVoiceService.Active.Tick();
+        }
+
         private void OnDestroy()
         {
             UnbindMirror();
+            NullVoiceService.Active.SetTableActive(false);
             _audioDirector?.StopTableAmbience();
             if (Active == this) Active = null;
         }
@@ -157,7 +172,10 @@ namespace BluffHouse.Game.Table
             if (_eventPlayer == null) return;
             switch (msg)
             {
-                case MatchStartMsg _:
+                case MatchStartMsg start:
+                    _currentMatchSeed = start.Seed;
+                    _aliveBeforeWin = start.PlayerCount;
+                    AchievementService.Instance.BeginMatch();
                     _eventPlayer.ResetAll();
                     _handView?.ClearTablePile();
                     for (int i = 0; i < _seatViews.Length; i++)
@@ -182,21 +200,63 @@ namespace BluffHouse.Game.Table
 
                     break;
                 case ChallengeResolvedMsg challenge:
+                    int remainHand = _boundMirror != null ? _boundMirror.MyHandIds.Count : 0;
+                    AchievementService.Instance.RecordChallenge(
+                        challenge.Challenger == localSeat,
+                        challenge.Target == localSeat,
+                        challenge.Lie,
+                        remainHand);
                     _eventPlayer.EnqueueChallengeReveal(challenge.CardIds);
                     break;
                 case RouletteResultMsg roulette:
+                    if (roulette.Seat == localSeat)
+                    {
+                        AchievementService.Instance.RecordLocalRoulette(roulette.Survived);
+                    }
+
+                    if (!roulette.Survived && _boundMirror != null)
+                    {
+                        int alive = 0;
+                        for (int i = 0; i < _boundMirror.PlayerCount && i < 4; i++)
+                        {
+                            if (_boundMirror.AliveFlags[i] == 1) alive++;
+                        }
+
+                        _aliveBeforeWin = Math.Max(alive, 2);
+                    }
+
                     _eventPlayer.EnqueueRoulette(roulette.Seat, roulette.Survived, roulette.Seat == localSeat);
                     break;
                 case RoundResetMsg _:
                     _eventPlayer.EnqueueRoundReset();
                     break;
                 case MatchEndedMsg ended:
+                    int humanCount = _flow?.Server != null ? CountHumanPlayers(_flow) : (_boundMirror != null ? _boundMirror.PlayerCount : 1);
+                    int finalHand = _boundMirror != null ? _boundMirror.MyHandIds.Count : 0;
+                    AchievementService.Instance.RecordMatchEnded(
+                        ended.WinnerSeat == localSeat,
+                        humanCount,
+                        _aliveBeforeWin,
+                        finalHand);
                     _eventPlayer.EnqueueSettlement(ended.WinnerSeat, ended.WinnerSeat == localSeat);
                     break;
                 case SnapshotMsg snap:
                     _handView?.SyncHandImmediate(snap.MyCards);
                     break;
             }
+        }
+
+        private static int CountHumanPlayers(AppFlow flow)
+        {
+            if (flow.Server == null) return 1;
+            int humans = 0;
+            var seats = flow.Server.Registry.GetOccupiedOrdered();
+            for (int i = 0; i < seats.Count; i++)
+            {
+                if (!seats[i].IsBot) humans++;
+            }
+
+            return humans;
         }
     }
 }
