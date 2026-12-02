@@ -66,17 +66,16 @@ namespace BluffHouse.Tests.PlayMode
 
             // 推进完整一局（人类轮次通过真 UDP 出牌/质疑，AI 由 TurnTimer 自动推进）
             long simClock = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            long loopStartRealMs = simClock;
             int lastActedTurn = -1;
             int safetyFrames = 0;
-            while (flow.CurrentScreen != AppScreenState.Result && safetyFrames < 2000)
+            while (flow.CurrentScreen != AppScreenState.Result &&
+                   safetyFrames < 10000 &&
+                   DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - loopStartRealMs < 10000L)
             {
-                simClock += 300L;
-                flow.Tick(simClock);
-
                 ClientStateMirror state = flow.Client.State;
-                if (state.Phase == MatchPhase.AwaitingPlay &&
-                    state.ActiveSeat == state.MySeat &&
-                    state.TurnSeq != lastActedTurn)
+                bool isHumanTurn = state.Phase == MatchPhase.AwaitingPlay && state.ActiveSeat == state.MySeat;
+                if (isHumanTurn && state.TurnSeq != lastActedTurn)
                 {
                     lastActedTurn = state.TurnSeq;
                     if (state.CanChallenge && state.TurnSeq % 2 == 0)
@@ -92,6 +91,10 @@ namespace BluffHouse.Tests.PlayMode
                         flow.Client.SubmitPass();
                     }
                 }
+
+                // 仅在轮到 AI 时快速拨动服务端逻辑时钟，避免把正在通过真 UDP 传输中的人类指令误判超时
+                simClock += isHumanTurn ? 10L : 300L;
+                flow.Tick(simClock);
 
                 safetyFrames++;
                 yield return null;

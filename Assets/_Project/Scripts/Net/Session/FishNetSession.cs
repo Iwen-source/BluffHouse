@@ -190,10 +190,13 @@ namespace BluffHouse.Net.Session
             _transport.OnRemoteConnectionState -= HandleRemoteState;
             _transport.OnServerReceivedData -= HandleServerData;
             _transport.OnClientReceivedData -= HandleClientData;
-            _transport.Shutdown();
-            if (_ownsObject && _ownerObject != null)
+            if (_ownsObject)
             {
-                UnityEngine.Object.Destroy(_ownerObject);
+                _transport.Shutdown();
+                if (_ownerObject != null)
+                {
+                    UnityEngine.Object.Destroy(_ownerObject);
+                }
             }
         }
 

@@ -16,6 +16,8 @@ namespace BluffHouse.UI.Screens
         private AppFlow? _flow;
         private TextMeshProUGUI? _roomCodeLabel;
         private readonly TextMeshProUGUI?[] _seatLabels = new TextMeshProUGUI?[4];
+        private Button? _readyBtn;
+        private TextMeshProUGUI? _readyBtnLabel;
         private Button? _startBtn;
         private Button? _addBotBtn;
         private Button? _inviteBtn;
@@ -41,7 +43,8 @@ namespace BluffHouse.UI.Screens
                 _seatLabels[i] = GreyboxUiFactory.CreateLabel(slot, "Text", "SEAT " + i + " : EMPTY", 22f, TextAlignmentOptions.MidlineLeft, new Vector2(16f, 0f), new Vector2(520f, 48f));
             }
 
-            GreyboxUiFactory.CreateButton(root, "ReadyBtn", GreyboxUiFactory.TextOf("ui.lobby.ready"), new Vector2(-240f, -190f), new Vector2(150f, 52f), new Color(0.22f, 0.45f, 0.32f, 1f), OnClickToggleReady);
+            _readyBtn = GreyboxUiFactory.CreateButton(root, "ReadyBtn", GreyboxUiFactory.TextOf("ui.lobby.ready"), new Vector2(-240f, -190f), new Vector2(150f, 52f), new Color(0.22f, 0.45f, 0.32f, 1f), OnClickToggleReady);
+            _readyBtnLabel = _readyBtn.GetComponentInChildren<TextMeshProUGUI>();
             _startBtn = GreyboxUiFactory.CreateButton(root, "StartBtn", GreyboxUiFactory.TextOf("ui.lobby.start"), new Vector2(-80f, -190f), new Vector2(150f, 52f), new Color(0.20f, 0.38f, 0.60f, 1f), OnClickStart);
             _addBotBtn = GreyboxUiFactory.CreateButton(root, "AddBotBtn", GreyboxUiFactory.TextOf("ui.lobby.add_bot"), new Vector2(80f, -190f), new Vector2(150f, 52f), new Color(0.42f, 0.34f, 0.20f, 1f), OnClickAddBot);
             _inviteBtn = GreyboxUiFactory.CreateButton(root, "InviteBtn", GreyboxUiFactory.TextOf("ui.lobby.invite"), new Vector2(240f, -190f), new Vector2(150f, 52f), new Color(0.25f, 0.36f, 0.56f, 1f), OnClickInvite);
@@ -73,6 +76,11 @@ namespace BluffHouse.UI.Screens
                     string readyTag = p.Ready ? " [READY]" : " [WAIT]";
                     _seatLabels[p.Seat]!.text = string.Format(CultureInfo.InvariantCulture, "SEAT {0} : {1}{2}{3}", p.Seat, p.Name, hostTag, readyTag);
                 }
+            }
+
+            if (_readyBtnLabel != null)
+            {
+                _readyBtnLabel.text = GreyboxUiFactory.TextOf(_localReady ? "ui.lobby.unready" : "ui.lobby.ready");
             }
 
             bool isHost = state.MySeat >= 0 && state.MySeat == state.HostSeat;

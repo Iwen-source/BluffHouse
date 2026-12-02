@@ -109,12 +109,11 @@ namespace BluffHouse.Platform.Steam
             return _driver.DisconnectRemote(connectionId);
         }
 
-        /// <summary>关闭全部 P2P 套接字与监听。</summary>
+        /// <summary>关闭当前 P2P 套接字与监听（保留驱动实例以便同场二次建房复用）。</summary>
         public override void Shutdown()
         {
             StopClientInternal();
             StopServerInternal();
-            _driver.Dispose();
         }
 
         /// <summary>客户端发送可靠有序帧到房主。</summary>
@@ -165,7 +164,11 @@ namespace BluffHouse.Platform.Steam
         /// <summary>主动刷出待发缓冲区，降低回合制指令延迟。</summary>
         public override void IterateOutgoing(bool asServer) => _driver.FlushOutgoing(asServer);
 
-        private void OnDestroy() => Shutdown();
+        private void OnDestroy()
+        {
+            Shutdown();
+            _driver.Dispose();
+        }
 
         private void EnsureDriverBound()
         {

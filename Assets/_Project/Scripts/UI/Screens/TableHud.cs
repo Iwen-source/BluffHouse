@@ -42,6 +42,7 @@ namespace BluffHouse.UI.Screens
             RectTransform root = GreyboxUiFactory.CreatePanel(transform, "TableBg", new Color(0.08f, 0.14f, 0.11f, 1f));
 
             _selfStatusLabel = GreyboxUiFactory.CreateLabel(root, "SelfStatus", "YOU: SEAT 0 | ALIVE", 22f, TextAlignmentOptions.TopLeft, new Vector2(-420f, 300f), new Vector2(360f, 44f));
+            GreyboxUiFactory.CreateButton(root, "LeaveTableBtn", GreyboxUiFactory.TextOf("ui.lobby.leave"), new Vector2(540f, 305f), new Vector2(130f, 42f), new Color(0.45f, 0.18f, 0.18f, 1f), OnClickLeaveTable);
             _targetRankLabel = GreyboxUiFactory.CreateLabel(root, "TargetRank", "TARGET: K", 52f, TextAlignmentOptions.Center, new Vector2(0f, 265f), new Vector2(460f, 70f));
             _turnTimerLabel = GreyboxUiFactory.CreateLabel(root, "TurnTimer", "TURN 1 | 25s", 24f, TextAlignmentOptions.Center, new Vector2(0f, 200f), new Vector2(620f, 40f));
             _seatsSummaryLabel = GreyboxUiFactory.CreateLabel(root, "SeatsSummary", "S0:5  |  S1:5  |  S2:5  |  S3:5", 20f, TextAlignmentOptions.Center, new Vector2(0f, 145f), new Vector2(960f, 38f));
@@ -83,6 +84,7 @@ namespace BluffHouse.UI.Screens
             {
                 string turnOwner = isMyTurn ? "YOUR TURN" : string.Format(CultureInfo.InvariantCulture, "SEAT {0}", state.ActiveSeat);
                 _turnTimerLabel.text = string.Format(CultureInfo.InvariantCulture, "TURN #{0} | {1} | {2}s", state.TurnSeq, turnOwner, remainSec);
+                _turnTimerLabel.color = remainSec <= 5L ? new Color(0.95f, 0.30f, 0.25f, 1f) : Color.white;
             }
 
             RefreshSeatsSummary(state);
@@ -251,6 +253,12 @@ namespace BluffHouse.UI.Screens
         {
             _selectedCardIds.Clear();
             _flow?.Client?.SubmitPass();
+        }
+
+        private void OnClickLeaveTable()
+        {
+            _selectedCardIds.Clear();
+            _flow?.LeaveToMenu();
         }
     }
 }

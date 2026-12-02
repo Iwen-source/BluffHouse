@@ -18,6 +18,7 @@ namespace BluffHouse.UI.Screens
 
         private void Start()
         {
+            EnsureAudioListener();
             EnsureEventSystem();
             Canvas canvas = CreateRootCanvas();
 
@@ -78,6 +79,15 @@ namespace BluffHouse.UI.Screens
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280f, 720f);
             return canvas;
+        }
+
+        private static void EnsureAudioListener()
+        {
+            Camera? mainCam = Camera.main;
+            if (mainCam != null && mainCam.GetComponent<AudioListener>() == null)
+            {
+                mainCam.gameObject.AddComponent<AudioListener>();
+            }
         }
 
         private static void EnsureEventSystem()
