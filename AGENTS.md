@@ -11,6 +11,9 @@
 - UI：uGUI + TextMeshPro；本地化：Unity Localization
 - 版本控制：git，每个 mission 一次 commit
 
+## 环境依赖
+- `Packages/manifest.json` 中的 `com.coplaydev.unity-mcp` 为本机调试依赖，故意不提交，执行 `git checkout .` 后需手动恢复，否则将失去 Unity MCP 控制。
+
 ## 分层（asmdef 强制，禁止跨越）
 - Assets/_Project/Scripts/Core → 纯 C#，asmdef 勾选 noEngineReferences=true。
   禁止 using UnityEngine / Debug.Log / Coroutine / ScriptableObject。
