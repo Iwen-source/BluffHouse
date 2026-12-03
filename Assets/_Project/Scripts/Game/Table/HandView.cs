@@ -113,7 +113,7 @@ namespace BluffHouse.Game.Table
                 CardView card = SpawnCardObject("HandCard_" + i, _handAnchor, interactive: true);
                 card.Bind(cardIds[i], showFace: true);
                 card.transform.position = spawnWorld;
-                card.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                card.transform.rotation = CardView.TableFaceDownRotation;
                 _handCards.Add(card);
 
                 ComputeFanPose(i, count, false, false, out Vector3 targetLocalPos, out Quaternion targetLocalRot);
@@ -136,7 +136,7 @@ namespace BluffHouse.Game.Table
                 CardView card = SpawnCardObject("TableCard_" + _tableCards.Count, _tablePileAnchor, interactive: false);
                 card.Bind(-1, showFace: false);
                 card.transform.position = sourceWorldPos;
-                card.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                card.transform.rotation = _tablePileAnchor.rotation * CardView.TableFaceDownRotation;
                 _tableCards.Add(card);
 
                 float stackY = _tableCards.Count * 0.0022f;
@@ -144,7 +144,7 @@ namespace BluffHouse.Game.Table
                 float jitterZ = (((_tableCards.Count + 1) % 3) - 1) * 0.016f;
                 float yaw = ((_tableCards.Count * 37) % 50) - 25f;
                 Vector3 dstWorld = _tablePileAnchor.TransformPoint(new Vector3(jitterX, stackY, jitterZ));
-                Quaternion dstRot = _tablePileAnchor.rotation * Quaternion.Euler(90f, yaw, 0f);
+                Quaternion dstRot = _tablePileAnchor.rotation * Quaternion.Euler(0f, yaw, 0f) * CardView.TableFaceDownRotation;
                 card.AnimateWorldArcTo(dstWorld, dstRot, duration, 0.14f);
             }
 
@@ -173,7 +173,7 @@ namespace BluffHouse.Game.Table
 
                 float offsetX = (i - ((n - 1) * 0.5f)) * 0.095f;
                 card.transform.localPosition = new Vector3(offsetX, 0.025f, 0.05f);
-                card.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                card.transform.localRotation = CardView.TableFaceDownRotation;
                 AudioDirector.Active?.Play(SfxId.CardFlip, card.transform.position);
                 yield return card.AnimateFlipToFace(revealedCardIds[i], perCardDuration);
             }
@@ -249,21 +249,38 @@ namespace BluffHouse.Game.Table
 
         private CardView SpawnCardObject(string cardName, Transform parent, bool interactive)
         {
-            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = cardName;
+            GameObject go = new GameObject(cardName);
             go.transform.SetParent(parent, false);
-            go.transform.localScale = new Vector3(CardView.CardWidth, CardView.CardHeight, CardView.CardThickness);
-            if (!interactive)
+            go.transform.localScale = Vector3.one;
+            if (interactive)
             {
-                Collider? col = go.GetComponent<Collider>();
-                if (col != null) Destroy(col);
+                BoxCollider col = go.AddComponent<BoxCollider>();
+                col.size = new Vector3(CardView.CardWidth, CardView.CardHeight, CardView.CardThickness);
             }
 
-            MeshRenderer mr = go.GetComponent<MeshRenderer>();
-            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            float halfThick = CardView.CardThickness * 0.5f;
+            MeshRenderer frontMr = CreateCardFaceQuad("FrontQuad", go.transform, new Vector3(0f, 0f, -halfThick), Quaternion.identity);
+            MeshRenderer backMr = CreateCardFaceQuad("BackQuad", go.transform, new Vector3(0f, 0f, halfThick), Quaternion.Euler(0f, 180f, 0f));
+
             CardView view = go.AddComponent<CardView>();
-            view.Configure(mr, _sharedCardMaterial!);
+            view.Configure(frontMr, _sharedCardMaterial!, backMr);
             return view;
+        }
+
+        private static MeshRenderer CreateCardFaceQuad(string quadName, Transform parent, Vector3 localPos, Quaternion localRot)
+        {
+            GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            quad.name = quadName;
+            quad.transform.SetParent(parent, false);
+            quad.transform.localPosition = localPos;
+            quad.transform.localRotation = localRot;
+            quad.transform.localScale = new Vector3(CardView.CardWidth, CardView.CardHeight, 1f);
+            Collider? quadCol = quad.GetComponent<Collider>();
+            if (quadCol != null) Destroy(quadCol);
+
+            MeshRenderer mr = quad.GetComponent<MeshRenderer>();
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return mr;
         }
 
         private static void ClearList(List<CardView> list)

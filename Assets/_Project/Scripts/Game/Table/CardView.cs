@@ -16,6 +16,8 @@ namespace BluffHouse.Game.Table
         public const float CardHeight = 0.096f;
         /// <summary>卡牌物理厚度（1.2mm）。</summary>
         public const float CardThickness = 0.0012f;
+        /// <summary>牌背朝上（+Y）扣放桌面时的局部旋转；绕局部 Y 轴翻 180° 后正面朝上且字朝玩家。</summary>
+        public static readonly Quaternion TableFaceDownRotation = Quaternion.Euler(90f, 0f, 0f) * Quaternion.Euler(0f, 180f, 0f);
 
         private const int AtlasColumns = 8;
         private const float CellWidthNorm = 256f / 2048f;
@@ -23,6 +25,7 @@ namespace BluffHouse.Game.Table
         private static readonly int BaseMapStId = Shader.PropertyToID("_BaseMap_ST");
 
         [SerializeField] private MeshRenderer? _faceRenderer;
+        [SerializeField] private MeshRenderer? _backRenderer;
         [SerializeField] private AnimationCurve _easeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
         private MaterialPropertyBlock? _mpb;
@@ -36,24 +39,31 @@ namespace BluffHouse.Game.Table
         /// <summary>当前是否正面朝上显示真实牌面。</summary>
         public bool IsShowingFace => _showingFace;
 
-        /// <summary>初始化卡牌网格引用与共享图集材质。</summary>
-        public void Configure(MeshRenderer faceRenderer, Material sharedAtlasMaterial)
+        /// <summary>初始化卡牌双面网格引用与共享图集材质（背面永久锁定第 52 格牌背）。</summary>
+        public void Configure(MeshRenderer faceRenderer, Material sharedAtlasMaterial, MeshRenderer? backRenderer = null)
         {
             _faceRenderer = faceRenderer;
+            _backRenderer = backRenderer;
             if (_faceRenderer != null && sharedAtlasMaterial != null)
             {
                 _faceRenderer.sharedMaterial = sharedAtlasMaterial;
             }
 
-            ApplyAtlasIndex(BackAtlasIndex);
+            if (_backRenderer != null && sharedAtlasMaterial != null)
+            {
+                _backRenderer.sharedMaterial = sharedAtlasMaterial;
+                ApplyAtlasIndex(_backRenderer, BackAtlasIndex);
+            }
+
+            ApplyAtlasIndex(_faceRenderer, BackAtlasIndex);
         }
 
-        /// <summary>绑定卡牌 Id 并决定立即显示正面或背面。</summary>
+        /// <summary>绑定卡牌 Id 并决定正面显示真实牌面或牌背（背面始终锁定牌背）。</summary>
         public void Bind(int cardId, bool showFace)
         {
             _cardId = cardId;
             _showingFace = showFace && cardId >= 0 && cardId < 52;
-            ApplyAtlasIndex(_showingFace ? _cardId : BackAtlasIndex);
+            ApplyAtlasIndex(_faceRenderer, _showingFace ? _cardId : BackAtlasIndex);
         }
 
         /// <summary>平滑移动到目标局部位置与旋转（原生协程 + AnimationCurve）。</summary>
@@ -81,18 +91,18 @@ namespace BluffHouse.Game.Table
             return _activeMotion;
         }
 
-        private void ApplyAtlasIndex(int index)
+        private void ApplyAtlasIndex(MeshRenderer? targetRenderer, int index)
         {
-            if (_faceRenderer == null) return;
+            if (targetRenderer == null) return;
             if (_mpb == null) _mpb = new MaterialPropertyBlock();
             int safeIndex = Mathf.Clamp(index, 0, BackAtlasIndex);
             int col = safeIndex % AtlasColumns;
             int row = safeIndex / AtlasColumns;
             float uOff = col * CellWidthNorm;
             float vOff = 1f - ((row + 1) * CellHeightNorm);
-            _faceRenderer.GetPropertyBlock(_mpb);
+            targetRenderer.GetPropertyBlock(_mpb);
             _mpb.SetVector(BaseMapStId, new Vector4(CellWidthNorm, CellHeightNorm, uOff, vOff));
-            _faceRenderer.SetPropertyBlock(_mpb);
+            targetRenderer.SetPropertyBlock(_mpb);
         }
 
         private IEnumerator CoMoveLocal(Vector3 targetPos, Quaternion targetRot, float duration)
@@ -163,7 +173,7 @@ namespace BluffHouse.Game.Table
             }
 
             _showingFace = revealCardId >= 0 && revealCardId < 52;
-            ApplyAtlasIndex(_showingFace ? revealCardId : BackAtlasIndex);
+            ApplyAtlasIndex(_faceRenderer, _showingFace ? revealCardId : BackAtlasIndex);
 
             elapsed = 0f;
             while (elapsed < half)
