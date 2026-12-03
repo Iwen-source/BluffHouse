@@ -1,7 +1,11 @@
 #nullable enable
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using BluffHouse.Core;
 using BluffHouse.Game.Presentation;
 using BluffHouse.Net.Client;
 using BluffHouse.Net.Protocol;
@@ -10,6 +14,7 @@ using BluffHouse.Net.Session;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using Debug = UnityEngine.Debug;
 
 namespace BluffHouse.Tests.PlayMode
 {
@@ -171,7 +176,124 @@ namespace BluffHouse.Tests.PlayMode
             }
 
             Assert.IsFalse(player.IsPlaying, "剩余保留的结果类演出应播放完毕");
-            Object.Destroy(go);
+            UnityEngine.Object.Destroy(go);
+        }
+
+        [UnityTest]
+        public IEnumerator Should_WaitOverEightWallClockSeconds_When_HeadlessServerAndClientStartMatch()
+        {
+            const ushort port = 17789;
+            List<string> trace = new List<string>(64);
+            Stopwatch sw = new Stopwatch();
+            string Stamp() => $"{DateTimeOffset.Now:HH:mm:ss.fff} (+{sw.ElapsedMilliseconds,5}ms)";
+
+            using MatchServer server = new MatchServer(new FishNetSession(), seed: 202609, presentationDelayScale: 1.0f);
+            server.OnPacingLog += line => trace.Add($"[{Stamp()}] [SERVER] {line}");
+            Assert.IsTrue(server.Start(port), "Headless MatchServer UDP 启动失败");
+
+            using MatchClient client = new MatchClient(new FishNetSession());
+            GameObject epGo = new GameObject("A3_WallClockEventPlayer");
+            EventPlayer eventPlayer = epGo.AddComponent<EventPlayer>();
+
+            try
+            {
+                // 真实开房顺序：1 个真实客户端先连入成为 Seat 0 房主，随后补齐 3 个 AI（Seat 1..3）
+                client.Connect("127.0.0.1", port, "WallClockHuman", 9001UL);
+                long joinDeadline = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + 5000L;
+                bool botsAdded = false;
+                while (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() < joinDeadline)
+                {
+                    long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                    server.Poll(now);
+                    client.Poll(now);
+                    if (client.State.IsJoined && !botsAdded)
+                    {
+                        Assert.IsTrue(server.AddBotToLobby("BotA"));
+                        Assert.IsTrue(server.AddBotToLobby("BotB"));
+                        Assert.IsTrue(server.AddBotToLobby("BotC"));
+                        botsAdded = true;
+                    }
+                    if (client.State.IsJoined && client.State.LobbyPlayers.Count == 4) break;
+                    yield return null;
+                }
+
+                Assert.IsTrue(client.State.IsJoined, "客户端未在 5s 内完成真实 UDP 握手");
+                Assert.AreEqual(0, client.State.MySeat, "房主人类客户端应分配在 Seat 0");
+
+                client.State.OnStateChanged += msg =>
+                {
+                    if (msg is MatchStartMsg ms)
+                    {
+                        trace.Add($"[{Stamp()}] [CLIENT] MatchStart seed={ms.Seed} players={ms.PlayerCount} mySeat={client.State.MySeat}");
+                    }
+                    else if (msg is DealPrivateMsg dp)
+                    {
+                        trace.Add($"[{Stamp()}] [CLIENT] DealPrivate seat={dp.Seat} cards={dp.CardIds.Length}");
+                        if (dp.Seat == client.State.MySeat) eventPlayer.EnqueueDeal(dp.CardIds);
+                    }
+                    else if (msg is PlayAcceptedMsg pa)
+                    {
+                        trace.Add($"[{Stamp()}] [CLIENT] PlayAccepted seat={pa.Seat} count={pa.Count}");
+                        eventPlayer.EnqueuePlayCards(pa.Seat, pa.Count);
+                    }
+                    else if (msg is ChallengeResolvedMsg cr)
+                    {
+                        trace.Add($"[{Stamp()}] [CLIENT] ChallengeResolved challenger={cr.Challenger} target={cr.Target} lie={cr.Lie}");
+                        eventPlayer.EnqueueChallengeReveal(cr.CardIds);
+                    }
+                    else if (msg is RouletteResultMsg rr)
+                    {
+                        trace.Add($"[{Stamp()}] [CLIENT] RouletteResult seat={rr.Seat} survived={rr.Survived}");
+                        eventPlayer.EnqueueRoulette(rr.Seat, rr.Survived, rr.Seat == client.State.MySeat);
+                    }
+                    else if (msg is TurnStartMsg ts)
+                    {
+                        trace.Add($"[{Stamp()}] [CLIENT] TurnStart turnSeq={ts.TurnSeq} seat={ts.Seat} deadline={ts.DeadlineMs}");
+                    }
+                };
+
+                sw.Start();
+                trace.Add($"[{Stamp()}] [TEST] StartMatch sent (real wall-clock started)");
+                client.StartMatch(0);
+
+                bool firstInteractable = false;
+                long firstInteractableMs = -1L;
+                while (sw.ElapsedMilliseconds < 35000L)
+                {
+                    long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                    server.Poll(now);
+                    client.Poll(now);
+
+                    ClientStateMirror st = client.State;
+                    bool canClick = !eventPlayer.IsPlaying
+                                    && st.Phase == MatchPhase.AwaitingPlay
+                                    && st.ActiveSeat == st.MySeat
+                                    && st.MyHandIds.Count > 0;
+                    if (canClick)
+                    {
+                        firstInteractable = true;
+                        firstInteractableMs = sw.ElapsedMilliseconds;
+                        trace.Add($"[{Stamp()}] [CLIENT] HUMAN_BUTTON_FIRST_INTERACTABLE turnSeq={st.TurnSeq} seat={st.MySeat} hand={st.MyHandIds.Count} animLocked={eventPlayer.IsPlaying}");
+                        break;
+                    }
+
+                    yield return null;
+                }
+
+                sw.Stop();
+                string report = string.Join("\n", trace);
+                string logDir = Path.Combine(Directory.GetCurrentDirectory(), "Logs");
+                Directory.CreateDirectory(logDir);
+                File.WriteAllText(Path.Combine(logDir, "a3_wallclock_verify.log"), report);
+                Debug.Log($"[A3-WallClock] FirstInteractable={firstInteractable} WallElapsedMs={firstInteractableMs}\n{report}");
+
+                Assert.IsTrue(firstInteractable, "35s 墙钟内人类按钮未能变为可点击状态");
+                Assert.GreaterOrEqual(firstInteractableMs, 8000L, "从对局开始到人类按钮第一次可点击的真实墙钟耗时必须 >= 8000ms");
+            }
+            finally
+            {
+                UnityEngine.Object.Destroy(epGo);
+            }
         }
 
         private static void Pump(MatchServer server, MatchClient client, ref long now, int steps, long deltaMs)

@@ -49,3 +49,15 @@
   - 独立出包实测：`Tools/build.ps1` 一次性构建成功，纯净发布目录 `Build/Windows/BluffHouse.exe` 体积 **110.23 MB**（< 500 MB），分发包 `Build/BluffHouse-Windows-0.5.0.zip` 体积 **37.1 MB**；真机冷启动 `BluffHouse.exe` 5s 稳定运行且 `Player.log` **0 错误**。
 - 待主人统一人工审核项：双机 Steam 联机与语音实测、编辑器 1080p/720p 帧率/Draw Call 实测、中英界面肉眼复核与 60s 演示录屏；全部满意后可依次打 `m3-done` / `m4-done` / `m5-rc` tag。
 - 改动文件：`Assets/_Project/Settings/Localization/**`, `Assets/_Project/Scripts/Game/{Audio,Localization,Meta,Table}/**`, `Assets/_Project/Scripts/Platform/Steam/{SteamVoiceService,SteamAchievementSync,SteamFlowBridge}.cs`, `Assets/_Project/Scripts/UI/Screens/**`, `Assets/_Project/Tools/SimRunner/M5BuildTool.cs`, `Assets/_Project/Tests/{EditMode/M5MetaAndLocalizationTests,PlayMode/M5VoiceAndUiTests}.cs`, `Tools/{build.ps1,upload_steam.ps1,app_build.vdf,depot_build.vdf}`, `docs/{StorePage,Playtest,STATE}.md`, `ProjectSettings/ProjectSettings.asset`。
+
+## 审计修复阶段（A1 ~ A4、B1 ~ B2.5 已完成）
+- **A1（`6312837`，tag `a1-passed`）**：修复 `P0-01`（接入 `BluffHouse_CJK_Fallback_SDF` 动态中文字体回退，消除豆腐块与青色花屏）、`P0-02`（开启 `runInBackground` 消除失焦断连）、`P0-03`（修复进牌桌时中文 CSV 覆盖英文词表）。
+- **A2（`659835a` + `4caf888`，tag `a2-passed`）**：修复 `P0-04`（3D 扑克牌双面正向网格与独立牌背 UV，消除翻转镜像与牌背透视，补齐验收截图与测试证据）。
+- **B1 / B2 / B2.5（`7548e60` / `f7c297a` / `f7fc609`）**：完成酒馆光照/桌布材质/法线/ACES 后处理、MeshKit 程序化网格与 L 形酒馆重建、陈设补全与背景氛围人群。**美术在此冻结**，原 B3 角色重塑及剩余美术欠账统一登记至 `docs/BACKLOG.md`（`ART-01` ~ `ART-04`）。
+- **A3（`d373203`，tag `a3-passed` + 墙钟复验）**：修复 `P0-05`（服务端 `PresentationGate` 权威演出门控、AI 1.0~1.8s 思考节奏、移除全局 `Time.timeScale` 改局部慢放曲线、客户端队列积压 `>= 4` 合并快进）；并补齐真实 UDP headless 服务端 + 客户端墙钟实测 `Should_WaitOverEightWallClockSeconds_When_HeadlessServerAndClientStartMatch`（从 `StartMatch` 到人类按钮首次可点击真实耗时 `8029ms`，日志见 `Logs/a3_wallclock_verify.log`）。
+- **A4（`342b0f6`，tag `a4-passed`）**：修复 `P0-06`（按 `MySeat` 动态配置 `CameraRig.Configure(cam, seatPosition, tableCenter)`、隐藏本机模型并同步关闭 `shadowCastingMode` 消除残留人形阴影、构建期去硬编码、所有方位基准改用相机 `localForward/localRight`、新增仅 Editor/Development 生效的 `DebugSeatOverride`）。验收：`editmode_a4.xml` `54/54`、`playmode_a4.xml` `16/16`、`docs/evidence/a4/` 6 张截图齐全。
+- **审计缺陷进度（`docs/AUDIT_REPORT.md`）**：24 项已修 **6 项**（`P0-01` ~ `P0-06`），剩余 **18 项**：
+  - P0 剩余 1 项：`P0-07`（Steam 语音 P2P 传输与 3D 播放链路，下一批 **A5**）
+  - P1 剩余 10 项：`P1-01` ~ `P1-10`
+  - P2 剩余 7 项：`P2-01` ~ `P2-07`
+  - 美术欠账 4 项：见 `docs/BACKLOG.md`（`ART-01` ~ `ART-04`）

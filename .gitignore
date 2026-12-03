@@ -32,3 +32,7 @@ Thumbs.db
 
 # Steam dev appid (never commit)
 steam_appid.txt
+
+# Unity Test Framework temporary PlayMode scenes
+Assets/InitTestScene*.unity
+Assets/InitTestScene*.unity.meta
