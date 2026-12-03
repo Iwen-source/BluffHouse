@@ -116,7 +116,7 @@ namespace BluffHouse.Tests.PlayMode
         {
             const ushort port = 17778;
             using FishNetSession hostSession = new FishNetSession();
-            using MatchServer server = new MatchServer(hostSession, seed: 8888);
+            using MatchServer server = new MatchServer(hostSession, seed: 8888, presentationDelayScale: 0f);
             Assert.IsTrue(server.Start(port), "Host UDP 启动失败");
 
             using FishNetSession hostLocalSession = new FishNetSession();

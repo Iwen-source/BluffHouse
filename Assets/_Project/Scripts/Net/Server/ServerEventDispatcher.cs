@@ -100,13 +100,22 @@ namespace BluffHouse.Net.Server
                 handCounts, aliveFlags, myCards));
         }
 
-        internal void SendCurrentTurnStart(MatchStateMachine machine, int connectionId)
+        internal void BroadcastTurnStart(MatchStateMachine machine, TurnStarted ts, long overrideDeadlineMs)
+        {
+            bool canChallenge = machine.LastPlaySeat >= 0 && machine.LastPlaySeat != ts.Context.Seat;
+            Broadcast(new TurnStartMsg(
+                ts.Context.TurnSeq, (byte)ts.Context.Seat, (byte)ts.TargetRank,
+                overrideDeadlineMs, (byte)ts.Context.Lap, canChallenge));
+        }
+
+        internal void SendCurrentTurnStart(MatchStateMachine machine, int connectionId, long overrideDeadlineMs = -1L)
         {
             if (machine.Phase != MatchPhase.AwaitingPlay) return;
             bool canChallenge = machine.LastPlaySeat >= 0 && machine.LastPlaySeat != machine.CurrentTurn.Seat;
+            long deadline = overrideDeadlineMs > 0L ? overrideDeadlineMs : machine.CurrentTurn.DeadlineUnixMs;
             SendTo(connectionId, new TurnStartMsg(
                 machine.CurrentTurn.TurnSeq, (byte)machine.CurrentTurn.Seat, (byte)machine.CurrentTurn.TargetRank,
-                machine.CurrentTurn.DeadlineUnixMs, (byte)machine.CurrentTurn.Lap, canChallenge));
+                deadline, (byte)machine.CurrentTurn.Lap, canChallenge));
         }
 
         private void SendDealPrivate(CardsDealt dealt, IReadOnlyList<int> matchSeatToLobbySeat)

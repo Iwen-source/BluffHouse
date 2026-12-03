@@ -33,7 +33,7 @@ namespace BluffHouse.Tests.PlayMode
         {
             hub = new LoopbackHub(LoopbackNetworkProfile.Ideal, 3030);
             LoopbackSession hostSession = new LoopbackSession(hub);
-            server = new MatchServer(hostSession, 2026);
+            server = new MatchServer(hostSession, 2026, presentationDelayScale: 0f);
             Assert.IsTrue(server.Start(7777));
 
             clients = new MatchClient[4];

@@ -24,7 +24,7 @@ namespace BluffHouse.Tests.PlayMode
             MessageCodec.OnFrameDispatched += listener;
 
             LoopbackHub hub = new LoopbackHub(LoopbackNetworkProfile.Ideal, 4040);
-            MatchServer server = new MatchServer(new LoopbackSession(hub), 4041);
+            MatchServer server = new MatchServer(new LoopbackSession(hub), 4041, presentationDelayScale: 0f);
             server.Start(7777);
 
             LoopbackSession[] sessions = new LoopbackSession[4];
@@ -92,7 +92,7 @@ namespace BluffHouse.Tests.PlayMode
             MessageCodec.OnFrameDispatched += listener;
 
             LoopbackHub hub = new LoopbackHub(LoopbackNetworkProfile.Ideal, 4050);
-            MatchServer server = new MatchServer(new LoopbackSession(hub), 4051);
+            MatchServer server = new MatchServer(new LoopbackSession(hub), 4051, presentationDelayScale: 0f);
             server.Start(7777);
 
             MatchClient[] clients = new MatchClient[4];

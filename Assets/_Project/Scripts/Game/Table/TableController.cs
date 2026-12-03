@@ -245,7 +245,7 @@ namespace BluffHouse.Game.Table
                     _eventPlayer.EnqueueSettlement(ended.WinnerSeat, ended.WinnerSeat == localSeat);
                     break;
                 case SnapshotMsg snap:
-                    _handView?.SyncHandImmediate(snap.MyCards);
+                    _eventPlayer.OnSnapshotReceived(snap.MyCards, snap.AliveFlags);
                     break;
             }
         }

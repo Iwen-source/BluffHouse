@@ -18,7 +18,7 @@ namespace BluffHouse.Tests.PlayMode
         public IEnumerator Reconnect_RestoresHandAndTurn()
         {
             LoopbackHub hub = new LoopbackHub(LoopbackNetworkProfile.Ideal, 5050);
-            MatchServer server = new MatchServer(new LoopbackSession(hub), 5051);
+            MatchServer server = new MatchServer(new LoopbackSession(hub), 5051, presentationDelayScale: 0f);
             server.Start(7777);
 
             MatchClient[] clients = new MatchClient[4];

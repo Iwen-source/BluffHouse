@@ -11,7 +11,7 @@ using BluffHouse.Net.Session;
 namespace BluffHouse.Net.Server
 {
     /// <summary>Host 权威对局服务：只接收客户端意图，经 MatchStateMachine 校验后严格隔离下发事件。</summary>
-    public sealed class MatchServer : IDisposable
+    public sealed partial class MatchServer : IDisposable
     {
         /// <summary>断线保留重连宽限期（60 秒）。</summary>
         public const long ReconnectGraceMs = 60000L;
@@ -41,13 +41,14 @@ namespace BluffHouse.Net.Server
         public ClientRegistry Registry => _registry;
 
         /// <summary>初始化权威主机服务端。</summary>
-        public MatchServer(INetworkSession session, int seed = 202612)
+        public MatchServer(INetworkSession session, int seed = 202612, float presentationDelayScale = 1f)
         {
             _session = session ?? throw new ArgumentNullException(nameof(session));
             _rng = new DeterministicRng(seed);
             _registry = new ClientRegistry(_rng);
             _dispatcher = new ServerEventDispatcher(_session, _registry);
             _timer = new TurnTimer();
+            _presentationDelayScale = presentationDelayScale < 0f ? 0f : presentationDelayScale;
             RoomCode = GenerateRoomCode(_rng);
 
             _session.OnClientConnected += HandleClientConnected;
@@ -69,14 +70,15 @@ namespace BluffHouse.Net.Server
             return true;
         }
 
-        /// <summary>每帧或测试循环轮询，驱动网络收发、超时与断线托管 AI。</summary>
+        /// <summary>每帧或测试循环轮询，驱动网络收发、权威演出门控、AI 节奏与超时检测。</summary>
         public void Poll(long nowMs)
         {
             _nowMs = nowMs;
             _session.Poll(nowMs);
             if (_machine != null && _machine.Phase == MatchPhase.AwaitingPlay)
             {
-                _timer.Update(nowMs, HandleTimerTick, _ => _dispatcher.BroadcastPrivateSnapshots(_machine, _matchSeatToLobbySeat));
+                AdvancePacingOnPoll(nowMs);
+                _timer.Update(nowMs, HandlePacedTimerTick, _ => _dispatcher.BroadcastPrivateSnapshots(_machine, _matchSeatToLobbySeat));
             }
         }
 
@@ -179,7 +181,10 @@ namespace BluffHouse.Net.Server
                 _machine.SetPlayerConnection(matchSeat, true);
                 _dispatcher.SendTo(connectionId, new HelloAckMsg(true, (byte)matchSeat, reg.ReconnectToken, "reconnected"));
                 _dispatcher.SendPrivateSnapshot(_machine, connectionId, matchSeat);
-                _dispatcher.SendCurrentTurnStart(_machine, connectionId);
+                if (_pendingTurnStart == null)
+                {
+                    _dispatcher.SendCurrentTurnStart(_machine, connectionId, _activeTurnDeadlineMs);
+                }
             }
             else
             {
@@ -255,6 +260,7 @@ namespace BluffHouse.Net.Server
             }
 
             _dispatcher.Broadcast(new MatchStartMsg(_matchId, matchSeed, (byte)players.Count));
+            ResetPacingForMatch(_nowMs, config.TurnSeconds);
             int beforeCount = _matchEventLog.Count;
             _machine.Tick(_nowMs);
             _machine.Start();
@@ -309,25 +315,7 @@ namespace BluffHouse.Net.Server
                 return;
             }
 
-            if (_machine != null) _dispatcher.DispatchEvents(_machine, _matchSeatToLobbySeat, res.Events);
-        }
-
-        private void HandleTimerTick(long nowMs)
-        {
-            if (_machine == null || _matchEventLog == null || _machine.Phase != MatchPhase.AwaitingPlay) return;
-
-            int activeMatchSeat = _machine.CurrentTurn.Seat;
-            SeatRegistration? reg = _registry.GetSeat(_matchSeatToLobbySeat[activeMatchSeat]);
-            if (reg != null && (reg.IsBot || !reg.IsConnected) && _autoAis.TryGetValue(activeMatchSeat, out AiPlayer? ai))
-            {
-                CommandResult aiRes = ai.Act(_machine, null, out LoggedCommand _);
-                if (aiRes.Ok) _dispatcher.DispatchEvents(_machine, _matchSeatToLobbySeat, aiRes.Events);
-                return;
-            }
-
-            int beforeCount = _matchEventLog.Count;
-            _machine.Tick(nowMs);
-            if (_matchEventLog.Count > beforeCount) DispatchNewLogEvents(beforeCount);
+            if (_machine != null) DispatchEventsWithPacing(res.Events);
         }
 
         private void DispatchNewLogEvents(int fromIndex)
@@ -335,7 +323,7 @@ namespace BluffHouse.Net.Server
             if (_machine == null || _matchEventLog == null) return;
             List<DomainEvent> list = new List<DomainEvent>(_matchEventLog.Count - fromIndex);
             for (int i = fromIndex; i < _matchEventLog.Count; i++) list.Add(_matchEventLog.Entries[i].Event);
-            _dispatcher.DispatchEvents(_machine, _matchSeatToLobbySeat, list);
+            DispatchEventsWithPacing(list);
         }
 
         private void BroadcastLobbyState()
