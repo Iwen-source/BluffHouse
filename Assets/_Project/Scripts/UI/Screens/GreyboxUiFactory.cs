@@ -236,11 +236,13 @@ namespace BluffHouse.UI.Screens
             {
                 TMP_FontAsset? defaultFont = TMP_Settings.defaultFontAsset;
                 if (defaultFont == null) return;
-                Font osFont = Font.CreateDynamicFontFromOSFont(new[] { "Noto Sans SC", "Microsoft YaHei", "SimHei" }, 36);
-                if (osFont == null) return;
-                _chineseFallback = TMP_FontAsset.CreateFontAsset(osFont);
-                if (_chineseFallback == null) return;
-                _chineseFallback.name = "RuntimeChineseFallbackSDF";
+                _chineseFallback = Resources.Load<TMP_FontAsset>("Fonts/BluffHouse_CJK_Fallback_SDF");
+                if (_chineseFallback == null || _chineseFallback.atlasTexture == null || _chineseFallback.atlasTexture.width <= 0)
+                {
+                    Debug.LogWarning("[UI] Chinese fallback TMP_FontAsset missing or has invalid atlasTexture.");
+                    return;
+                }
+
                 if (defaultFont.fallbackFontAssetTable != null && !defaultFont.fallbackFontAssetTable.Contains(_chineseFallback))
                 {
                     defaultFont.fallbackFontAssetTable.Add(_chineseFallback);

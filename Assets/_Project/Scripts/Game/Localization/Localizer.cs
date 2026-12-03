@@ -39,11 +39,11 @@ namespace BluffHouse.Game.Localization
             SetLanguage(target);
         }
 
-        /// <summary>从单个 Unity TextAsset 装载到当前语言表（兼容 M4 调用）。</summary>
+        /// <summary>从单个 Unity TextAsset 装载到默认简体中文表（兼容 M4 调用，避免覆盖其他已激活语言表）。</summary>
         public static void LoadFromAsset(TextAsset? csvAsset)
         {
             if (csvAsset == null || string.IsNullOrEmpty(csvAsset.text)) return;
-            LoadLanguageCsv(_currentLanguage, csvAsset.text);
+            LoadLanguageAsset(LangZhHans, csvAsset);
         }
 
         /// <summary>从指定 TextAsset 装载到目标语言表。</summary>

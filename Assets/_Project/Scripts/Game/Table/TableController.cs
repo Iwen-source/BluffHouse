@@ -106,7 +106,11 @@ namespace BluffHouse.Game.Table
         private void Awake()
         {
             Active = this;
-            if (_localizationCsv != null) Localizer.LoadFromAsset(_localizationCsv);
+            if (_localizationCsv != null && Localizer.EntryCount == 0)
+            {
+                Localizer.LoadLanguageAsset(Localizer.LangZhHans, _localizationCsv);
+            }
+
             WireSubsystems();
         }
 

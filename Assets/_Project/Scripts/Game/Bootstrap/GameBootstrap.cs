@@ -31,6 +31,7 @@ namespace BluffHouse.Game.Bootstrap
 
         private void Awake()
         {
+            Application.runInBackground = true;
             DontDestroyOnLoad(gameObject);
             if (_flow == null)
             {
