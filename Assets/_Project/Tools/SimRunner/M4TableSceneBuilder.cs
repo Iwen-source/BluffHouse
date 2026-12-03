@@ -72,12 +72,13 @@ namespace BluffHouse.Tools
             camGo.AddComponent<AudioListener>();
             UniversalAdditionalCameraData urpCam = camGo.AddComponent<UniversalAdditionalCameraData>();
             urpCam.renderPostProcessing = true;
-            cameraRig.Configure(cam, new Vector3(0f, CameraRig.SeatedEyeHeight, -0.98f), new Vector3(0f, 0.78f, 0f));
+            // 运行期由 TableController 按 mirror.MySeat 动态定位相机朝向桌心，构建期不再写死 Seat 0
+            rigGo.transform.position = new Vector3(0f, CameraRig.SeatedEyeHeight, 0f);
 
-            // 5. 3D 手牌与桌面牌堆
+            // 5. 3D 手牌与桌面牌堆（HandAnchor 挂在 CameraRig 下，随相机旋转保持右下持牌位）
             GameObject handAnchor = new GameObject("HandAnchor");
             handAnchor.transform.SetParent(rigGo.transform, false);
-            handAnchor.transform.localPosition = new Vector3(0f, -0.22f, 0.44f);
+            handAnchor.transform.localPosition = new Vector3(0.14f, -0.22f, 0.44f);
             handAnchor.transform.localRotation = Quaternion.Euler(14f, 0f, 0f);
 
             GameObject deckOrigin = new GameObject("DeckOrigin");
@@ -212,16 +213,6 @@ namespace BluffHouse.Tools
                 instance.transform.position = positions[i];
                 Vector3 lookTarget = new Vector3(0f, 0f, 0f) - positions[i];
                 instance.transform.rotation = Quaternion.LookRotation(lookTarget.normalized, Vector3.up);
-
-                // 0 号位是第一人称玩家自身，隐藏头身避免穿相机
-                if (i == 0)
-                {
-                    foreach (MeshRenderer mr in instance.GetComponentsInChildren<MeshRenderer>())
-                    {
-                        mr.enabled = false;
-                    }
-                }
-
                 views[i] = instance.GetComponent<SeatView>();
             }
 

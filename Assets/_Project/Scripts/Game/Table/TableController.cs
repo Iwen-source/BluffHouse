@@ -27,6 +27,10 @@ namespace BluffHouse.Game.Table
         private ClientStateMirror? _boundMirror;
         private int _currentMatchSeed;
         private int _aliveBeforeWin = 4;
+        private int _activeLocalSeat;
+
+        /// <summary>当前本机视角绑定的逻辑座位号（0..3）。</summary>
+        public int ActiveLocalSeat => _activeLocalSeat;
 
         /// <summary>当前对局随机种子（供举报日志留痕）。</summary>
         public int CurrentMatchSeed => _currentMatchSeed;
@@ -103,6 +107,58 @@ namespace BluffHouse.Game.Table
             DispatchMessage(msg, localSeat);
         }
 
+        /// <summary>读取 4 个座位的真实世界锚点坐标（按席位号 0..3 对齐）。</summary>
+        public Vector3[] GetSeatPositions()
+        {
+            Vector3[] positions =
+            {
+                new Vector3(0f, 0.48f, -1.12f),
+                new Vector3(-1.12f, 0.48f, 0f),
+                new Vector3(0f, 0.48f, 1.12f),
+                new Vector3(1.12f, 0.48f, 0f)
+            };
+
+            for (int i = 0; i < _seatViews.Length; i++)
+            {
+                SeatView? sv = _seatViews[i];
+                if (sv != null && sv.SeatIndex >= 0 && sv.SeatIndex < 4)
+                {
+                    positions[sv.SeatIndex] = sv.transform.position;
+                }
+            }
+
+            return positions;
+        }
+
+        /// <summary>按指定座位动态配置第一人称相机朝向桌心、隐藏本机模型与阴影，并同步手牌/左轮方位基准。</summary>
+        public void ApplyLocalSeatPerspective(int requestedSeat)
+        {
+            int mySeat = DebugSeatOverride.ResolveSeat(requestedSeat);
+            _activeLocalSeat = mySeat;
+
+            Vector3[] seatPositions = GetSeatPositions();
+            Vector3 tableCenter = new Vector3(0f, 0.76f, 0f);
+            if (_cameraRig != null)
+            {
+                Camera? cam = _cameraRig.MainCamera != null ? _cameraRig.MainCamera : _cameraRig.GetComponentInChildren<Camera>();
+                if (cam != null)
+                {
+                    _cameraRig.Configure(cam, seatPositions[mySeat], tableCenter);
+                }
+
+                _handView?.SetCameraBasis(_cameraRig);
+                _revolverView?.AlignRestToCamera(_cameraRig.LocalForward, _cameraRig.LocalRight);
+            }
+
+            for (int i = 0; i < _seatViews.Length; i++)
+            {
+                if (_seatViews[i] != null)
+                {
+                    _seatViews[i].SetLocalPlayerVisible(_seatViews[i].SeatIndex != mySeat);
+                }
+            }
+        }
+
         private void Awake()
         {
             Active = this;
@@ -112,6 +168,7 @@ namespace BluffHouse.Game.Table
             }
 
             WireSubsystems();
+            ApplyLocalSeatPerspective(0);
         }
 
         private void Update()
@@ -146,6 +203,7 @@ namespace BluffHouse.Game.Table
 
         private void SyncFromCurrentState(ClientStateMirror mirror)
         {
+            ApplyLocalSeatPerspective(mirror.MySeat >= 0 ? mirror.MySeat : 0);
             _eventPlayer?.ResetAll();
             _handView?.ClearTablePile();
             for (int i = 0; i < _seatViews.Length; i++)
@@ -167,7 +225,8 @@ namespace BluffHouse.Game.Table
 
         private void HandleMirrorMessage(INetMessage msg)
         {
-            int localSeat = _boundMirror != null ? _boundMirror.MySeat : 0;
+            int rawSeat = _boundMirror != null && _boundMirror.MySeat >= 0 ? _boundMirror.MySeat : _activeLocalSeat;
+            int localSeat = DebugSeatOverride.ResolveSeat(rawSeat);
             DispatchMessage(msg, localSeat);
         }
 
@@ -176,6 +235,9 @@ namespace BluffHouse.Game.Table
             if (_eventPlayer == null) return;
             switch (msg)
             {
+                case HelloAckMsg ack:
+                    if (ack.Ok) ApplyLocalSeatPerspective(ack.Seat);
+                    break;
                 case MatchStartMsg start:
                     _currentMatchSeed = start.Seed;
                     _aliveBeforeWin = start.PlayerCount;

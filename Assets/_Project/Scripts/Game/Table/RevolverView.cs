@@ -27,8 +27,27 @@ namespace BluffHouse.Game.Table
             CaptureRestPose();
         }
 
+        /// <summary>按本机相机前向与右向对齐左轮静止姿态（枪口横向朝向本机右侧，绝不默认指向本机玩家）。</summary>
+        public void AlignRestToCamera(Vector3 localForward, Vector3 localRight)
+        {
+            CaptureRestPose();
+            if (_gunPivot == null) return;
+            Vector3 safeDir = localRight;
+            safeDir.y = 0f;
+            if (safeDir.sqrMagnitude < 0.0001f) safeDir = localForward;
+            safeDir.y = 0f;
+            if (safeDir.sqrMagnitude > 0.0001f)
+            {
+                _restRotation = Quaternion.LookRotation(safeDir.normalized, Vector3.up);
+                _gunPivot.rotation = _restRotation;
+            }
+        }
+
+        /// <summary>当前枪口水平朝向（用于测试与视角验收）。</summary>
+        public Vector3 BarrelForward => _gunPivot != null ? _gunPivot.forward : transform.forward;
+
         /// <summary>将左轮抬起并对准受罚席位，同时执行 1.8s 弹巢加速→减速旋转。</summary>
-        public IEnumerator CoAimAndSpin(Vector3 targetWorldPos, float spinDuration = 1.8f)
+        public IEnumerator CoAimAndSpin(Vector3 targetWorldPos, float spinDuration = 1.8f, Vector3? fallbackForward = null)
         {
             CaptureRestPose();
             if (_gunPivot == null) yield break;
@@ -37,7 +56,9 @@ namespace BluffHouse.Game.Table
             dir.y = 0f;
             Quaternion targetAim = dir.sqrMagnitude > 0.001f
                 ? Quaternion.LookRotation(dir.normalized, Vector3.up)
-                : _restRotation;
+                : (fallbackForward.HasValue && fallbackForward.Value.sqrMagnitude > 0.001f
+                    ? Quaternion.LookRotation(new Vector3(fallbackForward.Value.x, 0f, fallbackForward.Value.z).normalized, Vector3.up)
+                    : _restRotation);
 
             Vector3 liftPos = _restPosition + (Vector3.up * 0.10f);
             Quaternion startRot = _gunPivot.rotation;

@@ -274,7 +274,8 @@ namespace BluffHouse.Game.Presentation
             _cameraRig?.PlayRouletteZoom(true, 0.4f * _durationScale);
             if (_revolverView != null)
             {
-                yield return StartCoroutine(_revolverView.CoAimAndSpin(targetPos, 1.2f * _durationScale));
+                Vector3? fallbackFwd = _cameraRig != null ? _cameraRig.LocalForward : (Vector3?)null;
+                yield return StartCoroutine(_revolverView.CoAimAndSpin(targetPos, 1.2f * _durationScale, fallbackFwd));
             }
             else
             {

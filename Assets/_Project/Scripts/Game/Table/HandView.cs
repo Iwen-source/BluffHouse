@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using BluffHouse.Game.Audio;
+using BluffHouse.Game.Presentation;
 using UnityEngine;
 
 namespace BluffHouse.Game.Table
@@ -33,9 +34,13 @@ namespace BluffHouse.Game.Table
 
         private int _hoveredCardId = -1;
         private bool _interactionLocked;
+        private CameraRig? _cameraRig;
 
         /// <summary>当前已选中的牌 Id 只读集合。</summary>
         public IReadOnlyCollection<int> SelectedCardIds => _selectedCardIds;
+
+        /// <summary>绑定本机相机基准，使发牌、落桌与摊牌揭示方位均相对本机视角计算。</summary>
+        public void SetCameraBasis(CameraRig? cameraRig) => _cameraRig = cameraRig;
 
         /// <summary>选中集合变更通知事件。</summary>
         public event Action? OnSelectionChanged;
@@ -108,12 +113,13 @@ namespace BluffHouse.Game.Table
 
             int count = cardIds.Count;
             Vector3 spawnWorld = _deckOrigin != null ? _deckOrigin.position : Vector3.up * 0.78f;
+            Quaternion basisRot = GetCameraBasisRotation();
             for (int i = 0; i < count; i++)
             {
                 CardView card = SpawnCardObject("HandCard_" + i, _handAnchor, interactive: true);
                 card.Bind(cardIds[i], showFace: true);
                 card.transform.position = spawnWorld;
-                card.transform.rotation = CardView.TableFaceDownRotation;
+                card.transform.rotation = basisRot * CardView.TableFaceDownRotation;
                 _handCards.Add(card);
 
                 ComputeFanPose(i, count, false, false, out Vector3 targetLocalPos, out Quaternion targetLocalRot);
@@ -131,20 +137,23 @@ namespace BluffHouse.Game.Table
         {
             if (_tablePileAnchor == null || count <= 0) yield break;
             int clamped = Mathf.Clamp(count, 1, 3);
+            Quaternion basisRot = GetCameraBasisRotation();
+            Vector3 basisRight = _cameraRig != null ? _cameraRig.LocalRight : _tablePileAnchor.right;
+            Vector3 basisForward = _cameraRig != null ? _cameraRig.LocalForward : _tablePileAnchor.forward;
             for (int i = 0; i < clamped; i++)
             {
                 CardView card = SpawnCardObject("TableCard_" + _tableCards.Count, _tablePileAnchor, interactive: false);
                 card.Bind(-1, showFace: false);
                 card.transform.position = sourceWorldPos;
-                card.transform.rotation = _tablePileAnchor.rotation * CardView.TableFaceDownRotation;
+                card.transform.rotation = basisRot * CardView.TableFaceDownRotation;
                 _tableCards.Add(card);
 
                 float stackY = _tableCards.Count * 0.0022f;
                 float jitterX = ((_tableCards.Count % 3) - 1) * 0.022f;
                 float jitterZ = (((_tableCards.Count + 1) % 3) - 1) * 0.016f;
                 float yaw = ((_tableCards.Count * 37) % 50) - 25f;
-                Vector3 dstWorld = _tablePileAnchor.TransformPoint(new Vector3(jitterX, stackY, jitterZ));
-                Quaternion dstRot = _tablePileAnchor.rotation * Quaternion.Euler(0f, yaw, 0f) * CardView.TableFaceDownRotation;
+                Vector3 dstWorld = _tablePileAnchor.position + (basisRight * jitterX) + (Vector3.up * stackY) + (basisForward * jitterZ);
+                Quaternion dstRot = basisRot * Quaternion.Euler(0f, yaw, 0f) * CardView.TableFaceDownRotation;
                 card.AnimateWorldArcTo(dstWorld, dstRot, duration, 0.14f);
             }
 
@@ -156,6 +165,9 @@ namespace BluffHouse.Game.Table
         public IEnumerator CoRevealCards(IReadOnlyList<int> revealedCardIds, float perCardDuration = 0.35f)
         {
             if (_tablePileAnchor == null || revealedCardIds == null || revealedCardIds.Count == 0) yield break;
+            Quaternion basisRot = GetCameraBasisRotation();
+            Vector3 basisRight = _cameraRig != null ? _cameraRig.LocalRight : _tablePileAnchor.right;
+            Vector3 basisForward = _cameraRig != null ? _cameraRig.LocalForward : _tablePileAnchor.forward;
             int n = revealedCardIds.Count;
             for (int i = 0; i < n; i++)
             {
@@ -172,11 +184,17 @@ namespace BluffHouse.Game.Table
                 }
 
                 float offsetX = (i - ((n - 1) * 0.5f)) * 0.095f;
-                card.transform.localPosition = new Vector3(offsetX, 0.025f, 0.05f);
-                card.transform.localRotation = CardView.TableFaceDownRotation;
+                card.transform.position = _tablePileAnchor.position + (basisRight * offsetX) + (Vector3.up * 0.025f) + (basisForward * 0.05f);
+                card.transform.rotation = basisRot * CardView.TableFaceDownRotation;
                 AudioDirector.Active?.Play(SfxId.CardFlip, card.transform.position);
                 yield return card.AnimateFlipToFace(revealedCardIds[i], perCardDuration);
             }
+        }
+
+        private Quaternion GetCameraBasisRotation()
+        {
+            if (_cameraRig != null) return _cameraRig.BaseRotation;
+            return _tablePileAnchor != null ? _tablePileAnchor.rotation : Quaternion.identity;
         }
 
         /// <summary>清空桌面牌堆（轮次重置时调用）。</summary>

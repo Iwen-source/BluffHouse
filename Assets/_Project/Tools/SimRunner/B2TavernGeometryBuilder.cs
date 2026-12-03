@@ -275,11 +275,6 @@ namespace BluffHouse.Tools
                 inst.transform.position = positions[i];
                 Vector3 lookDir = new Vector3(-positions[i].x, 0f, -positions[i].z).normalized;
                 inst.transform.rotation = Quaternion.LookRotation(lookDir, Vector3.up);
-                if (i == 0)
-                {
-                    foreach (MeshRenderer mr in inst.GetComponentsInChildren<MeshRenderer>()) mr.enabled = false;
-                }
-
                 views[i] = inst.GetComponent<SeatView>();
             }
 

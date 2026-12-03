@@ -46,6 +46,19 @@ namespace BluffHouse.Game.Table
             CaptureBasePose();
         }
 
+        /// <summary>设置该席位角色模型是否对本机可见（隐藏本机模型时同步关闭阴影投射，避免地面残留隐形人黑影）。</summary>
+        public void SetLocalPlayerVisible(bool visible)
+        {
+            MeshRenderer[] renderers = GetComponentsInChildren<MeshRenderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                renderers[i].enabled = visible;
+                renderers[i].shadowCastingMode = visible
+                    ? UnityEngine.Rendering.ShadowCastingMode.On
+                    : UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+        }
+
         /// <summary>设置角色存活状态（从存活变为出局时自动触发出局动画）。</summary>
         public void SetAlive(bool alive)
         {

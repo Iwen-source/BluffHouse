@@ -34,7 +34,16 @@ namespace BluffHouse.Game.Presentation
         /// <summary>绑定的主相机组件。</summary>
         public Camera? MainCamera => _camera;
 
-        /// <summary>显式绑定相机与座位原点。</summary>
+        /// <summary>当前席位朝向桌心的水平基准旋转。</summary>
+        public Quaternion BaseRotation => _baseRotation;
+
+        /// <summary>当前席位指向桌心的水平前向向量（替代世界 Vector3.forward）。</summary>
+        public Vector3 LocalForward => _baseRotation * Vector3.forward;
+
+        /// <summary>当前席位水平右向向量（替代世界 Vector3.right）。</summary>
+        public Vector3 LocalRight => _baseRotation * Vector3.right;
+
+        /// <summary>显式绑定相机与座位原点，立即朝向桌心并复位偏航角。</summary>
         public void Configure(Camera cam, Vector3 seatPosition, Vector3 tableCenter)
         {
             _camera = cam;
@@ -45,6 +54,11 @@ namespace BluffHouse.Game.Presentation
             _baseRotation = flatDir.sqrMagnitude > 0.0001f
                 ? Quaternion.LookRotation(flatDir.normalized, Vector3.up)
                 : Quaternion.identity;
+            _currentYaw = 0f;
+            _targetYaw = 0f;
+            _currentPitch = 14f;
+            _targetPitch = 14f;
+            transform.rotation = _baseRotation * Quaternion.Euler(_currentPitch, 0f, 0f);
             _targetFov = _baseFov;
             if (_camera != null) _camera.fieldOfView = _baseFov;
         }
