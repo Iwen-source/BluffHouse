@@ -51,11 +51,11 @@ namespace FishNet.Editing
 
         internal static bool RemoveOrAddDefine(string define, bool removeDefine)
         {
-            #if UNITY_6000_1_OR_NEWER
+            #if UNITY_6000_0_OR_NEWER
             NamedBuildTarget activeTarget = NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
             #endif
 
-            #if UNITY_6000_1_OR_NEWER
+            #if UNITY_6000_0_OR_NEWER
             string currentDefines = PlayerSettings.GetScriptingDefineSymbols(activeTarget);
             #else
             string currentDefines = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
@@ -79,7 +79,7 @@ namespace FishNet.Editing
             if (modified)
             {
                 string changedDefines = string.Join(";", definesHs);
-                #if UNITY_6000_1_OR_NEWER
+                #if UNITY_6000_0_OR_NEWER
                 PlayerSettings.SetScriptingDefineSymbols(activeTarget, changedDefines);
                 #else
                 PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, changedDefines);

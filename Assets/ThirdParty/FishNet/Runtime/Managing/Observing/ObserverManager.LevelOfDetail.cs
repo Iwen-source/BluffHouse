@@ -24,6 +24,7 @@ namespace FishNet.Managing.Observing
         /// <summary>
         /// The maximum delay between updates when an object is using the highest level of detail.
         /// </summary>
+        internal float MaximumLevelOfDetailInterval => _maximumLevelOfDetailInterval;
         [Tooltip("The maximum delay between updates when an object is using the highest level of detail.")]
         [Range(MINIMUM_LEVEL_OF_DETAIL_SEND_INTERVAL, MAXIMUM_LEVEL_OF_DETAIL_SEND_INTERVAL)]
         [SerializeField]

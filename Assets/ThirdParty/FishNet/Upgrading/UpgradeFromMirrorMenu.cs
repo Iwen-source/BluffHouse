@@ -46,7 +46,7 @@ namespace FishNet.Upgrading.Mirror.Editing
         [MenuItem("Tools/Fish-Networking/Utility/Upgrading/From Mirror/Remove Defines", false, 2)]
         private static void RemoveDefines()
         {
-            #if UNITY_6000_1_OR_NEWER
+            #if UNITY_6000_0_OR_NEWER
             NamedBuildTarget activeTarget = NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
             string currentDefines = PlayerSettings.GetScriptingDefineSymbols(activeTarget);
             #else
@@ -73,7 +73,7 @@ namespace FishNet.Upgrading.Mirror.Editing
             {
                 Debug.Log("Removed Mirror defines to player settings.");
                 string changedDefines = string.Join(";", definesHs);
-                #if UNITY_6000_1_OR_NEWER
+                #if UNITY_6000_0_OR_NEWER
                 PlayerSettings.SetScriptingDefineSymbols(activeTarget, changedDefines);
                 #else
                 PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, changedDefines);

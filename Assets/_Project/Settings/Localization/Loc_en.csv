@@ -66,6 +66,7 @@ ui.settings.sfx,SFX & Roulette Volume
 ui.settings.language,Language
 ui.settings.lang_zh,简体中文
 ui.settings.lang_en,English
+ui.settings.fps_cap,Frame Rate Cap
 ui.settings.voice_mode,Voice Mode
 ui.settings.voice_ptt,Push-to-Talk (V, Recommended)
 ui.settings.voice_free,Open Mic (Noise Gate)

@@ -1,6 +1,7 @@
 #nullable enable
 
 using System;
+using BluffHouse.Game.Audio;
 using UnityEngine;
 
 namespace BluffHouse.Game.Bootstrap
@@ -29,9 +30,19 @@ namespace BluffHouse.Game.Bootstrap
             }
         }
 
+        /// <summary>应用全局帧率上限（60/120/144，默认 120），并关闭 vSync 以免与 targetFrameRate 冲突。</summary>
+        public static int ApplyFrameRateCap(int requestedFps)
+        {
+            int normalized = AudioSettingsStore.NormalizeFrameRate(requestedFps);
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = normalized;
+            return normalized;
+        }
+
         private void Awake()
         {
             Application.runInBackground = true;
+            ApplyFrameRateCap(AudioSettingsStore.Load().targetFrameRate);
             DontDestroyOnLoad(gameObject);
             if (_flow == null)
             {

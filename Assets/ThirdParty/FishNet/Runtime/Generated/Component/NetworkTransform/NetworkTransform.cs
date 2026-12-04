@@ -865,7 +865,7 @@ namespace FishNet.Component.Transforming
 
                     bool isKinematic = CanMakeKinematic();
 
-                    #if UNITY_6000_1_OR_NEWER
+                    #if UNITY_6000_0_OR_NEWER
                     c.bodyType = isKinematic ? RigidbodyType2D.Kinematic : RigidbodyType2D.Dynamic;
                     #else
                     c.isKinematic = isKinematic;

@@ -122,7 +122,7 @@ namespace FishNet.Component.Prediction
                 Velocity = Vector2.zero;
                 AngularVelocity = 0f;
                 Simulated = rb.simulated;
-                #if UNITY_6000_1_OR_NEWER
+                #if UNITY_6000_0_OR_NEWER
                 IsKinematic = rb.bodyType == RigidbodyType2D.Kinematic;
                 #else
                 IsKinematic = rb.isKinematic;
@@ -142,7 +142,7 @@ namespace FishNet.Component.Prediction
 
                 AngularVelocity = rb.angularVelocity;
                 Simulated = rb.simulated;
-                #if UNITY_6000_1_OR_NEWER
+                #if UNITY_6000_0_OR_NEWER
                 IsKinematic = rb.bodyType == RigidbodyType2D.Kinematic;
                 #else
                 IsKinematic = rb.isKinematic;
@@ -419,7 +419,7 @@ namespace FishNet.Component.Prediction
 
                 if (restoreSimulationState)
                 {
-                    #if UNITY_6000_1_OR_NEWER
+                    #if UNITY_6000_0_OR_NEWER
                     rb.bodyType = data.IsKinematic ? RigidbodyType2D.Kinematic : RigidbodyType2D.Dynamic;
                     #else
                     rb.isKinematic = data.IsKinematic;
@@ -429,7 +429,7 @@ namespace FishNet.Component.Prediction
                 }
 
                 //Velocities can only be set on a dynamic body; check the actual current state.
-                #if UNITY_6000_1_OR_NEWER
+                #if UNITY_6000_0_OR_NEWER
                 bool canSetVelocity = rb.bodyType == RigidbodyType2D.Dynamic;
                 #else
                 bool canSetVelocity = !rb.isKinematic;
@@ -492,7 +492,7 @@ namespace FishNet.Component.Prediction
                     }
 
                     rb.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
-                    #if UNITY_6000_1_OR_NEWER
+                    #if UNITY_6000_0_OR_NEWER
                     rb.bodyType = RigidbodyType2D.Kinematic;
                     #else
                     rb.isKinematic = true;

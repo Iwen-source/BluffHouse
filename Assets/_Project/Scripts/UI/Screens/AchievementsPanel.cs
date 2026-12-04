@@ -5,12 +5,14 @@ using BluffHouse.Game.Localization;
 using BluffHouse.Game.Meta;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace BluffHouse.UI.Screens
 {
     /// <summary>成就与统计弹窗：顶部展示真实局数/胜场/胜率统计条与 8 个成就状态；ach_test 仅在 Editor/Development 构建编译。</summary>
     public sealed class AchievementsPanel : MonoBehaviour
     {
+        private RectTransform? _card;
         private TextMeshProUGUI? _titleLabel;
         private TextMeshProUGUI? _statsLabel;
         private TextMeshProUGUI? _closeLabel;
@@ -25,35 +27,53 @@ namespace BluffHouse.UI.Screens
         /// <summary>当前统计条显示文本（只读，供验收核对）。</summary>
         public string CurrentStatsText => _statsLabel != null ? _statsLabel.text : string.Empty;
 
-        /// <summary>构建成就列表弹窗。</summary>
+        /// <summary>构建成就列表弹窗（使用 VerticalLayoutGroup + ContentSizeFitter 自适应高度，Release 隐藏调试行后零空洞）。</summary>
         public void Initialize()
         {
             RectTransform backdrop = GreyboxUiFactory.CreatePanel(transform, "AchBackdrop", new Color(0.04f, 0.03f, 0.03f, 0.80f));
-            RectTransform card = GreyboxUiFactory.CreateCardPanel(backdrop, "AchCard", Vector2.zero, new Vector2(720f, 636f), new Color(0.13f, 0.10f, 0.09f, 0.98f));
+            RectTransform card = GreyboxUiFactory.CreateCardPanel(backdrop, "AchCard", Vector2.zero, new Vector2(720f, 520f), new Color(0.13f, 0.10f, 0.09f, 0.98f));
+            _card = card;
 
-            _titleLabel = GreyboxUiFactory.CreateLabel(card, "Title", string.Empty, 28f, TextAlignmentOptions.Center, new Vector2(0f, 276f), new Vector2(640f, 40f));
+            VerticalLayoutGroup layout = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(36, 36, 22, 22);
+            layout.spacing = 8f;
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = false;
+            layout.childControlHeight = false;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = false;
 
-            RectTransform statsBar = GreyboxUiFactory.CreateCardPanel(card, "StatsBar", new Vector2(0f, 232f), new Vector2(648f, 34f), new Color(0.20f, 0.16f, 0.13f, 1f));
+            ContentSizeFitter fitter = card.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            _titleLabel = GreyboxUiFactory.CreateLabel(card, "Title", string.Empty, 28f, TextAlignmentOptions.Center, Vector2.zero, new Vector2(648f, 40f));
+
+            RectTransform statsBar = GreyboxUiFactory.CreateCardPanel(card, "StatsBar", Vector2.zero, new Vector2(648f, 34f), new Color(0.20f, 0.16f, 0.13f, 1f));
             _statsLabel = GreyboxUiFactory.CreateLabel(statsBar, "StatsText", string.Empty, 16f, TextAlignmentOptions.Center, Vector2.zero, new Vector2(632f, 28f));
             _statsLabel.color = new Color(0.95f, 0.86f, 0.56f, 1f);
 
             for (int i = 0; i < AchievementId.All.Length; i++)
             {
-                float y = 182f - (i * 42f);
-                RectTransform row = GreyboxUiFactory.CreateCardPanel(card, "AchRow_" + i, new Vector2(0f, y), new Vector2(648f, 36f), new Color(0.18f, 0.14f, 0.13f, 1f));
+                RectTransform row = GreyboxUiFactory.CreateCardPanel(card, "AchRow_" + i, Vector2.zero, new Vector2(648f, 36f), new Color(0.18f, 0.14f, 0.13f, 1f));
                 _rowLabels[i] = GreyboxUiFactory.CreateLabel(row, "Text", string.Empty, 15f, TextAlignmentOptions.MidlineLeft, new Vector2(12f, 0f), new Vector2(624f, 32f));
             }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            _cmdInput = GreyboxUiFactory.CreateInputField(card, "CmdInput", "ach_test FIRST_WIN", new Vector2(-92f, -184f), new Vector2(440f, 40f));
-            var runBtn = GreyboxUiFactory.CreateButton(card, "RunCmdBtn", string.Empty, new Vector2(216f, -184f), new Vector2(144f, 40f), new Color(0.62f, 0.42f, 0.16f, 1f), OnClickRunCmd);
+            GameObject cmdRowObj = new GameObject("CmdRow", typeof(RectTransform));
+            cmdRowObj.transform.SetParent(card, false);
+            RectTransform cmdRow = (RectTransform)cmdRowObj.transform;
+            cmdRow.sizeDelta = new Vector2(648f, 40f);
+            _cmdInput = GreyboxUiFactory.CreateInputField(cmdRow, "CmdInput", "ach_test FIRST_WIN", new Vector2(-104f, 0f), new Vector2(440f, 40f));
+            var runBtn = GreyboxUiFactory.CreateButton(cmdRow, "RunCmdBtn", string.Empty, new Vector2(204f, 0f), new Vector2(144f, 40f), new Color(0.62f, 0.42f, 0.16f, 1f), OnClickRunCmd);
             _cmdRunLabel = runBtn.GetComponentInChildren<TextMeshProUGUI>();
-            _feedbackLabel = GreyboxUiFactory.CreateLabel(card, "Feedback", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -224f), new Vector2(640f, 28f));
+            _feedbackLabel = GreyboxUiFactory.CreateLabel(card, "Feedback", string.Empty, 15f, TextAlignmentOptions.Center, Vector2.zero, new Vector2(648f, 24f));
 #endif
 
-            var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(0f, -272f), new Vector2(192f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
+            var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, Vector2.zero, new Vector2(192f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
             _closeLabel = closeBtn.GetComponentInChildren<TextMeshProUGUI>();
 
+            LayoutRebuilder.ForceRebuildLayoutImmediate(card);
             Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshTexts();
             gameObject.SetActive(false);
@@ -71,6 +91,7 @@ namespace BluffHouse.UI.Screens
         {
             RefreshTexts();
             gameObject.SetActive(true);
+            if (_card != null) LayoutRebuilder.ForceRebuildLayoutImmediate(_card);
         }
 
         /// <summary>关闭弹窗。</summary>

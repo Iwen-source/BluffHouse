@@ -62,7 +62,7 @@ namespace FishNet.Component.Prediction
             AngularVelocity = rb.angularVelocity;
             Simulated = rb.simulated;
             
-            #if UNITY_6000_1_OR_NEWER
+            #if UNITY_6000_0_OR_NEWER
             IsKinematic = rb.bodyType == RigidbodyType2D.Kinematic;
             #else
             IsKinematic = rb.isKinematic;
@@ -207,7 +207,7 @@ namespace FishNet.Component.Prediction
             Transform t = rb.transform;
             t.position = state.Position;
             t.rotation = state.Rotation;
-            #if UNITY_6000_1_OR_NEWER
+            #if UNITY_6000_0_OR_NEWER
             rb.bodyType = state.IsKinematic ? RigidbodyType2D.Kinematic : RigidbodyType2D.Dynamic;
             #else
             rb.isKinematic = state.IsKinematic;

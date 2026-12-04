@@ -22,6 +22,8 @@ namespace BluffHouse.Game.Audio
         public bool voiceFreeMic;
         /// <summary>新手引导是否已完成或跳过。</summary>
         public bool tutorialCompleted;
+        /// <summary>全局帧率上限（仅支持 60 / 120 / 144，默认 120）。</summary>
+        public int targetFrameRate;
 
         /// <summary>创建默认平衡配置。</summary>
         public static AudioSettingsData CreateDefault()
@@ -33,7 +35,8 @@ namespace BluffHouse.Game.Audio
                 sfxVolume = 0.90f,
                 languageCode = "zh-Hans",
                 voiceFreeMic = false,
-                tutorialCompleted = false
+                tutorialCompleted = false,
+                targetFrameRate = 120
             };
         }
     }
@@ -95,12 +98,20 @@ namespace BluffHouse.Game.Audio
             }
         }
 
+        /// <summary>将帧率上限归一化至合法档位（60 / 120 / 144，非法或未设置一律回退 120）。</summary>
+        public static int NormalizeFrameRate(int fps)
+        {
+            if (fps == 60 || fps == 120 || fps == 144) return fps;
+            return 120;
+        }
+
         private static AudioSettingsData Sanitize(AudioSettingsData data)
         {
             data.masterVolume = Mathf.Clamp01(data.masterVolume);
             data.musicVolume = Mathf.Clamp01(data.musicVolume);
             data.sfxVolume = Mathf.Clamp01(data.sfxVolume);
             if (string.IsNullOrWhiteSpace(data.languageCode)) data.languageCode = "zh-Hans";
+            data.targetFrameRate = NormalizeFrameRate(data.targetFrameRate);
             return data;
         }
     }

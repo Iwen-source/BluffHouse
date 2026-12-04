@@ -38,6 +38,7 @@ namespace FishNet.Object
         /// <summary>
         /// True to use the same level of detail as the topmost parent NetworkObject. False to use a separate level of detail if nested.
         /// </summary>
+        internal bool UseRootLevelOfDetail => _useRootLevelOfDetail;
         [Tooltip("True to use the same level of detail as the topmost parent NetworkObject. False to use a separate level of detail if nested.")]
         [SerializeField]
         private bool _useRootLevelOfDetail = true;

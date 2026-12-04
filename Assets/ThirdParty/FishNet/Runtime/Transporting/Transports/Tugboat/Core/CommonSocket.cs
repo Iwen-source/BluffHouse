@@ -159,7 +159,7 @@ namespace FishNet.Transporting.Tugboat
             if (NetManager == null)
                 return;
 
-            const bool threaded = false;
+            bool threaded = false;
             // bool threaded;
             // if (Transport is Tugboat tb)
             //     threaded = tb.StopSocketsOnThread;
