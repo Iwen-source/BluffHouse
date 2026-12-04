@@ -95,7 +95,11 @@ namespace BluffHouse.UI.Screens
             _table.Initialize(flow, _settings.Show, OpenModerationForSeat);
             _result.Initialize(flow);
 
-            _toastPanel = GreyboxUiFactory.CreateCardPanel(canvas.transform, "AchToast", new Vector2(0f, 326f), new Vector2(460f, 44f), new Color(0.62f, 0.44f, 0.14f, 0.96f));
+            _toastPanel = GreyboxUiFactory.CreateCardPanel(canvas.transform, "AchToast", new Vector2(0f, -12f), new Vector2(460f, 44f), new Color(0.62f, 0.44f, 0.14f, 0.96f));
+            _toastPanel.anchorMin = new Vector2(0.5f, 1f);
+            _toastPanel.anchorMax = new Vector2(0.5f, 1f);
+            _toastPanel.pivot = new Vector2(0.5f, 1f);
+            _toastPanel.anchoredPosition = new Vector2(0f, -12f);
             _toastLabel = GreyboxUiFactory.CreateLabel(_toastPanel, "Text", string.Empty, 17f, TextAlignmentOptions.Center, Vector2.zero, new Vector2(440f, 36f));
             _toastPanel.gameObject.SetActive(false);
 
@@ -112,11 +116,25 @@ namespace BluffHouse.UI.Screens
                 _toastPanel.gameObject.SetActive(false);
             }
 
+            SyncCameraLookLock();
+
             if (_bootstrap == null) return;
             AppScreenState state = _bootstrap.Flow.CurrentScreen;
             if (state == AppScreenState.Lobby) _lobby?.Refresh();
             else if (state == AppScreenState.Table) _table?.Refresh();
             else if (state == AppScreenState.Result) _result?.Refresh();
+        }
+
+        /// <summary>当设置/举报/教程/结算等模态面板任一打开时自动锁定 3D 相机，全部关闭时恢复。</summary>
+        private void SyncCameraLookLock()
+        {
+            if (TableController.Active?.CameraRig == null) return;
+            bool modalOpen =
+                (_settings != null && _settings.gameObject.activeInHierarchy) ||
+                (_moderation != null && _moderation.gameObject.activeInHierarchy) ||
+                (_tutorial != null && _tutorial.gameObject.activeInHierarchy) ||
+                (_result != null && _result.gameObject.activeInHierarchy);
+            TableController.Active.CameraRig.SetLookEnabled(!modalOpen);
         }
 
         private void OnDestroy()
@@ -235,6 +253,7 @@ namespace BluffHouse.UI.Screens
             CanvasScaler scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280f, 720f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             return canvas;
         }
 

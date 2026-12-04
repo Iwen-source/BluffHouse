@@ -6,12 +6,17 @@ using System.Collections.Generic;
 using BluffHouse.Game.Audio;
 using BluffHouse.Game.Presentation;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace BluffHouse.Game.Table
 {
     /// <summary>第一人称 3D 扇形手牌与桌面弃牌堆管理器（间距 0.085m，扇角 -12°..+12°，悬停上浮 12mm）。</summary>
     public sealed class HandView : MonoBehaviour
     {
+        /// <summary>HandAnchor 相对 CameraRig 的默认局部位置（确保 5 张牌 20 角点全部高于底部 12% 安全区）。</summary>
+        public static readonly Vector3 DefaultHandAnchorLocalPos = new Vector3(-0.035f, -0.140f, 0.56f);
+        /// <summary>HandAnchor 相对 CameraRig 的默认局部欧拉角。</summary>
+        public static readonly Vector3 DefaultHandAnchorLocalEuler = new Vector3(10f, 0f, 0f);
         /// <summary>手牌横向间距（米）。</summary>
         public const float CardSpacing = 0.085f;
         /// <summary>扇形半张角（度，-12°..+12°）。</summary>
@@ -39,8 +44,27 @@ namespace BluffHouse.Game.Table
         /// <summary>当前已选中的牌 Id 只读集合。</summary>
         public IReadOnlyCollection<int> SelectedCardIds => _selectedCardIds;
 
+        /// <summary>当前手牌锚点 Transform。</summary>
+        public Transform? HandAnchor => _handAnchor;
+
+        /// <summary>当前 3D 手牌视图只读列表。</summary>
+        public IReadOnlyList<CardView> HandCards => _handCards;
+
         /// <summary>绑定本机相机基准，使发牌、落桌与摊牌揭示方位均相对本机视角计算。</summary>
         public void SetCameraBasis(CameraRig? cameraRig) => _cameraRig = cameraRig;
+
+        private void Awake()
+        {
+            ApplyDefaultHandAnchorPose();
+        }
+
+        /// <summary>将手牌锚点校准至安全区默认局部位置与倾角。</summary>
+        public void ApplyDefaultHandAnchorPose()
+        {
+            if (_handAnchor == null) return;
+            _handAnchor.localPosition = DefaultHandAnchorLocalPos;
+            _handAnchor.localRotation = Quaternion.Euler(DefaultHandAnchorLocalEuler);
+        }
 
         /// <summary>选中集合变更通知事件。</summary>
         public event Action? OnSelectionChanged;
@@ -200,28 +224,41 @@ namespace BluffHouse.Game.Table
         /// <summary>清空桌面牌堆（轮次重置时调用）。</summary>
         public void ClearTablePile() => ClearList(_tableCards);
 
+        /// <summary>处理一次指针点击射线（若指针位于 UI 上则拦截不选牌，供运行时与测试共用）。</summary>
+        public bool TryProcessPointerClick(Ray ray, bool pointerOverUi)
+        {
+            if (_interactionLocked || _handCards.Count == 0 || pointerOverUi) return false;
+            int hitCardId = RaycastHandCardId(ray);
+            if (hitCardId < 0) return false;
+            ToggleCardSelection(hitCardId);
+            return true;
+        }
+
         private void Update()
         {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                if (_hoveredCardId >= 0)
+                {
+                    _hoveredCardId = -1;
+                    RelayoutHand(SelectAnimDuration);
+                }
+
+                return;
+            }
+
             if (_interactionLocked || _handCards.Count == 0) return;
 
-            if (Input.GetMouseButtonDown(1))
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
                 ClearSelection();
                 return;
             }
 
-            Camera? cam = Camera.main;
+            Camera? cam = _cameraRig != null && _cameraRig.MainCamera != null ? _cameraRig.MainCamera : Camera.main;
             if (cam == null) return;
             Ray ray = cam.ScreenPointToRay(Input.mousePosition);
-            int hitCardId = -1;
-            if (Physics.Raycast(ray, out RaycastHit hit, 3.5f))
-            {
-                CardView? view = hit.collider.GetComponentInParent<CardView>();
-                if (view != null && _handCards.Contains(view))
-                {
-                    hitCardId = view.CardId;
-                }
-            }
+            int hitCardId = RaycastHandCardId(ray);
 
             if (hitCardId != _hoveredCardId)
             {
@@ -234,6 +271,20 @@ namespace BluffHouse.Game.Table
             {
                 ToggleCardSelection(hitCardId);
             }
+        }
+
+        private int RaycastHandCardId(Ray ray)
+        {
+            if (Physics.Raycast(ray, out RaycastHit hit, 3.5f))
+            {
+                CardView? view = hit.collider.GetComponentInParent<CardView>();
+                if (view != null && _handCards.Contains(view))
+                {
+                    return view.CardId;
+                }
+            }
+
+            return -1;
         }
 
         private void RelayoutHand(float duration)

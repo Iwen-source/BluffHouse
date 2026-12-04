@@ -56,8 +56,9 @@
 - **B1 / B2 / B2.5（`7548e60` / `f7c297a` / `f7fc609`）**：完成酒馆光照/桌布材质/法线/ACES 后处理、MeshKit 程序化网格与 L 形酒馆重建、陈设补全与背景氛围人群。**美术在此冻结**，原 B3 角色重塑及剩余美术欠账统一登记至 `docs/BACKLOG.md`（`ART-01` ~ `ART-04`）。
 - **A3（`d373203`，tag `a3-passed` + 墙钟复验）**：修复 `P0-05`（服务端 `PresentationGate` 权威演出门控、AI 1.0~1.8s 思考节奏、移除全局 `Time.timeScale` 改局部慢放曲线、客户端队列积压 `>= 4` 合并快进）；并补齐真实 UDP headless 服务端 + 客户端墙钟实测 `Should_WaitOverEightWallClockSeconds_When_HeadlessServerAndClientStartMatch`（从 `StartMatch` 到人类按钮首次可点击真实耗时 `8029ms`，日志见 `Logs/a3_wallclock_verify.log`）。
 - **A4（`342b0f6`，tag `a4-passed`）**：修复 `P0-06`（按 `MySeat` 动态配置 `CameraRig.Configure(cam, seatPosition, tableCenter)`、隐藏本机模型并同步关闭 `shadowCastingMode` 消除残留人形阴影、构建期去硬编码、所有方位基准改用相机 `localForward/localRight`、新增仅 Editor/Development 生效的 `DebugSeatOverride`）。验收：`editmode_a4.xml` `54/54`、`playmode_a4.xml` `16/16`、`docs/evidence/a4/` 6 张截图齐全。
-- **审计缺陷进度（`docs/AUDIT_REPORT.md`）**：24 项已修 **6 项**（`P0-01` ~ `P0-06`），剩余 **18 项**：
-  - P0 剩余 1 项：`P0-07`（Steam 语音 P2P 传输与 3D 播放链路，下一批 **A5**）
-  - P1 剩余 10 项：`P1-01` ~ `P1-10`
+- **C1（tag `c1-passed`）**：修复 `P1-01` / `P1-02` / `P1-03`（3D 模式下隐藏 2D 灰盒选牌按钮；`HandAnchor` 移至 `(-0.035, -0.140, 0.56)` / `Euler(10°,0,0)`，5 张牌 20 角点最小 `viewportY = 0.1714` 严格高于 12% 底部安全区；右下独立 `ActionBar` 顶边 ≤ `10.6%` 零重叠；`HandView` 增加 `IsPointerOverGameObject()` 防穿透且右键专职环顾、`Esc` 清空选牌；`CameraRig` 改增量阻尼轻视差 `±8°/±5°` + 右键/键盘 `±70°/±25°` 环顾与 `0.35s` 回正、中键/双击立刻回正，4 类弹窗打开自动锁定镜头；`CanvasScaler` 改 `Expand`，`TableHud` 全边缘锚点）。验收：`Logs/editmode_c1.xml` `54/54`、`Logs/playmode_c1.xml` `22/22`、`docs/evidence/c1/` 10 张截图齐全。
+- **审计缺陷进度（`docs/AUDIT_REPORT.md`）**：24 项已修 **9 项**（`P0-01` ~ `P0-06`、`P1-01` ~ `P1-03`），剩余 **15 项**：
+  - P0 剩余 1 项：`P0-07`（Steam 语音 P2P 传输与 3D 播放链路，待排期 **A5**）
+  - P1 剩余 7 项：`P1-04` ~ `P1-10`
   - P2 剩余 7 项：`P2-01` ~ `P2-07`
   - 美术欠账 4 项：见 `docs/BACKLOG.md`（`ART-01` ~ `ART-04`）

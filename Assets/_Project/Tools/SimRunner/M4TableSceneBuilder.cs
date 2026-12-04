@@ -75,11 +75,11 @@ namespace BluffHouse.Tools
             // 运行期由 TableController 按 mirror.MySeat 动态定位相机朝向桌心，构建期不再写死 Seat 0
             rigGo.transform.position = new Vector3(0f, CameraRig.SeatedEyeHeight, 0f);
 
-            // 5. 3D 手牌与桌面牌堆（HandAnchor 挂在 CameraRig 下，随相机旋转保持右下持牌位）
+            // 5. 3D 手牌与桌面牌堆（HandAnchor 挂在 CameraRig 下，随相机旋转保持安全区上方持牌位）
             GameObject handAnchor = new GameObject("HandAnchor");
             handAnchor.transform.SetParent(rigGo.transform, false);
-            handAnchor.transform.localPosition = new Vector3(0.14f, -0.22f, 0.44f);
-            handAnchor.transform.localRotation = Quaternion.Euler(14f, 0f, 0f);
+            handAnchor.transform.localPosition = HandView.DefaultHandAnchorLocalPos;
+            handAnchor.transform.localRotation = Quaternion.Euler(HandView.DefaultHandAnchorLocalEuler);
 
             GameObject deckOrigin = new GameObject("DeckOrigin");
             deckOrigin.transform.position = new Vector3(0.24f, 0.78f, 0.08f);

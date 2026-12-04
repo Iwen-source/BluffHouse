@@ -17,7 +17,7 @@ using UnityEngine.UI;
 namespace BluffHouse.UI.Screens
 {
     /// <summary>牌桌 HUD 覆盖层：中英即时切换、4 席位头像（说话绿框 + 点击弹出静音/屏蔽/举报）、语音指示、0.3s 防误触质疑与红闪遮罩。</summary>
-    public sealed class TableHud : MonoBehaviour
+    public sealed partial class TableHud : MonoBehaviour
     {
         private AppFlow? _flow;
         private Action? _onOpenSettings;
@@ -51,6 +51,7 @@ namespace BluffHouse.UI.Screens
 
         private float _challengeConfirmUntil;
         private long _lastTickSoundSec = -1L;
+        private bool _has3DScene;
 
         /// <summary>绑定流程控制器与弹窗回调并构建透明叠层 HUD。</summary>
         public void Initialize(AppFlow flow, Action? onOpenSettings = null, Action<int, string>? onOpenModeration = null)
@@ -58,57 +59,7 @@ namespace BluffHouse.UI.Screens
             _flow = flow;
             _onOpenSettings = onOpenSettings;
             _onOpenModeration = onOpenModeration;
-            RectTransform root = GreyboxUiFactory.CreatePanel(transform, "TableHudRoot", new Color(0.06f, 0.08f, 0.07f, 0.12f), raycastTarget: false);
-            _bgImage = root.GetComponent<Image>();
-
-            RectTransform topBar = GreyboxUiFactory.CreateCardPanel(root, "TopBar", new Vector2(0f, 304f), new Vector2(672f, 96f), new Color(0.08f, 0.06f, 0.06f, 0.80f));
-            _targetRankLabel = GreyboxUiFactory.CreateLabel(topBar, "TargetRank", string.Empty, 30f, TextAlignmentOptions.Center, new Vector2(0f, 20f), new Vector2(620f, 40f));
-            _turnTimerLabel = GreyboxUiFactory.CreateLabel(topBar, "TurnTimer", string.Empty, 17f, TextAlignmentOptions.Center, new Vector2(0f, -18f), new Vector2(620f, 28f));
-
-            RectTransform selfPlate = GreyboxUiFactory.CreateCardPanel(root, "SelfPlate", new Vector2(-496f, 312f), new Vector2(240f, 44f), new Color(0.08f, 0.06f, 0.06f, 0.80f));
-            _selfStatusLabel = GreyboxUiFactory.CreateLabel(selfPlate, "SelfStatus", string.Empty, 17f, TextAlignmentOptions.Center, Vector2.zero, new Vector2(224f, 36f));
-
-            RectTransform voicePlate = GreyboxUiFactory.CreateCardPanel(root, "VoicePlate", new Vector2(-496f, 260f), new Vector2(240f, 36f), new Color(0.08f, 0.06f, 0.06f, 0.74f));
-            _voiceStatusLabel = GreyboxUiFactory.CreateLabel(voicePlate, "VoiceStatus", string.Empty, 14f, TextAlignmentOptions.Center, Vector2.zero, new Vector2(224f, 28f));
-
-            _settingsBtnLabel = GreyboxUiFactory.CreateButton(root, "SettingsBtn", string.Empty, new Vector2(436f, 312f), new Vector2(112f, 40f), new Color(0.24f, 0.20f, 0.18f, 0.90f), () => _onOpenSettings?.Invoke()).GetComponentInChildren<TextMeshProUGUI>();
-            _leaveBtnLabel = GreyboxUiFactory.CreateButton(root, "LeaveTableBtn", string.Empty, new Vector2(560f, 312f), new Vector2(112f, 40f), new Color(0.50f, 0.16f, 0.16f, 0.90f), OnClickLeaveTable).GetComponentInChildren<TextMeshProUGUI>();
-
-            // 右侧 4 个玩家席位卡片（点击弹出静音/屏蔽/举报，说话时亮绿框）
-            for (int i = 0; i < 4; i++)
-            {
-                int seatIdx = i;
-                float y = 216f - (i * 56f);
-                Button seatBtn = GreyboxUiFactory.CreateButton(root, "SeatPlate_" + i, string.Empty, new Vector2(512f, y), new Vector2(208f, 46f), new Color(0.11f, 0.09f, 0.09f, 0.84f), () => OnClickSeatPlate(seatIdx));
-                _seatButtons[i] = seatBtn;
-                _seatImages[i] = seatBtn.GetComponent<Image>();
-                _seatLabels[i] = seatBtn.GetComponentInChildren<TextMeshProUGUI>();
-                if (_seatLabels[i] != null) _seatLabels[i]!.fontSize = 15f;
-            }
-
-            RectTransform bannerBar = GreyboxUiFactory.CreateCardPanel(root, "BannerBar", new Vector2(0f, 208f), new Vector2(672f, 58f), new Color(0.09f, 0.07f, 0.06f, 0.74f));
-            _lastPlayLabel = GreyboxUiFactory.CreateLabel(bannerBar, "LastPlay", string.Empty, 19f, TextAlignmentOptions.Center, new Vector2(0f, 12f), new Vector2(656f, 26f));
-            _eventBannerLabel = GreyboxUiFactory.CreateLabel(bannerBar, "EventBanner", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -14f), new Vector2(656f, 24f));
-
-            for (int i = 0; i < 5; i++)
-            {
-                int slotIndex = i;
-                float x = -224f + (i * 112f);
-                Button btn = GreyboxUiFactory.CreateButton(root, "Card_" + i, "--", new Vector2(x, -216f), new Vector2(96f, 76f), new Color(0.18f, 0.16f, 0.15f, 0.88f), () => ToggleSelectCard(slotIndex));
-                _cardButtons[i] = btn;
-                _cardImages[i] = btn.GetComponent<Image>();
-                _cardLabels[i] = btn.GetComponentInChildren<TextMeshProUGUI>();
-            }
-
-            _playBtn = GreyboxUiFactory.CreateButton(root, "PlayBtn", string.Empty, new Vector2(-200f, -296f), new Vector2(184f, 48f), new Color(0.20f, 0.46f, 0.30f, 0.96f), OnClickPlay);
-            _playBtnLabel = _playBtn.GetComponentInChildren<TextMeshProUGUI>();
-            _challengeBtn = GreyboxUiFactory.CreateButton(root, "ChallengeBtn", string.Empty, new Vector2(0f, -296f), new Vector2(192f, 48f), new Color(0.64f, 0.16f, 0.16f, 0.96f), OnClickChallenge);
-            _challengeBtnLabel = _challengeBtn.GetComponentInChildren<TextMeshProUGUI>();
-            _passBtn = GreyboxUiFactory.CreateButton(root, "PassBtn", string.Empty, new Vector2(192f, -296f), new Vector2(144f, 48f), new Color(0.28f, 0.26f, 0.26f, 0.96f), OnClickPass);
-            _passBtnLabel = _passBtn.GetComponentInChildren<TextMeshProUGUI>();
-
-            _controlsHintLabel = GreyboxUiFactory.CreateLabel(root, "ControlsHint", string.Empty, 14f, TextAlignmentOptions.Center, new Vector2(0f, -336f), new Vector2(720f, 24f));
-            _redFlashOverlay = GreyboxUiFactory.CreatePanel(root, "RedFlashOverlay", new Color(0.75f, 0.04f, 0.04f, 0f), raycastTarget: false).GetComponent<Image>();
+            BuildHudLayout();
 
             Localizer.OnLanguageChanged += _ => RefreshStaticTexts();
             RefreshStaticTexts();
@@ -120,10 +71,20 @@ namespace BluffHouse.UI.Screens
             if (_redFlashOverlay != null) _redFlashOverlay.color = new Color(0.76f, 0.05f, 0.05f, Mathf.Clamp01(alpha));
         }
 
-        /// <summary>切换是否叠加在 3D 酒吧场景上。</summary>
+        /// <summary>切换是否叠加在 3D 酒吧场景上（3D 模式下隐藏 2D 灰盒选牌按钮）。</summary>
         public void SetHas3DSceneBackground(bool has3D)
         {
+            _has3DScene = has3D;
             if (_bgImage != null) _bgImage.color = has3D ? new Color(0f, 0f, 0f, 0f) : new Color(0.08f, 0.12f, 0.10f, 1f);
+            if (_has3DScene) HideAll2DCardButtons();
+        }
+
+        private void HideAll2DCardButtons()
+        {
+            for (int i = 0; i < _cardButtons.Length; i++)
+            {
+                if (_cardButtons[i] != null) _cardButtons[i]!.gameObject.SetActive(false);
+            }
         }
 
         /// <summary>按服务端同步的 ClientStateMirror 刷新所有控件状态。</summary>
@@ -289,6 +250,12 @@ namespace BluffHouse.UI.Screens
 
         private void RefreshHandButtons(ClientStateMirror state, bool isMyTurn)
         {
+            if (_has3DScene)
+            {
+                HideAll2DCardButtons();
+                return;
+            }
+
             IReadOnlyList<int> hand = state.MyHandIds;
             for (int i = 0; i < _cardButtons.Length; i++)
             {

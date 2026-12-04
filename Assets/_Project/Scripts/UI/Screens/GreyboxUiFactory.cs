@@ -230,7 +230,7 @@ namespace BluffHouse.UI.Screens
 
         private static void EnsureChineseFontFallback()
         {
-            if (_fallbackRegistered || Application.isBatchMode) return;
+            if (_fallbackRegistered || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
             _fallbackRegistered = true;
             try
             {
