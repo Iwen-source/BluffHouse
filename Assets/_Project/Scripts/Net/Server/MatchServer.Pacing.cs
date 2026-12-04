@@ -226,6 +226,35 @@ namespace BluffHouse.Net.Server
             }
         }
 
+        private void ProcessCommandResult(int senderConnId, int turnSeq, CommandResult res)
+        {
+            if (!res.Ok)
+            {
+                _dispatcher.SendTo(senderConnId, new ErrorMsg(turnSeq, (byte)res.Code, res.Code.ToString()));
+                return;
+            }
+
+            if (_machine != null)
+            {
+                DispatchEventsWithPacing(res.Events);
+                for (int i = 0; i < res.Events.Count; i++)
+                {
+                    if (res.Events[i] is PlayAccepted pa && pa.Seat >= 0 && pa.Seat < _matchSeatToLobbySeat.Count)
+                    {
+                        SeatRegistration? reg = _registry.GetSeat(_matchSeatToLobbySeat[pa.Seat]);
+                        if (reg != null && !reg.IsBot && reg.IsConnected && reg.ConnectionId >= 0)
+                        {
+                            MatchPhase? effPhase = _pendingTurnStart != null ? MatchPhase.Dealing : (MatchPhase?)null;
+                            long effDeadline = _pendingTurnStart != null
+                                ? Math.Max(_activeTurnDeadlineMs, _pendingGateReleaseMs + _turnTimeoutMs)
+                                : _activeTurnDeadlineMs;
+                            _dispatcher.SendPrivateSnapshot(_machine, reg.ConnectionId, pa.Seat, effDeadline, effPhase);
+                        }
+                    }
+                }
+            }
+        }
+
         private void EmitPacingLog(string line)
         {
             OnPacingLog?.Invoke(line);

@@ -27,10 +27,17 @@ namespace BluffHouse.UI.Screens
         private Slider? _masterSlider;
         private Slider? _musicSlider;
         private Slider? _sfxSlider;
+        private Button? _langZhBtn;
+        private Button? _langEnBtn;
         private TextMeshProUGUI? _masterVal;
         private TextMeshProUGUI? _musicVal;
         private TextMeshProUGUI? _sfxVal;
         private AudioSettingsData _cachedSettings = AudioSettingsData.CreateDefault();
+        private float _lastSavedMaster = -1f;
+        private float _lastSavedMusic = -1f;
+        private float _lastSavedSfx = -1f;
+        private string _lastSavedLang = string.Empty;
+        private bool _lastSavedFreeMic;
         private bool _updatingUi;
         private bool _freeMic;
         private bool _hasPendingDiskSave;
@@ -48,8 +55,8 @@ namespace BluffHouse.UI.Screens
             CreateSliderRow(card, "Sfx", 44f, out _sfxLabel, out _sfxSlider, out _sfxVal);
 
             _langLabel = GreyboxUiFactory.CreateLabel(card, "LangLabel", string.Empty, 18f, TextAlignmentOptions.MidlineLeft, new Vector2(-196f, -20f), new Vector2(180f, 36f));
-            GreyboxUiFactory.CreateButton(card, "LangZhBtn", GreyboxUiFactory.TextOf("ui.settings.lang_zh"), new Vector2(12f, -20f), new Vector2(132f, 38f), new Color(0.24f, 0.36f, 0.52f, 1f), () => SelectLanguage(Localizer.LangZhHans));
-            GreyboxUiFactory.CreateButton(card, "LangEnBtn", GreyboxUiFactory.TextOf("ui.settings.lang_en"), new Vector2(160f, -20f), new Vector2(132f, 38f), new Color(0.24f, 0.36f, 0.52f, 1f), () => SelectLanguage(Localizer.LangEn));
+            _langZhBtn = GreyboxUiFactory.CreateButton(card, "LangZhBtn", GreyboxUiFactory.TextOf("ui.settings.lang_zh"), new Vector2(12f, -20f), new Vector2(132f, 38f), new Color(0.24f, 0.36f, 0.52f, 1f), () => SelectLanguage(Localizer.LangZhHans));
+            _langEnBtn = GreyboxUiFactory.CreateButton(card, "LangEnBtn", GreyboxUiFactory.TextOf("ui.settings.lang_en"), new Vector2(160f, -20f), new Vector2(132f, 38f), new Color(0.24f, 0.36f, 0.52f, 1f), () => SelectLanguage(Localizer.LangEn));
 
             _voiceLabel = GreyboxUiFactory.CreateLabel(card, "VoiceLabel", string.Empty, 18f, TextAlignmentOptions.MidlineLeft, new Vector2(-196f, -80f), new Vector2(180f, 36f));
             var voiceBtn = GreyboxUiFactory.CreateButton(card, "VoiceModeBtn", string.Empty, new Vector2(86f, -80f), new Vector2(280f, 38f), new Color(0.32f, 0.28f, 0.20f, 1f), ToggleVoiceMode);
@@ -85,6 +92,11 @@ namespace BluffHouse.UI.Screens
             }
 
             _freeMic = _cachedSettings.voiceFreeMic;
+            _lastSavedMaster = _cachedSettings.masterVolume;
+            _lastSavedMusic = _cachedSettings.musicVolume;
+            _lastSavedSfx = _cachedSettings.sfxVolume;
+            _lastSavedLang = Localizer.CurrentLanguage;
+            _lastSavedFreeMic = _freeMic;
             _hasPendingDiskSave = false;
             _updatingUi = true;
             if (_masterSlider != null) _masterSlider.value = _cachedSettings.masterVolume;
@@ -104,7 +116,7 @@ namespace BluffHouse.UI.Screens
             gameObject.SetActive(false);
         }
 
-        /// <summary>松手或测试结束拖动时将挂起的设置一次性落盘。</summary>
+        /// <summary>松手或测试结束拖动时将挂起的设置一次性落盘（若值相对上次已保存未变化则不重复写盘）。</summary>
         public void FlushPendingSettingsToDisk()
         {
             if (!_hasPendingDiskSave) return;
@@ -112,10 +124,23 @@ namespace BluffHouse.UI.Screens
             ApplyVolumesInMemory();
             _cachedSettings.languageCode = Localizer.CurrentLanguage;
             _cachedSettings.voiceFreeMic = _freeMic;
+            bool changed =
+                Mathf.Abs(_cachedSettings.masterVolume - _lastSavedMaster) > 0.0001f ||
+                Mathf.Abs(_cachedSettings.musicVolume - _lastSavedMusic) > 0.0001f ||
+                Mathf.Abs(_cachedSettings.sfxVolume - _lastSavedSfx) > 0.0001f ||
+                !string.Equals(_cachedSettings.languageCode, _lastSavedLang, System.StringComparison.Ordinal) ||
+                _cachedSettings.voiceFreeMic != _lastSavedFreeMic;
+            if (!changed) return;
+
             AudioSettingsStore.Save(_cachedSettings);
+            _lastSavedMaster = _cachedSettings.masterVolume;
+            _lastSavedMusic = _cachedSettings.musicVolume;
+            _lastSavedSfx = _cachedSettings.sfxVolume;
+            _lastSavedLang = _cachedSettings.languageCode;
+            _lastSavedFreeMic = _cachedSettings.voiceFreeMic;
         }
 
-        /// <summary>按当前语言刷新全部设置面板标签。</summary>
+        /// <summary>按当前语言刷新全部设置面板标签，并高亮当前激活语言按钮、灰化另一按钮。</summary>
         public void RefreshTexts()
         {
             if (_titleLabel != null) _titleLabel.text = GreyboxUiFactory.TextOf("ui.settings.title");
@@ -128,6 +153,23 @@ namespace BluffHouse.UI.Screens
             if (_voiceHintLabel != null) _voiceHintLabel.text = GreyboxUiFactory.TextOf("ui.settings.voice_hint");
             if (_openLogsBtnLabel != null) _openLogsBtnLabel.text = GreyboxUiFactory.TextOf("ui.settings.open_logs");
             if (_closeBtnLabel != null) _closeBtnLabel.text = GreyboxUiFactory.TextOf("ui.settings.close");
+
+            bool isZh = string.Equals(Localizer.CurrentLanguage, Localizer.LangZhHans, System.StringComparison.OrdinalIgnoreCase);
+            ApplyLangButtonStyle(_langZhBtn, isZh);
+            ApplyLangButtonStyle(_langEnBtn, !isZh);
+        }
+
+        private static void ApplyLangButtonStyle(Button? btn, bool active)
+        {
+            if (btn == null) return;
+            Color baseColor = active ? new Color(0.24f, 0.56f, 0.82f, 1f) : new Color(0.24f, 0.24f, 0.26f, 0.72f);
+            ColorBlock cb = btn.colors;
+            cb.normalColor = baseColor;
+            cb.highlightedColor = Color.Lerp(baseColor, Color.white, 0.16f);
+            cb.selectedColor = baseColor;
+            btn.colors = cb;
+            TextMeshProUGUI? txt = btn.GetComponentInChildren<TextMeshProUGUI>();
+            if (txt != null) txt.color = active ? Color.white : new Color(0.68f, 0.68f, 0.70f, 1f);
         }
 
         private void CreateSliderRow(

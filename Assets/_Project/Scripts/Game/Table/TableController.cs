@@ -307,7 +307,7 @@ namespace BluffHouse.Game.Table
                     _eventPlayer.EnqueueRoundReset();
                     break;
                 case MatchEndedMsg ended:
-                    int humanCount = _flow?.Server != null ? CountHumanPlayers(_flow) : (_boundMirror != null ? _boundMirror.PlayerCount : 1);
+                    int humanCount = _boundMirror != null ? _boundMirror.HumanPlayerCount : 1;
                     int finalHand = _boundMirror != null ? _boundMirror.MyHandIds.Count : 0;
                     AchievementService.Instance.RecordMatchEnded(
                         ended.WinnerSeat == localSeat,

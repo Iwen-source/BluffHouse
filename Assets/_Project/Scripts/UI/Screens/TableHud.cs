@@ -22,7 +22,9 @@ namespace BluffHouse.UI.Screens
         private const float BannerDurationSeconds = 3.5f;
         private const float BannerFadeOutSeconds = 0.4f;
         private const float ErrorToastDurationSeconds = 2.5f;
-        private const float AiNoticeDurationSeconds = 2.0f;
+        private const float AiNoticeDurationSeconds = 2.5f;
+        private const float ChallengeDebounceSeconds = 0.3f;
+        private const float ChallengeConfirmWindowSeconds = 1.5f;
 
         private AppFlow? _flow;
         private ClientStateMirror? _subscribedMirror;
@@ -59,6 +61,7 @@ namespace BluffHouse.UI.Screens
         private readonly HashSet<int> _selectedCardIds = new HashSet<int>();
         private readonly List<int> _staleSelectedBuffer = new List<int>(5);
 
+        private float _challengeFirstClickAt = -10f;
         private float _challengeConfirmUntil;
         private long _lastTickSoundSec = -1L;
         private bool _has3DScene;
@@ -121,14 +124,6 @@ namespace BluffHouse.UI.Screens
             _has3DScene = has3D;
             if (_bgImage != null) _bgImage.color = has3D ? new Color(0f, 0f, 0f, 0f) : new Color(0.08f, 0.12f, 0.10f, 1f);
             if (_has3DScene) HideAll2DCardButtons();
-        }
-
-        private void HideAll2DCardButtons()
-        {
-            for (int i = 0; i < _cardButtons.Length; i++)
-            {
-                if (_cardButtons[i] != null) _cardButtons[i]!.gameObject.SetActive(false);
-            }
         }
 
         /// <summary>按服务端同步的 ClientStateMirror 刷新所有控件状态。</summary>
@@ -232,12 +227,13 @@ namespace BluffHouse.UI.Screens
                 string directKey = state.BuildDirectSessionId(i);
                 bool blocked = !isBot && ModerationService.Instance.IsSeatBlocked(accountId, directKey);
                 string label = blocked ? GreyboxUiFactory.TextOf("ui.mod.blocked_tag") : ResolveSeatDisplayName(state, i);
+                string botBadge = isBot ? " " + GreyboxUiFactory.TextOf("ui.table.bot_badge") : string.Empty;
                 string youTag = i == state.MySeat ? "(" + GreyboxUiFactory.TextOf("ui.table.you_tag") + ")" : string.Empty;
                 string status = state.AliveFlags[i] == 1 ? state.HandCounts[i] + GreyboxUiFactory.TextOf("ui.table.cards_unit") : GreyboxUiFactory.TextOf("ui.table.seat_out");
                 string turnPrefix = i == state.ActiveSeat ? "> " : string.Empty;
                 if (_seatLabels[i] != null)
                 {
-                    _seatLabels[i]!.text = turnPrefix + label + youTag + " : " + status;
+                    _seatLabels[i]!.text = turnPrefix + label + botBadge + youTag + " : " + status;
                     _seatLabels[i]!.color = isBot ? new Color(0.70f, 0.70f, 0.72f, 1f) : new Color(0.95f, 0.92f, 0.86f, 1f);
                 }
 
@@ -356,14 +352,23 @@ namespace BluffHouse.UI.Screens
             _flow.Client.SubmitPlayCards(ids);
         }
 
-        private void OnClickChallenge()
+        /// <summary>P2-03：质疑防误触双击（0~0.3s 忽略重复点击，0.3~1.5s 二次点击提交，使用 unscaledTime）。</summary>
+        public void OnClickChallenge()
         {
-            if (Time.unscaledTime > _challengeConfirmUntil)
+            float now = Time.unscaledTime;
+            if (now > _challengeConfirmUntil)
             {
-                _challengeConfirmUntil = Time.unscaledTime + 1.5f;
+                _challengeFirstClickAt = now;
+                _challengeConfirmUntil = now + ChallengeConfirmWindowSeconds;
                 return;
             }
 
+            if (now - _challengeFirstClickAt < ChallengeDebounceSeconds)
+            {
+                return;
+            }
+
+            _challengeFirstClickAt = -10f;
             _challengeConfirmUntil = 0f;
             _selectedCardIds.Clear();
             TableController.Active?.HandView?.ClearSelection();

@@ -151,3 +151,8 @@ bot.name.0,赌徒·老K
 bot.name.1,女郎·艾拉
 bot.name.2,老头·巴克
 bot.name.3,酒客·维克
+ui.ach.stats,累计对局：{0} 局  |  胜场：{1} 场  |  胜率：{2}%
+ui.lobby.lan_addr,局域网直连地址：{0}:{1}
+ui.lobby.copy_addr,复制地址
+ui.lobby.copied_addr,已复制直连地址：{0}:{1}
+ui.table.bot_badge,[AI]

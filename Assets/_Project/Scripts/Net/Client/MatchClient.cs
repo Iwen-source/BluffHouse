@@ -16,7 +16,11 @@ namespace BluffHouse.Net.Client
         private bool _pendingReconnect;
         private string _pendingReconnectToken = string.Empty;
         private int[]? _lastPendingPlayedIds;
+        private int _lastSubmittedPlayTurnSeq = -1;
         private bool _disposed;
+
+        /// <summary>累计发出的质疑消息包计数（供防抖双击验收）。</summary>
+        public int SentChallengeCount { get; private set; }
 
         /// <summary>只读本地状态镜像。</summary>
         public ClientStateMirror State => _mirror;
@@ -88,6 +92,7 @@ namespace BluffHouse.Net.Client
         public void SubmitPlayCards(int[] cardIds)
         {
             if (_mirror.MySeat < 0 || cardIds == null || cardIds.Length == 0) return;
+            if (_lastSubmittedPlayTurnSeq == _mirror.TurnSeq && _mirror.TurnSeq > 0) return;
             for (int i = 0; i < cardIds.Length; i++)
             {
                 if (!IsCardInLocalHand(cardIds[i]))
@@ -97,6 +102,7 @@ namespace BluffHouse.Net.Client
                 }
             }
 
+            _lastSubmittedPlayTurnSeq = _mirror.TurnSeq;
             _lastPendingPlayedIds = (int[])cardIds.Clone();
             Send(new PlayCardsMsg(_mirror.TurnSeq, (byte)_mirror.MySeat, _lastPendingPlayedIds));
         }
@@ -116,6 +122,7 @@ namespace BluffHouse.Net.Client
         {
             if (_mirror.MySeat < 0) return;
             byte target = _mirror.LastPlaySeat >= 0 ? (byte)_mirror.LastPlaySeat : (byte)0;
+            SentChallengeCount++;
             Send(new ChallengeMsg(_mirror.TurnSeq, (byte)_mirror.MySeat, target));
         }
 
@@ -178,6 +185,11 @@ namespace BluffHouse.Net.Client
             catch (ProtocolFrameException)
             {
                 return;
+            }
+
+            if (msg is ErrorMsg || msg is MatchStartMsg || msg is RoundResetMsg)
+            {
+                _lastSubmittedPlayTurnSeq = -1;
             }
 
             if (msg is PlayAcceptedMsg pa && pa.Seat == _mirror.MySeat && _lastPendingPlayedIds != null)

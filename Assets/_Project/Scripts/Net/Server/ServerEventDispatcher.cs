@@ -103,6 +103,12 @@ namespace BluffHouse.Net.Server
 
             bool canChallenge = machine.LastPlaySeat >= 0 && machine.LastPlaySeat != machine.CurrentTurn.Seat;
             int[] myCards = ExtractCardIds(machine.Players[matchSeat].Hand);
+            if (matchSeat >= 0 && matchSeat < 4 && handCounts[matchSeat] != myCards.Length)
+            {
+                UnityEngine.Debug.LogError(
+                    $"[INVARIANT] ServerSnapshotMismatch turnSeq={machine.CurrentTurn.TurnSeq} seat={matchSeat} phase={machine.Phase} handCounts[seat]={handCounts[matchSeat]} myCards.Length={myCards.Length}");
+            }
+
             sbyte lastPlaySeat = machine.LastPlaySeat >= 0 ? (sbyte)machine.LastPlaySeat : (sbyte)-1;
             long deadline = overrideDeadlineMs > 0L ? overrideDeadlineMs : machine.CurrentTurn.DeadlineUnixMs;
             byte phaseByte = (byte)(overridePhase ?? machine.Phase);

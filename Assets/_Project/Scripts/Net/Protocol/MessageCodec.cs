@@ -113,7 +113,7 @@ namespace BluffHouse.Net.Protocol
                     }
                     w.Write(m.HostSeat); WriteStr(w, m.RoomCode, 16); break;
                 case MatchStartMsg m:
-                    w.Write(m.MatchId); w.Write(m.Seed); w.Write(m.PlayerCount); break;
+                    w.Write(m.MatchId); w.Write(m.Seed); w.Write(m.PlayerCount); w.Write(m.HumanPlayerCount); break;
                 case DealPrivateMsg m:
                     w.Write(m.Seat); WriteIntArray(w, m.CardIds); break;
                 case TurnStartMsg m:
@@ -186,7 +186,7 @@ namespace BluffHouse.Net.Protocol
                     }
                     return new LobbyStateMsg(list, r.ReadByte(), ReadStr(r, 16));
                 case MessageType.MatchStart:
-                    return new MatchStartMsg(r.ReadInt32(), r.ReadInt32(), r.ReadByte());
+                    return new MatchStartMsg(r.ReadInt32(), r.ReadInt32(), r.ReadByte(), r.ReadByte());
                 case MessageType.DealPrivate:
                     return new DealPrivateMsg(r.ReadByte(), ReadIntArray(r));
                 case MessageType.TurnStart:

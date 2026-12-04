@@ -289,8 +289,14 @@ namespace BluffHouse.Net.Server
                 _nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             }
 
+            byte humanCount = 0;
+            for (int i = 0; i < players.Count; i++)
+            {
+                if (!players[i].IsBot) humanCount++;
+            }
+
             BroadcastLobbyState();
-            _dispatcher.Broadcast(new MatchStartMsg(_matchId, matchSeed, (byte)players.Count));
+            _dispatcher.Broadcast(new MatchStartMsg(_matchId, matchSeed, (byte)players.Count, humanCount));
             ResetPacingForMatch(_nowMs, config.TurnSeconds);
             int beforeCount = _matchEventLog.Count;
             _machine.Tick(_nowMs);
@@ -342,17 +348,6 @@ namespace BluffHouse.Net.Server
             }
 
             return true;
-        }
-
-        private void ProcessCommandResult(int senderConnId, int turnSeq, CommandResult res)
-        {
-            if (!res.Ok)
-            {
-                _dispatcher.SendTo(senderConnId, new ErrorMsg(turnSeq, (byte)res.Code, res.Code.ToString()));
-                return;
-            }
-
-            if (_machine != null) DispatchEventsWithPacing(res.Events);
         }
 
         private void DispatchNewLogEvents(int fromIndex)

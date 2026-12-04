@@ -1,5 +1,6 @@
 #nullable enable
 
+using System.Globalization;
 using BluffHouse.Game.Localization;
 using BluffHouse.Game.Meta;
 using TMPro;
@@ -7,38 +8,50 @@ using UnityEngine;
 
 namespace BluffHouse.UI.Screens
 {
-    /// <summary>成就与统计弹窗：展示 8 个成就实时解锁状态，并内置 ach_test &lt;id&gt; 验收命令入口。</summary>
+    /// <summary>成就与统计弹窗：顶部展示真实局数/胜场/胜率统计条与 8 个成就状态；ach_test 仅在 Editor/Development 构建编译。</summary>
     public sealed class AchievementsPanel : MonoBehaviour
     {
         private TextMeshProUGUI? _titleLabel;
-        private TextMeshProUGUI? _cmdRunLabel;
+        private TextMeshProUGUI? _statsLabel;
         private TextMeshProUGUI? _closeLabel;
+        private readonly TextMeshProUGUI?[] _rowLabels = new TextMeshProUGUI?[8];
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private TextMeshProUGUI? _cmdRunLabel;
         private TextMeshProUGUI? _feedbackLabel;
         private TMP_InputField? _cmdInput;
-        private readonly TextMeshProUGUI?[] _rowLabels = new TextMeshProUGUI?[8];
+#endif
+
+        /// <summary>当前统计条显示文本（只读，供验收核对）。</summary>
+        public string CurrentStatsText => _statsLabel != null ? _statsLabel.text : string.Empty;
 
         /// <summary>构建成就列表弹窗。</summary>
         public void Initialize()
         {
             RectTransform backdrop = GreyboxUiFactory.CreatePanel(transform, "AchBackdrop", new Color(0.04f, 0.03f, 0.03f, 0.80f));
-            RectTransform card = GreyboxUiFactory.CreateCardPanel(backdrop, "AchCard", Vector2.zero, new Vector2(720f, 608f), new Color(0.13f, 0.10f, 0.09f, 0.98f));
+            RectTransform card = GreyboxUiFactory.CreateCardPanel(backdrop, "AchCard", Vector2.zero, new Vector2(720f, 636f), new Color(0.13f, 0.10f, 0.09f, 0.98f));
 
-            _titleLabel = GreyboxUiFactory.CreateLabel(card, "Title", string.Empty, 28f, TextAlignmentOptions.Center, new Vector2(0f, 260f), new Vector2(640f, 44f));
+            _titleLabel = GreyboxUiFactory.CreateLabel(card, "Title", string.Empty, 28f, TextAlignmentOptions.Center, new Vector2(0f, 276f), new Vector2(640f, 40f));
+
+            RectTransform statsBar = GreyboxUiFactory.CreateCardPanel(card, "StatsBar", new Vector2(0f, 232f), new Vector2(648f, 34f), new Color(0.20f, 0.16f, 0.13f, 1f));
+            _statsLabel = GreyboxUiFactory.CreateLabel(statsBar, "StatsText", string.Empty, 16f, TextAlignmentOptions.Center, Vector2.zero, new Vector2(632f, 28f));
+            _statsLabel.color = new Color(0.95f, 0.86f, 0.56f, 1f);
 
             for (int i = 0; i < AchievementId.All.Length; i++)
             {
-                float y = 200f - (i * 44f);
-                RectTransform row = GreyboxUiFactory.CreateCardPanel(card, "AchRow_" + i, new Vector2(0f, y), new Vector2(648f, 38f), new Color(0.18f, 0.14f, 0.13f, 1f));
-                _rowLabels[i] = GreyboxUiFactory.CreateLabel(row, "Text", string.Empty, 16f, TextAlignmentOptions.MidlineLeft, new Vector2(12f, 0f), new Vector2(624f, 34f));
+                float y = 182f - (i * 42f);
+                RectTransform row = GreyboxUiFactory.CreateCardPanel(card, "AchRow_" + i, new Vector2(0f, y), new Vector2(648f, 36f), new Color(0.18f, 0.14f, 0.13f, 1f));
+                _rowLabels[i] = GreyboxUiFactory.CreateLabel(row, "Text", string.Empty, 15f, TextAlignmentOptions.MidlineLeft, new Vector2(12f, 0f), new Vector2(624f, 32f));
             }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             _cmdInput = GreyboxUiFactory.CreateInputField(card, "CmdInput", "ach_test FIRST_WIN", new Vector2(-92f, -184f), new Vector2(440f, 40f));
             var runBtn = GreyboxUiFactory.CreateButton(card, "RunCmdBtn", string.Empty, new Vector2(216f, -184f), new Vector2(144f, 40f), new Color(0.62f, 0.42f, 0.16f, 1f), OnClickRunCmd);
             _cmdRunLabel = runBtn.GetComponentInChildren<TextMeshProUGUI>();
-
             _feedbackLabel = GreyboxUiFactory.CreateLabel(card, "Feedback", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -224f), new Vector2(640f, 28f));
+#endif
 
-            var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(0f, -264f), new Vector2(192f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
+            var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(0f, -272f), new Vector2(192f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
             _closeLabel = closeBtn.GetComponentInChildren<TextMeshProUGUI>();
 
             Localizer.OnLanguageChanged += HandleLanguageChanged;
@@ -53,7 +66,7 @@ namespace BluffHouse.UI.Screens
 
         private void HandleLanguageChanged(string _) => RefreshTexts();
 
-        /// <summary>打开弹窗并刷新 8 成就最新解锁状态。</summary>
+        /// <summary>打开弹窗并刷新统计条与 8 成就最新解锁状态。</summary>
         public void Show()
         {
             RefreshTexts();
@@ -63,12 +76,22 @@ namespace BluffHouse.UI.Screens
         /// <summary>关闭弹窗。</summary>
         public void Hide() => gameObject.SetActive(false);
 
-        /// <summary>刷新全部多语言标签与解锁状态。</summary>
+        /// <summary>刷新全部多语言标签、统计条与解锁状态。</summary>
         public void RefreshTexts()
         {
             if (_titleLabel != null) _titleLabel.text = GreyboxUiFactory.TextOf("ui.ach.title");
-            if (_cmdRunLabel != null) _cmdRunLabel.text = GreyboxUiFactory.TextOf("ui.ach.cmd_run");
             if (_closeLabel != null) _closeLabel.text = GreyboxUiFactory.TextOf("ui.ach.close");
+            if (_statsLabel != null)
+            {
+                int matches = AchievementService.Instance.TotalMatches;
+                int wins = AchievementService.Instance.TotalWins;
+                float winRate = matches > 0 ? (wins * 100f) / matches : 0f;
+                _statsLabel.text = GreyboxUiFactory.FormatOf("ui.ach.stats", matches, wins, winRate.ToString("F1", CultureInfo.InvariantCulture));
+            }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (_cmdRunLabel != null) _cmdRunLabel.text = GreyboxUiFactory.TextOf("ui.ach.cmd_run");
+#endif
 
             for (int i = 0; i < AchievementId.All.Length && i < _rowLabels.Length; i++)
             {
@@ -83,16 +106,19 @@ namespace BluffHouse.UI.Screens
             }
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         private void OnClickRunCmd()
         {
             if (_cmdInput == null) return;
             bool ok = AchievementService.Instance.ExecuteConsoleCommand(_cmdInput.text);
             if (_feedbackLabel != null)
             {
-                _feedbackLabel.text = ok ? _cmdInput.text + " -> OK" : GreyboxUiFactory.TextOf("ui.ach.cmd_placeholder");
+                _feedbackLabel.text = GreyboxUiFactory.TextOf(ok ? "ui.ach.cmd_ok" : "ui.ach.cmd_err");
+                _feedbackLabel.color = ok ? new Color(0.45f, 0.90f, 0.50f, 1f) : new Color(0.95f, 0.36f, 0.30f, 1f);
             }
 
             RefreshTexts();
         }
+#endif
     }
 }

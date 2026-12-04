@@ -39,6 +39,7 @@ namespace BluffHouse.Net.Client
         private readonly byte[] _handCounts = new byte[4];
         private readonly byte[] _aliveFlags = { 1, 1, 1, 1 };
         private readonly SeatIdentity[] _seatIdentities = new SeatIdentity[4];
+        private int _lastAppliedPlayTurnSeq = -1;
 
         /// <summary>是否已通过服务端握手。</summary>
         public bool IsJoined { get; private set; }
@@ -61,6 +62,8 @@ namespace BluffHouse.Net.Client
         public int MatchSessionNonce { get; private set; }
         /// <summary>本局人数。</summary>
         public int PlayerCount { get; private set; }
+        /// <summary>本局权威真实人类玩家数（由服务端 MatchStartMsg 下发，严禁客户端自行猜测）。</summary>
+        public int HumanPlayerCount { get; private set; }
         /// <summary>当前对局阶段。</summary>
         public MatchPhase Phase { get; private set; } = MatchPhase.Lobby;
         /// <summary>当前回合序号。</summary>
@@ -98,6 +101,12 @@ namespace BluffHouse.Net.Client
         /// <summary>已收到的消息计数。</summary>
         public int ReceivedEventSeq { get; private set; }
 
+        /// <summary>客户端本地手牌不变量违例累计次数（修复后必须恒为 0）。</summary>
+        public static int InvariantViolationCount { get; private set; }
+
+        /// <summary>重置不变量违例计数（仅供测试使用）。</summary>
+        public static void ResetInvariantViolationCountForTest() => InvariantViolationCount = 0;
+
         /// <summary>镜像状态更新通知事件。</summary>
         public event Action<INetMessage>? OnStateChanged;
 
@@ -134,10 +143,12 @@ namespace BluffHouse.Net.Client
                     MatchSeed = start.Seed;
                     MatchSessionNonce++;
                     PlayerCount = start.PlayerCount;
+                    HumanPlayerCount = start.HumanPlayerCount;
                     Phase = MatchPhase.Dealing;
                     WinnerSeat = -1;
                     LastPlaySeat = -1;
                     LastPlayCount = 0;
+                    _lastAppliedPlayTurnSeq = -1;
                     LastError = null;
                     LastChallenge = null;
                     LastRoulette = null;
@@ -167,9 +178,27 @@ namespace BluffHouse.Net.Client
                 case PlayAcceptedMsg play:
                     LastPlaySeat = play.Seat;
                     LastPlayCount = play.Count;
-                    if (play.Seat < 4 && _handCounts[play.Seat] >= play.Count)
+                    if (play.TurnSeq != _lastAppliedPlayTurnSeq)
                     {
-                        _handCounts[play.Seat] = (byte)(_handCounts[play.Seat] - play.Count);
+                        _lastAppliedPlayTurnSeq = play.TurnSeq;
+                        if (play.Seat == MySeat && MySeat >= 0 && MySeat < 4)
+                        {
+                            // 若本机已本地移除预测打出的牌则直接对齐 MyHandIds.Count；否则按权威张数安全扣减并同步占位裁剪（紧随其后的私有 SnapshotMsg 会覆盖精确牌面）
+                            if (_handCounts[MySeat] > _myHandIds.Count)
+                            {
+                                _handCounts[MySeat] = (byte)_myHandIds.Count;
+                            }
+                            else
+                            {
+                                byte nextCount = _handCounts[MySeat] >= play.Count ? (byte)(_handCounts[MySeat] - play.Count) : (byte)0;
+                                _handCounts[MySeat] = nextCount;
+                                while (_myHandIds.Count > nextCount) _myHandIds.RemoveAt(_myHandIds.Count - 1);
+                            }
+                        }
+                        else if (play.Seat < 4 && _handCounts[play.Seat] >= play.Count)
+                        {
+                            _handCounts[play.Seat] = (byte)(_handCounts[play.Seat] - play.Count);
+                        }
                     }
                     break;
                 case ChallengeResolvedMsg cr:
@@ -185,6 +214,10 @@ namespace BluffHouse.Net.Client
                     {
                         _aliveFlags[elim.Seat] = 0;
                         _handCounts[elim.Seat] = 0;
+                        if (elim.Seat == MySeat)
+                        {
+                            _myHandIds.Clear();
+                        }
                     }
                     break;
                 case RoundResetMsg reset:
@@ -192,9 +225,14 @@ namespace BluffHouse.Net.Client
                     TargetRank = (Rank)reset.TargetRank;
                     LastPlaySeat = -1;
                     LastPlayCount = 0;
+                    _lastAppliedPlayTurnSeq = -1;
                     for (int i = 0; i < 4 && i < reset.HandCounts.Length; i++)
                     {
                         _handCounts[i] = reset.HandCounts[i];
+                    }
+                    if (MySeat >= 0 && MySeat < 4 && _handCounts[MySeat] == 0)
+                    {
+                        _myHandIds.Clear();
                     }
                     break;
                 case MatchEndedMsg ended:
@@ -225,7 +263,16 @@ namespace BluffHouse.Net.Client
                     }
                     _myHandIds.Clear();
                     _myHandIds.AddRange(snap.MyCards);
+                    if (MySeat >= 0 && MySeat < 4) _handCounts[MySeat] = (byte)_myHandIds.Count;
                     break;
+            }
+
+            if ((message is PlayAcceptedMsg || message is DealPrivateMsg || message is SnapshotMsg)
+                && MySeat >= 0 && MySeat < 4 && _handCounts[MySeat] != _myHandIds.Count)
+            {
+                InvariantViolationCount++;
+                UnityEngine.Debug.LogError(
+                    $"[INVARIANT] ClientMirrorHandMismatch msg={message.Type} turnSeq={TurnSeq} seat={MySeat} phase={Phase} handCounts[mySeat]={_handCounts[MySeat]} myCards={_myHandIds.Count}");
             }
 
             OnStateChanged?.Invoke(message);

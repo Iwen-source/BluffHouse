@@ -121,7 +121,7 @@ namespace BluffHouse.UI.Screens
 
             AchievementService.Instance.OnAchievementUnlocked += HandleAchievementUnlocked;
             flow.OnScreenChanged += SwitchScreen;
-            flow.OnNoticeKey += key => _menu.ShowNotice(key);
+            flow.OnNoticeKey += HandleNoticeKey;
             SwitchScreen(flow.CurrentScreen);
         }
 
@@ -175,8 +175,16 @@ namespace BluffHouse.UI.Screens
         private void OnDestroy()
         {
             AchievementService.Instance.OnAchievementUnlocked -= HandleAchievementUnlocked;
+            if (_bootstrap != null)
+            {
+                _bootstrap.Flow.OnScreenChanged -= SwitchScreen;
+                _bootstrap.Flow.OnNoticeKey -= HandleNoticeKey;
+            }
+
             NullVoiceService.Active.SetTableActive(false);
         }
+
+        private void HandleNoticeKey(string key) => _menu?.ShowNotice(key);
 
         private void OpenModerationForSeat(int seat, string displayName)
         {
@@ -359,10 +367,8 @@ namespace BluffHouse.UI.Screens
             GameObject go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             RectTransform rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.offsetMin = Vector2.zero;
-            rt.offsetMax = Vector2.zero;
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
             return go.AddComponent<T>();
         }
 
@@ -380,18 +386,12 @@ namespace BluffHouse.UI.Screens
 
         private void EnsureAudioListener()
         {
-            if (_bootCamera != null && _bootCamera.GetComponent<AudioListener>() == null)
-            {
-                _bootCamera.gameObject.AddComponent<AudioListener>();
-            }
+            if (_bootCamera != null && _bootCamera.GetComponent<AudioListener>() == null) _bootCamera.gameObject.AddComponent<AudioListener>();
         }
 
         private static void EnsureEventSystem()
         {
-            if (EventSystem.current == null)
-            {
-                new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
-            }
+            if (EventSystem.current == null) new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
         }
     }
 }

@@ -63,11 +63,24 @@ namespace BluffHouse.UI.Screens
 
             _statusLabel = GreyboxUiFactory.CreateLabel(card, "Status", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -136f), new Vector2(480f, 32f));
 
-            _copyIdBtn = GreyboxUiFactory.CreateButton(card, "CopyIdBtn", string.Empty, new Vector2(-116f, -188f), new Vector2(208f, 44f), new Color(0.22f, 0.36f, 0.54f, 1f), OnClickCopyReportId);
+            GameObject bottomRowGo = new GameObject("BottomButtonRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+            bottomRowGo.transform.SetParent(card, false);
+            RectTransform bottomRowRt = bottomRowGo.GetComponent<RectTransform>();
+            bottomRowRt.sizeDelta = new Vector2(460f, 48f);
+            bottomRowRt.anchoredPosition = new Vector2(0f, -188f);
+            HorizontalLayoutGroup hlg = bottomRowGo.GetComponent<HorizontalLayoutGroup>();
+            hlg.childAlignment = TextAnchor.MiddleCenter;
+            hlg.spacing = 24f;
+            hlg.childControlWidth = false;
+            hlg.childControlHeight = false;
+            hlg.childForceExpandWidth = false;
+            hlg.childForceExpandHeight = false;
+
+            _copyIdBtn = GreyboxUiFactory.CreateButton(bottomRowRt, "CopyIdBtn", string.Empty, Vector2.zero, new Vector2(208f, 44f), new Color(0.22f, 0.36f, 0.54f, 1f), OnClickCopyReportId);
             _copyBtnLabel = _copyIdBtn.GetComponentInChildren<TextMeshProUGUI>();
             _copyIdBtn.gameObject.SetActive(false);
 
-            var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(116f, -188f), new Vector2(208f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
+            var closeBtn = GreyboxUiFactory.CreateButton(bottomRowRt, "CloseBtn", string.Empty, Vector2.zero, new Vector2(208f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
             _closeBtnLabel = closeBtn.GetComponentInChildren<TextMeshProUGUI>();
 
             Localizer.OnLanguageChanged += HandleLanguageChanged;

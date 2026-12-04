@@ -37,6 +37,9 @@ namespace BluffHouse.Game.Bootstrap
         private ushort _lastPort = DefaultPort;
         private bool _pendingFillBots;
 
+        /// <summary>当前活跃会话绑定的局域网直连端口。</summary>
+        public ushort CurrentPort => _lastPort;
+
         /// <summary>当前所处界面状态。</summary>
         public AppScreenState CurrentScreen { get; private set; } = AppScreenState.MainMenu;
 

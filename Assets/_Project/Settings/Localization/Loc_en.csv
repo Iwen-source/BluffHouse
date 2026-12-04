@@ -151,3 +151,8 @@ bot.name.0,Gambler K
 bot.name.1,Lady Ella
 bot.name.2,Elder Buck
 bot.name.3,Patron Vic
+ui.ach.stats,Matches: {0}  |  Wins: {1}  |  Win Rate: {2}%
+ui.lobby.lan_addr,LAN Direct Address: {0}:{1}
+ui.lobby.copy_addr,Copy IP
+ui.lobby.copied_addr,Copied LAN address: {0}:{1}
+ui.table.bot_badge,[AI]

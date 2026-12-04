@@ -127,11 +127,15 @@ namespace BluffHouse.UI.Screens
             });
 
             TextMeshProUGUI label = CreateLabel(go.transform, "Label", labelText, 20f, TextAlignmentOptions.Center, Vector2.zero, size);
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 12f;
+            label.fontSizeMax = 20f;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
             RectTransform lrt = label.rectTransform;
             lrt.anchorMin = Vector2.zero;
             lrt.anchorMax = Vector2.one;
-            lrt.offsetMin = Vector2.zero;
-            lrt.offsetMax = Vector2.zero;
+            lrt.offsetMin = new Vector2(8f, 2f);
+            lrt.offsetMax = new Vector2(-8f, -2f);
             return btn;
         }
 

@@ -279,6 +279,14 @@ namespace BluffHouse.UI.Screens
             if (_bannerBarPanel != null) _bannerBarPanel.gameObject.SetActive(!errorActive);
         }
 
+        private void HideAll2DCardButtons()
+        {
+            for (int i = 0; i < _cardButtons.Length; i++)
+            {
+                if (_cardButtons[i] != null) _cardButtons[i]!.gameObject.SetActive(false);
+            }
+        }
+
         private void RefreshStaticTexts()
         {
             if (_settingsBtnLabel != null) _settingsBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.settings");

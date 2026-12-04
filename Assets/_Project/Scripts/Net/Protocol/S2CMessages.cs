@@ -53,10 +53,17 @@ namespace BluffHouse.Net.Protocol
         public int Seed { get; }
         /// <summary>参战总人数。</summary>
         public byte PlayerCount { get; }
-        /// <summary>初始化对局开始消息。</summary>
+        /// <summary>权威真实人类玩家数（非 Bot 数量，供 FULL_HOUSE 成就判定）。</summary>
+        public byte HumanPlayerCount { get; }
+        /// <summary>初始化对局开始消息（向后兼容 3 参构造）。</summary>
         public MatchStartMsg(int matchId, int seed, byte playerCount)
+            : this(matchId, seed, playerCount, playerCount)
         {
-            MatchId = matchId; Seed = seed; PlayerCount = playerCount;
+        }
+        /// <summary>初始化包含权威人类玩家数的对局开始消息。</summary>
+        public MatchStartMsg(int matchId, int seed, byte playerCount, byte humanPlayerCount)
+        {
+            MatchId = matchId; Seed = seed; PlayerCount = playerCount; HumanPlayerCount = humanPlayerCount;
         }
     }
 
