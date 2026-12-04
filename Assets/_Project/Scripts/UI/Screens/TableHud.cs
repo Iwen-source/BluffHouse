@@ -215,20 +215,36 @@ namespace BluffHouse.UI.Screens
                 _seatButtons[i]!.gameObject.SetActive(visible);
                 if (!visible) continue;
 
-                ulong pseudoId = (ulong)(900000 + i);
-                bool blocked = ModerationService.Instance.IsBlocked(pseudoId);
-                string label = blocked ? GreyboxUiFactory.TextOf("ui.mod.blocked_tag") : ResolveSeatLabel(i);
+                bool hasId = state.TryGetSeatIdentity(i, out SeatIdentity identity);
+                bool isBot = hasId && identity.IsBot;
+                ulong accountId = hasId ? identity.AccountId : 0UL;
+                string directKey = state.BuildDirectSessionId(i);
+                bool blocked = !isBot && ModerationService.Instance.IsSeatBlocked(accountId, directKey);
+                string label = blocked ? GreyboxUiFactory.TextOf("ui.mod.blocked_tag") : ResolveSeatDisplayName(state, i);
                 string youTag = i == state.MySeat ? "(" + GreyboxUiFactory.TextOf("ui.table.you_tag") + ")" : string.Empty;
                 string status = state.AliveFlags[i] == 1 ? state.HandCounts[i] + GreyboxUiFactory.TextOf("ui.table.cards_unit") : GreyboxUiFactory.TextOf("ui.table.seat_out");
                 string turnPrefix = i == state.ActiveSeat ? "> " : string.Empty;
-                if (_seatLabels[i] != null) _seatLabels[i]!.text = turnPrefix + label + youTag + " : " + status;
+                if (_seatLabels[i] != null)
+                {
+                    _seatLabels[i]!.text = turnPrefix + label + youTag + " : " + status;
+                    _seatLabels[i]!.color = isBot ? new Color(0.70f, 0.70f, 0.72f, 1f) : new Color(0.95f, 0.92f, 0.86f, 1f);
+                }
 
-                bool speaking = (i == state.MySeat && NullVoiceService.Active.IsLocalSpeaking) || NullVoiceService.Active.IsSeatSpeaking(i);
+                bool speaking = !isBot && ((i == state.MySeat && NullVoiceService.Active.IsLocalSpeaking) || NullVoiceService.Active.IsSeatSpeaking(i));
                 if (_seatImages[i] != null)
                 {
-                    _seatImages[i]!.color = speaking
-                        ? new Color(0.18f, 0.56f, 0.26f, 0.96f)
-                        : (i == state.ActiveSeat ? new Color(0.34f, 0.24f, 0.14f, 0.92f) : new Color(0.11f, 0.09f, 0.09f, 0.84f));
+                    if (isBot)
+                    {
+                        _seatImages[i]!.color = i == state.ActiveSeat
+                            ? new Color(0.28f, 0.25f, 0.22f, 0.86f)
+                            : new Color(0.18f, 0.18f, 0.19f, 0.72f);
+                    }
+                    else
+                    {
+                        _seatImages[i]!.color = speaking
+                            ? new Color(0.18f, 0.56f, 0.26f, 0.96f)
+                            : (i == state.ActiveSeat ? new Color(0.34f, 0.24f, 0.14f, 0.92f) : new Color(0.11f, 0.09f, 0.09f, 0.84f));
+                    }
                 }
             }
         }
@@ -301,7 +317,14 @@ namespace BluffHouse.UI.Screens
         private void OnClickSeatPlate(int seatIdx)
         {
             if (_flow?.Client == null || seatIdx == _flow.Client.State.MySeat) return;
-            _onOpenModeration?.Invoke(seatIdx, ResolveSeatLabel(seatIdx));
+            ClientStateMirror state = _flow.Client.State;
+            if (state.TryGetSeatIdentity(seatIdx, out SeatIdentity identity) && identity.IsBot)
+            {
+                ShowErrorToast(GreyboxUiFactory.TextOf("ui.mod.ai_seat_notice"), Time.unscaledTime);
+                return;
+            }
+
+            _onOpenModeration?.Invoke(seatIdx, ResolveSeatDisplayName(state, seatIdx));
         }
 
         private void OnClickPlay()
@@ -349,6 +372,19 @@ namespace BluffHouse.UI.Screens
             _selectedCardIds.Clear();
             TableController.Active?.HandView?.ClearSelection();
             _flow?.LeaveToMenu();
+        }
+
+        /// <summary>解析席位卡片显示名：有真实昵称时返回「玩家昵称（角色名）」，否则退回角色名。</summary>
+        public static string ResolveSeatDisplayName(ClientStateMirror? state, int seat)
+        {
+            string charName = ResolveSeatLabel(seat);
+            if (state != null && state.TryGetSeatIdentity(seat, out SeatIdentity identity) && !string.IsNullOrWhiteSpace(identity.Name))
+            {
+                if (string.Equals(identity.Name, charName, StringComparison.Ordinal)) return charName;
+                return GreyboxUiFactory.FormatOf("ui.table.seat_name_with_char", identity.Name, charName);
+            }
+
+            return charName;
         }
 
         /// <summary>解析席位显示名（无效座位号兜底返回本地化“未知玩家”，禁止把 -1 渲染到屏幕）。</summary>

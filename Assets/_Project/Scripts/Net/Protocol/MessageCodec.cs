@@ -109,6 +109,7 @@ namespace BluffHouse.Net.Protocol
                     {
                         w.Write(m.Players[i].Seat); WriteStr(w, m.Players[i].Name, 32);
                         w.Write(m.Players[i].Ready); w.Write(m.Players[i].Connected);
+                        w.Write(m.Players[i].AccountId); w.Write(m.Players[i].IsBot);
                     }
                     w.Write(m.HostSeat); WriteStr(w, m.RoomCode, 16); break;
                 case MatchStartMsg m:
@@ -174,7 +175,13 @@ namespace BluffHouse.Net.Protocol
                     LobbyPlayerInfo[] list = new LobbyPlayerInfo[pCount];
                     for (int i = 0; i < pCount; i++)
                     {
-                        list[i] = new LobbyPlayerInfo(r.ReadByte(), ReadStr(r, 32), r.ReadBoolean(), r.ReadBoolean());
+                        list[i] = new LobbyPlayerInfo(
+                            r.ReadByte(),
+                            ReadStr(r, 32),
+                            r.ReadBoolean(),
+                            r.ReadBoolean(),
+                            r.ReadUInt64(),
+                            r.ReadBoolean());
                     }
                     return new LobbyStateMsg(list, r.ReadByte(), ReadStr(r, 16));
                 case MessageType.MatchStart:

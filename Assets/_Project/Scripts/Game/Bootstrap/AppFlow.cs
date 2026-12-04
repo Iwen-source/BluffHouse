@@ -139,7 +139,7 @@ namespace BluffHouse.Game.Bootstrap
             _pendingFillBots = fillWithAi;
             _clientSession = usePlatformFactory && ClientSessionFactory != null ? ClientSessionFactory() : new FishNetSession();
             _client = CreateBoundClient(_clientSession);
-            ulong accountId = LocalAccountId != 0UL ? LocalAccountId : 10001UL;
+            ulong accountId = IsPlatformLobbyMode ? LocalAccountId : 0UL;
             if (!_client.Connect(_lastHostAddress, port, nickname, accountId))
             {
                 OnNoticeKey?.Invoke("ui.error.host_failed");

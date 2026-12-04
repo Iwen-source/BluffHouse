@@ -27,10 +27,13 @@ namespace BluffHouse.UI.Screens
         private Button? _copyIdBtn;
 
         private int _targetSeat = -1;
-        private ulong _targetPlayerId;
+        private ulong _targetAccountId;
+        private string? _targetDirectSessionId;
+        private AccountIdSource _targetSource = AccountIdSource.Direct;
         private ulong _reporterId;
         private int _matchSeed;
         private string _targetDisplayName = string.Empty;
+        private string _targetNickname = string.Empty;
         private string _lastReportId = string.Empty;
         private bool _updatingSlider;
 
@@ -72,16 +75,35 @@ namespace BluffHouse.UI.Screens
             gameObject.SetActive(false);
         }
 
-        /// <summary>打开指定目标席位的玩家操作菜单。</summary>
-        public void ShowForSeat(int seat, string displayName, ulong targetPlayerId, ulong reporterId, int matchSeed)
+        /// <summary>打开指定目标席位的玩家操作菜单（绑定真实 SteamID 或直连会话临时 ID，严禁伪造 900000+seat）。</summary>
+        public void ShowForSeat(
+            int seat,
+            string displayName,
+            string targetNickname,
+            ulong targetAccountId,
+            string? directSessionId,
+            AccountIdSource source,
+            ulong reporterId,
+            int matchSeed)
         {
             _targetSeat = seat;
             _targetDisplayName = displayName;
-            _targetPlayerId = targetPlayerId != 0UL ? targetPlayerId : (ulong)(900000 + seat);
+            _targetNickname = string.IsNullOrWhiteSpace(targetNickname) ? displayName : targetNickname;
+            _targetAccountId = source == AccountIdSource.Steam ? targetAccountId : 0UL;
+            _targetDirectSessionId = source == AccountIdSource.Direct ? directSessionId : null;
+            _targetSource = source == AccountIdSource.Steam && targetAccountId != 0UL
+                ? AccountIdSource.Steam
+                : AccountIdSource.Direct;
             _reporterId = reporterId;
             _matchSeed = matchSeed;
             _lastReportId = string.Empty;
-            if (_statusLabel != null) _statusLabel.text = string.Empty;
+            if (_statusLabel != null)
+            {
+                _statusLabel.text = _targetSource == AccountIdSource.Direct
+                    ? GreyboxUiFactory.TextOf("ui.mod.direct_session_only")
+                    : string.Empty;
+            }
+
             if (_copyIdBtn != null) _copyIdBtn.gameObject.SetActive(false);
 
             float vol = NullVoiceService.Active.GetSeatVolume(seat);
@@ -102,8 +124,8 @@ namespace BluffHouse.UI.Screens
         {
             if (_titleLabel != null) _titleLabel.text = GreyboxUiFactory.FormatOf("ui.mod.title", _targetDisplayName);
             if (_volLabel != null) _volLabel.text = GreyboxUiFactory.TextOf("ui.mod.volume");
-            bool muted = ModerationService.Instance.IsMuted(_targetPlayerId);
-            bool blocked = ModerationService.Instance.IsBlocked(_targetPlayerId);
+            bool muted = ModerationService.Instance.IsSeatMuted(_targetAccountId, _targetDirectSessionId);
+            bool blocked = ModerationService.Instance.IsSeatBlocked(_targetAccountId, _targetDirectSessionId);
             if (_muteBtnLabel != null) _muteBtnLabel.text = GreyboxUiFactory.TextOf(muted ? "ui.mod.unmute" : "ui.mod.mute");
             if (_blockBtnLabel != null) _blockBtnLabel.text = GreyboxUiFactory.TextOf(blocked ? "ui.mod.unblock" : "ui.mod.block");
             if (_repAbuseLabel != null) _repAbuseLabel.text = GreyboxUiFactory.TextOf("ui.mod.report_abuse");
@@ -122,21 +144,28 @@ namespace BluffHouse.UI.Screens
 
         private void OnClickToggleMute()
         {
-            bool next = !ModerationService.Instance.IsMuted(_targetPlayerId);
-            ModerationService.Instance.SetMuted(_targetPlayerId, next);
+            bool next = !ModerationService.Instance.IsSeatMuted(_targetAccountId, _targetDirectSessionId);
+            ModerationService.Instance.SetSeatMuted(_targetAccountId, _targetDirectSessionId, _targetSource, next);
             RefreshTexts();
         }
 
         private void OnClickToggleBlock()
         {
-            bool next = !ModerationService.Instance.IsBlocked(_targetPlayerId);
-            ModerationService.Instance.SetBlocked(_targetPlayerId, next);
+            bool next = !ModerationService.Instance.IsSeatBlocked(_targetAccountId, _targetDirectSessionId);
+            ModerationService.Instance.SetSeatBlocked(_targetAccountId, _targetDirectSessionId, _targetSource, next);
             RefreshTexts();
         }
 
         private void SubmitReport(string reason)
         {
-            _lastReportId = ModerationService.Instance.SubmitReport(_reporterId, _targetPlayerId, reason, _matchSeed);
+            _lastReportId = ModerationService.Instance.SubmitSeatReport(
+                _reporterId,
+                _targetAccountId,
+                _targetDirectSessionId,
+                _targetNickname,
+                _targetSource,
+                reason,
+                _matchSeed);
             if (_statusLabel != null) _statusLabel.text = GreyboxUiFactory.FormatOf("ui.mod.report_saved", _lastReportId);
             if (_copyIdBtn != null) _copyIdBtn.gameObject.SetActive(true);
         }

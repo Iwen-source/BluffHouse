@@ -227,7 +227,7 @@ namespace BluffHouse.Net.Server
                 SeatRegistration? reg = _seats[i];
                 if (reg != null)
                 {
-                    list.Add(new LobbyPlayerInfo((byte)reg.Seat, reg.Name, reg.IsReady, reg.IsConnected));
+                    list.Add(new LobbyPlayerInfo((byte)reg.Seat, reg.Name, reg.IsReady, reg.IsConnected, reg.SteamId, reg.IsBot));
                 }
             }
 

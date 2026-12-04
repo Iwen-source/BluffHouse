@@ -95,13 +95,11 @@ namespace BluffHouse.Tools
             // 6. 3D 左轮手枪道具
             RevolverView revolverView = BuildRevolverProp(assets.SteelMaterial, assets.WoodMaterial);
 
-            // 7. 音频导演、演出队列与唯一场景总控 TableController
+            // 7. 演出队列与唯一场景总控 TableController（音频统一复用 Boot 常驻 AudioDirector.Active，绝不在 Table.unity 重复生成）
             GameObject controllerGo = new GameObject("TableController");
-            AudioDirector audioDir = controllerGo.AddComponent<AudioDirector>();
-            audioDir.Configure(assets.AudioBank);
             EventPlayer eventPlayer = controllerGo.AddComponent<EventPlayer>();
             TableController controller = controllerGo.AddComponent<TableController>();
-            controller.Configure(assets.LocalizationCsv, cameraRig, handView, revolverView, audioDir, eventPlayer, seats);
+            controller.Configure(assets.LocalizationCsv, cameraRig, handView, revolverView, eventPlayer, seats);
 
             EditorSceneManager.SaveScene(scene, TableScenePath);
         }
@@ -260,7 +258,7 @@ namespace BluffHouse.Tools
                 GreyboxAppRoot? appRoot = rootObj.GetComponentInChildren<GreyboxAppRoot>(true);
                 if (appRoot != null)
                 {
-                    appRoot.ConfigureAssets(assets.LocalizationCsv, assets.RoundedUiSprite, assets.AudioBank);
+                    appRoot.ConfigureAssets(assets.LocalizationCsv, assets.RoundedUiSprite, assets.AudioBank, audioMixer: assets.AudioMixer);
                     EditorUtility.SetDirty(appRoot);
                 }
 

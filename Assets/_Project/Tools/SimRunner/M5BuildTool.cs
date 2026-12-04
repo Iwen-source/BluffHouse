@@ -10,6 +10,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 namespace BluffHouse.Tools
@@ -90,6 +91,8 @@ namespace BluffHouse.Tools
             TextAsset? zh = AssetDatabase.LoadAssetAtPath<TextAsset>(ZhCsvPath);
             Sprite? rounded = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/RoundedPanel.png");
             AudioBank? bank = AssetDatabase.LoadAssetAtPath<AudioBank>("Assets/_Project/Audio/AudioBank.asset");
+            AudioMixer? mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(AudioMixerAssetBuilder.MixerAssetPath);
+            if (mixer == null) mixer = AudioMixerAssetBuilder.BuildOrRebuildMixer();
 
             Scene bootScene = EditorSceneManager.OpenScene(BootScenePath, OpenSceneMode.Single);
             foreach (GameObject rootObj in bootScene.GetRootGameObjects())
@@ -97,7 +100,7 @@ namespace BluffHouse.Tools
                 GreyboxAppRoot? appRoot = rootObj.GetComponentInChildren<GreyboxAppRoot>(true);
                 if (appRoot != null)
                 {
-                    appRoot.ConfigureAssets(zh, rounded, bank, tableSettings);
+                    appRoot.ConfigureAssets(zh, rounded, bank, tableSettings, mixer);
                     EditorUtility.SetDirty(appRoot);
                 }
             }

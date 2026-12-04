@@ -55,12 +55,18 @@ namespace BluffHouse.UI.Screens
             for (int i = 0; i < 4; i++)
             {
                 int seatIdx = i;
-                Button seatBtn = GreyboxUiFactory.CreateButton(root, "SeatPlate_" + i, string.Empty, Vector2.zero, new Vector2(204f, 40f), new Color(0.11f, 0.09f, 0.09f, 0.84f), () => OnClickSeatPlate(seatIdx));
+                Button seatBtn = GreyboxUiFactory.CreateButton(root, "SeatPlate_" + i, string.Empty, Vector2.zero, new Vector2(244f, 40f), new Color(0.11f, 0.09f, 0.09f, 0.84f), () => OnClickSeatPlate(seatIdx));
                 PinToEdge(seatBtn.GetComponent<RectTransform>(), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-14f, -58f - (i * 46f)));
                 _seatButtons[i] = seatBtn;
                 _seatImages[i] = seatBtn.GetComponent<Image>();
                 _seatLabels[i] = seatBtn.GetComponentInChildren<TextMeshProUGUI>();
-                if (_seatLabels[i] != null) _seatLabels[i]!.fontSize = 15f;
+                if (_seatLabels[i] != null)
+                {
+                    _seatLabels[i]!.fontSize = 14f;
+                    _seatLabels[i]!.enableAutoSizing = true;
+                    _seatLabels[i]!.fontSizeMin = 11f;
+                    _seatLabels[i]!.fontSizeMax = 14f;
+                }
             }
 
             // M2 纯灰盒测试模式 2D 手牌按钮（仅 has3D == false 时可见）
@@ -123,6 +129,10 @@ namespace BluffHouse.UI.Screens
             switch (msg)
             {
                 case MatchStartMsg _:
+                    ClearEventBanner();
+                    _errorToastHideAt = 0f;
+                    if (_errorToastPanel != null) _errorToastPanel.gameObject.SetActive(false);
+                    break;
                 case RoundResetMsg _:
                     ClearEventBanner();
                     break;

@@ -19,7 +19,6 @@ namespace BluffHouse.Game.Table
         [SerializeField] private CameraRig? _cameraRig;
         [SerializeField] private HandView? _handView;
         [SerializeField] private RevolverView? _revolverView;
-        [SerializeField] private AudioDirector? _audioDirector;
         [SerializeField] private EventPlayer? _eventPlayer;
         [SerializeField] private SeatView[] _seatViews = Array.Empty<SeatView>();
 
@@ -44,19 +43,18 @@ namespace BluffHouse.Game.Table
         /// <summary>演出队列播放器只读访问。</summary>
         public EventPlayer? EventPlayer => _eventPlayer;
 
-        /// <summary>音频导演只读访问。</summary>
-        public AudioDirector? AudioDirector => _audioDirector;
+        /// <summary>音频导演只读访问（统一复用全局唯一常驻 AudioDirector.Active）。</summary>
+        public AudioDirector? AudioDirector => AudioDirector.Active;
 
         /// <summary>第一人称相机控制器只读访问。</summary>
         public CameraRig? CameraRig => _cameraRig;
 
-        /// <summary>显式注入场景全部子组件引用（由 Editor 场景构建器写入）。</summary>
+        /// <summary>显式注入场景全部子组件引用（由 Editor 场景构建器写入；音频统一复用全局 AudioDirector.Active）。</summary>
         public void Configure(
             TextAsset? locCsv,
             CameraRig cameraRig,
             HandView handView,
             RevolverView revolverView,
-            AudioDirector audioDirector,
             EventPlayer eventPlayer,
             SeatView[] seatViews)
         {
@@ -64,7 +62,6 @@ namespace BluffHouse.Game.Table
             _cameraRig = cameraRig;
             _handView = handView;
             _revolverView = revolverView;
-            _audioDirector = audioDirector;
             _eventPlayer = eventPlayer;
             _seatViews = seatViews ?? Array.Empty<SeatView>();
             WireSubsystems();
@@ -80,7 +77,7 @@ namespace BluffHouse.Game.Table
             _boundMirror = _flow.Client.State;
             _boundMirror.OnStateChanged += HandleMirrorMessage;
             SyncFromCurrentState(_boundMirror);
-            _audioDirector?.StartTableAmbience();
+            AudioDirector.Active?.StartTableAmbience();
             AchievementService.Instance.BeginMatch();
             TutorialService.Instance.TryStartForMatch();
             NullVoiceService.Active.SetTableActive(true);
@@ -185,15 +182,22 @@ namespace BluffHouse.Game.Table
         {
             UnbindMirror();
             NullVoiceService.Active.SetTableActive(false);
-            _audioDirector?.StopTableAmbience();
+            AudioDirector.Active?.RestoreMenuAudio();
             if (Active == this) Active = null;
         }
 
         private void WireSubsystems()
         {
+            AudioDirector? dir = AudioDirector.Active;
+            if (dir == null && Application.isPlaying)
+            {
+                // 仅当独立加载 Table.unity 运行场景单元测试时兜底创建全局单例，正常流程均由 Boot 提前创建
+                dir = AudioDirector.EnsureGlobalInstance(null);
+            }
+
             if (_eventPlayer != null)
             {
-                _eventPlayer.Configure(_cameraRig, _handView, _revolverView, _audioDirector, _seatViews);
+                _eventPlayer.Configure(_cameraRig, _handView, _revolverView, dir, _seatViews);
             }
         }
 
@@ -246,6 +250,7 @@ namespace BluffHouse.Game.Table
                 case MatchStartMsg start:
                     _currentMatchSeed = start.Seed;
                     _aliveBeforeWin = start.PlayerCount;
+                    ModerationService.Instance.BeginNewMatchSession();
                     AchievementService.Instance.BeginMatch();
                     _eventPlayer.ResetAll();
                     _handView?.ClearTablePile();

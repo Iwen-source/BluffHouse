@@ -22,11 +22,26 @@ namespace BluffHouse.Net.Protocol
         public bool Ready { get; }
         /// <summary>是否在线。</summary>
         public bool Connected { get; }
+        /// <summary>真实平台账号 ID（Steam 模式为 64 位 SteamID，直连或 AI 为 0）。</summary>
+        public ulong AccountId { get; }
+        /// <summary>是否为 AI 托管席位。</summary>
+        public bool IsBot { get; }
 
-        /// <summary>初始化大厅成员信息。</summary>
+        /// <summary>初始化大厅成员信息（向后兼容旧 4 参构造）。</summary>
         public LobbyPlayerInfo(byte seat, string name, bool ready, bool connected)
+            : this(seat, name, ready, connected, 0UL, false)
         {
-            Seat = seat; Name = name ?? string.Empty; Ready = ready; Connected = connected;
+        }
+
+        /// <summary>初始化包含真实账号与 AI 标记的大厅成员信息。</summary>
+        public LobbyPlayerInfo(byte seat, string name, bool ready, bool connected, ulong accountId, bool isBot)
+        {
+            Seat = seat;
+            Name = name ?? string.Empty;
+            Ready = ready;
+            Connected = connected;
+            AccountId = accountId;
+            IsBot = isBot;
         }
     }
 

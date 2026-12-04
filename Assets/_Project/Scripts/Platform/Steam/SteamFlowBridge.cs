@@ -5,6 +5,7 @@ using System.Globalization;
 using BluffHouse.Game.Audio;
 using BluffHouse.Game.Bootstrap;
 using BluffHouse.Game.Meta;
+using BluffHouse.Net.Client;
 using BluffHouse.Net.Session;
 using UnityEngine;
 
@@ -77,7 +78,11 @@ namespace BluffHouse.Platform.Steam
             _flow.PlatformHostInterceptor = HandlePlatformHost;
             _flow.PlatformInviteHandler = () => _lobby.OpenInviteOverlay();
             _flow.PlatformLeaveHandler = () => _lobby.LeaveLobby();
-            _flow.PlatformMatchStateHandler = playing => _lobby.SetMatchState(playing);
+            _flow.PlatformMatchStateHandler = playing =>
+            {
+                _lobby.SetMatchState(playing);
+                if (playing) SyncVoiceSeatBindings();
+            };
             _flow.PlatformReadyHandler = ready => _lobby.SetReady(ready);
             _flow.SetPlatformMode(true, "ui.mode.steam");
 
@@ -181,6 +186,19 @@ namespace BluffHouse.Platform.Steam
         {
             _flow.LeaveToMenu();
             _flow.NotifyNoticeKey("ui.steam.host_left");
+        }
+
+        private void SyncVoiceSeatBindings()
+        {
+            if (_voiceService == null || _flow.Client == null) return;
+            ClientStateMirror state = _flow.Client.State;
+            for (int seat = 0; seat < 4; seat++)
+            {
+                if (state.TryGetSeatIdentity(seat, out SeatIdentity id) && !id.IsBot && id.AccountId != 0UL)
+                {
+                    _voiceService.BindSeatSteamId(seat, id.AccountId);
+                }
+            }
         }
     }
 }

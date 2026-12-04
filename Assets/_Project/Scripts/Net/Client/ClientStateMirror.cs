@@ -7,12 +7,38 @@ using BluffHouse.Net.Protocol;
 
 namespace BluffHouse.Net.Client
 {
+    /// <summary>客户端缓存的单个席位真实身份信息（来源于服务端 LobbyStateMsg，严禁客户端自行伪造）。</summary>
+    public readonly struct SeatIdentity
+    {
+        /// <summary>逻辑座位号（0-3）。</summary>
+        public int Seat { get; }
+        /// <summary>玩家昵称。</summary>
+        public string Name { get; }
+        /// <summary>真实平台账号 ID（Steam 模式为 64 位 SteamID；直连或 AI 为 0）。</summary>
+        public ulong AccountId { get; }
+        /// <summary>是否为 AI 托管席位。</summary>
+        public bool IsBot { get; }
+        /// <summary>该席位是否已收到服务端身份同步。</summary>
+        public bool HasData { get; }
+
+        /// <summary>初始化席位身份信息。</summary>
+        public SeatIdentity(int seat, string name, ulong accountId, bool isBot, bool hasData)
+        {
+            Seat = seat;
+            Name = name ?? string.Empty;
+            AccountId = accountId;
+            IsBot = isBot;
+            HasData = hasData;
+        }
+    }
+
     /// <summary>客户端本地状态镜像：仅保存公开桌面信息与本人私有手牌，完全由服务端事件驱动。</summary>
     public sealed class ClientStateMirror
     {
         private readonly List<int> _myHandIds = new List<int>(8);
         private readonly byte[] _handCounts = new byte[4];
         private readonly byte[] _aliveFlags = { 1, 1, 1, 1 };
+        private readonly SeatIdentity[] _seatIdentities = new SeatIdentity[4];
 
         /// <summary>是否已通过服务端握手。</summary>
         public bool IsJoined { get; private set; }
@@ -29,6 +55,10 @@ namespace BluffHouse.Net.Client
 
         /// <summary>当前对局编号。</summary>
         public int MatchId { get; private set; }
+        /// <summary>当前对局随机种子。</summary>
+        public int MatchSeed { get; private set; }
+        /// <summary>本局直连会话隔离序号（每次 MatchStartMsg 递增，防止直连临时 ID 跨局复用）。</summary>
+        public int MatchSessionNonce { get; private set; }
         /// <summary>本局人数。</summary>
         public int PlayerCount { get; private set; }
         /// <summary>当前对局阶段。</summary>
@@ -89,9 +119,20 @@ namespace BluffHouse.Net.Client
                     LobbyPlayers = lobby.Players;
                     HostSeat = lobby.HostSeat;
                     RoomCode = lobby.RoomCode;
+                    for (int i = 0; i < 4; i++) _seatIdentities[i] = default;
+                    for (int i = 0; i < lobby.Players.Length; i++)
+                    {
+                        LobbyPlayerInfo p = lobby.Players[i];
+                        if (p.Seat < 4)
+                        {
+                            _seatIdentities[p.Seat] = new SeatIdentity(p.Seat, p.Name, p.AccountId, p.IsBot, true);
+                        }
+                    }
                     break;
                 case MatchStartMsg start:
                     MatchId = start.MatchId;
+                    MatchSeed = start.Seed;
+                    MatchSessionNonce++;
                     PlayerCount = start.PlayerCount;
                     Phase = MatchPhase.Dealing;
                     WinnerSeat = -1;
@@ -192,6 +233,25 @@ namespace BluffHouse.Net.Client
             {
                 _myHandIds.Remove(cardIds[i]);
             }
+        }
+
+        /// <summary>查询指定座位的服务端同步身份信息（名称、真实 AccountId、IsBot）。</summary>
+        public bool TryGetSeatIdentity(int seat, out SeatIdentity identity)
+        {
+            if (seat >= 0 && seat < 4 && _seatIdentities[seat].HasData)
+            {
+                identity = _seatIdentities[seat];
+                return true;
+            }
+
+            identity = default;
+            return false;
+        }
+
+        /// <summary>生成直连模式下当前对局、当前座位的会话内临时标识（不跨局复用、不写盘）。</summary>
+        public string BuildDirectSessionId(int seat)
+        {
+            return "direct-m" + MatchId + "-n" + MatchSessionNonce + "-s" + seat;
         }
 
         /// <summary>将卡牌唯一编号（0-51）还原为 Card 结构（仅限已公开或本人持有的牌）。</summary>

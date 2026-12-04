@@ -144,3 +144,6 @@ rank.Ten,10
 rank.Jack,J
 rank.Queen,Q
 rank.King,K
+ui.table.seat_name_with_char,{0}（{1}）
+ui.mod.ai_seat_notice,AI 托管席位
+ui.mod.direct_session_only,直连模式：静音与屏蔽仅本局有效，不跨局保留

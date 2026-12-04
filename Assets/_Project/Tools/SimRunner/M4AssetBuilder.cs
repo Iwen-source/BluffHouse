@@ -6,6 +6,7 @@ using BluffHouse.Game.Audio;
 using BluffHouse.Game.Table;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -28,6 +29,7 @@ namespace BluffHouse.Tools
             EnsureUrpPipelineAssigned();
             VolumeProfile profile = BuildPostProcessProfile();
             AudioBank audioBank = BuildAudioBank();
+            AudioMixer audioMixer = AudioMixerAssetBuilder.BuildOrRebuildMixer();
 
             Shader urpLit = Shader.Find("Universal Render Pipeline/Lit") ?? throw new InvalidOperationException("找不到 URP/Lit 着色器");
             Shader urpUnlit = Shader.Find("Universal Render Pipeline/Unlit") ?? throw new InvalidOperationException("找不到 URP/Unlit 着色器");
@@ -47,7 +49,7 @@ namespace BluffHouse.Tools
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            return new M4BuiltAssets(profile, audioBank, cardMat, feltMat, woodMat, wallMat, neonMat, brassMat, steelMat, charPrefabs, locCsv, roundedSprite);
+            return new M4BuiltAssets(profile, audioBank, audioMixer, cardMat, feltMat, woodMat, wallMat, neonMat, brassMat, steelMat, charPrefabs, locCsv, roundedSprite);
         }
 
         private static void ConfigureTextureImporters()
@@ -302,6 +304,7 @@ namespace BluffHouse.Tools
     {
         public VolumeProfile PostProcessProfile { get; }
         public AudioBank AudioBank { get; }
+        public AudioMixer AudioMixer { get; }
         public Material CardAtlasMaterial { get; }
         public Material TableFeltMaterial { get; }
         public Material WoodMaterial { get; }
@@ -314,11 +317,11 @@ namespace BluffHouse.Tools
         public Sprite? RoundedUiSprite { get; }
 
         public M4BuiltAssets(
-            VolumeProfile profile, AudioBank bank, Material cardMat, Material feltMat, Material woodMat,
+            VolumeProfile profile, AudioBank bank, AudioMixer mixer, Material cardMat, Material feltMat, Material woodMat,
             Material wallMat, Material neonMat, Material brassMat, Material steelMat,
             GameObject[] charPrefabs, TextAsset? locCsv, Sprite? roundedSprite)
         {
-            PostProcessProfile = profile; AudioBank = bank; CardAtlasMaterial = cardMat;
+            PostProcessProfile = profile; AudioBank = bank; AudioMixer = mixer; CardAtlasMaterial = cardMat;
             TableFeltMaterial = feltMat; WoodMaterial = woodMat; WallMaterial = wallMat;
             NeonMaterial = neonMat; BrassMaterial = brassMat; SteelMaterial = steelMat;
             CharacterPrefabs = charPrefabs; LocalizationCsv = locCsv; RoundedUiSprite = roundedSprite;

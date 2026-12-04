@@ -6,8 +6,10 @@ using BluffHouse.Game.Bootstrap;
 using BluffHouse.Game.Localization;
 using BluffHouse.Game.Meta;
 using BluffHouse.Game.Table;
+using BluffHouse.Net.Client;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -23,6 +25,7 @@ namespace BluffHouse.UI.Screens
         [SerializeField] private StringTableSettings? _stringTableSettings;
         [SerializeField] private Sprite? _roundedUiSprite;
         [SerializeField] private AudioBank? _audioBank;
+        [SerializeField] private AudioMixer? _audioMixer;
 
         private GameBootstrap? _bootstrap;
         private Camera? _bootCamera;
@@ -41,17 +44,19 @@ namespace BluffHouse.UI.Screens
         private bool _tableSceneLoaded;
         private bool _tableSceneLoading;
 
-        /// <summary>由 Editor 构建工具注入序列化主题与双语表资源。</summary>
+        /// <summary>由 Editor 构建工具注入序列化主题、双语表与全局音频混音器资源。</summary>
         public void ConfigureAssets(
             TextAsset? localizationCsv,
             Sprite? roundedUiSprite,
             AudioBank? audioBank,
-            StringTableSettings? stringTableSettings = null)
+            StringTableSettings? stringTableSettings = null,
+            AudioMixer? audioMixer = null)
         {
             _localizationCsv = localizationCsv;
             _roundedUiSprite = roundedUiSprite;
             _audioBank = audioBank;
             if (stringTableSettings != null) _stringTableSettings = stringTableSettings;
+            if (audioMixer != null) _audioMixer = audioMixer;
         }
 
         private void Start()
@@ -67,7 +72,7 @@ namespace BluffHouse.UI.Screens
 
             _bootCamera = Camera.main;
             EnsureAudioListener();
-            EnsureMenuAudioDirector();
+            EnsureGlobalAudioDirector();
             EnsureEventSystem();
             Canvas canvas = CreateRootCanvas();
 
@@ -164,10 +169,20 @@ namespace BluffHouse.UI.Screens
 
         private void OpenModerationForSeat(int seat, string displayName)
         {
-            if (_moderation == null || _bootstrap == null) return;
-            ulong reporter = _bootstrap.Flow.LocalAccountId;
-            int seed = TableController.Active != null ? TableController.Active.CurrentMatchSeed : 0;
-            _moderation.ShowForSeat(seat, displayName, (ulong)(900000 + seat), reporter, seed);
+            if (_moderation == null || _bootstrap?.Flow.Client == null) return;
+            ClientStateMirror state = _bootstrap.Flow.Client.State;
+            bool hasIdentity = state.TryGetSeatIdentity(seat, out SeatIdentity identity);
+            if (hasIdentity && identity.IsBot) return;
+
+            ulong targetAccountId = hasIdentity ? identity.AccountId : 0UL;
+            AccountIdSource source = targetAccountId != 0UL ? AccountIdSource.Steam : AccountIdSource.Direct;
+            string? directSessionId = source == AccountIdSource.Direct ? state.BuildDirectSessionId(seat) : null;
+            string targetNickname = hasIdentity && !string.IsNullOrWhiteSpace(identity.Name) ? identity.Name : displayName;
+            ulong reporter = _bootstrap.Flow.IsPlatformLobbyMode ? _bootstrap.Flow.LocalAccountId : 0UL;
+            int seed = TableController.Active != null && TableController.Active.CurrentMatchSeed != 0
+                ? TableController.Active.CurrentMatchSeed
+                : state.MatchSeed;
+            _moderation.ShowForSeat(seat, displayName, targetNickname, targetAccountId, directSessionId, source, reporter, seed);
         }
 
         private void HandleAchievementUnlocked(string apiName)
@@ -202,9 +217,27 @@ namespace BluffHouse.UI.Screens
         {
             if (!Application.CanStreamedLevelBeLoaded(TableSceneName)) yield break;
             _tableSceneLoading = true;
-            AsyncOperation? op = SceneManager.LoadSceneAsync(TableSceneName, LoadSceneMode.Additive);
-            if (op != null) { while (!op.isDone) yield return null; }
 
+            void OnTableLoaded(Scene loaded, LoadSceneMode mode)
+            {
+                if (loaded.name == TableSceneName)
+                {
+                    SetBootAudioListenerEnabled(false);
+                }
+            }
+
+            SceneManager.sceneLoaded += OnTableLoaded;
+            try
+            {
+                AsyncOperation? op = SceneManager.LoadSceneAsync(TableSceneName, LoadSceneMode.Additive);
+                if (op != null) { while (!op.isDone) yield return null; }
+            }
+            finally
+            {
+                SceneManager.sceneLoaded -= OnTableLoaded;
+            }
+
+            SetBootAudioListenerEnabled(false);
             _tableSceneLoading = false;
             _tableSceneLoaded = true;
             if (_bootCamera != null) _bootCamera.gameObject.SetActive(false);
@@ -232,8 +265,12 @@ namespace BluffHouse.UI.Screens
             NullVoiceService.Active.SetTableActive(false);
             _table?.SetRedFlashAlpha(0f);
             _table?.SetHas3DSceneBackground(false);
-            if (_bootCamera != null) _bootCamera.gameObject.SetActive(true);
             _tableSceneLoaded = false;
+
+            // 先关闭 Table 侧相机监听，再同步开启 Boot 相机监听，确保异步卸载期间恒为 1 个 AudioListener
+            DisableTableSceneAudioListeners();
+            if (_bootCamera != null) _bootCamera.gameObject.SetActive(true);
+            SetBootAudioListenerEnabled(true);
 
             Scene scene = SceneManager.GetSceneByName(TableSceneName);
             if (scene.IsValid() && scene.isLoaded)
@@ -241,15 +278,35 @@ namespace BluffHouse.UI.Screens
                 AsyncOperation? op = SceneManager.UnloadSceneAsync(TableSceneName);
                 if (op != null) { while (!op.isDone) yield return null; }
             }
+
+            AudioDirector.Active?.RestoreMenuAudio();
         }
 
-        private void EnsureMenuAudioDirector()
+        private static void DisableTableSceneAudioListeners()
         {
-            if (AudioDirector.Active != null || _audioBank == null) return;
-            GameObject go = new GameObject("MenuAudioDirector");
-            DontDestroyOnLoad(go);
-            AudioDirector dir = go.AddComponent<AudioDirector>();
-            dir.Configure(_audioBank);
+            Scene scene = SceneManager.GetSceneByName(TableSceneName);
+            if (!scene.IsValid() || !scene.isLoaded) return;
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                AudioListener[] listeners = root.GetComponentsInChildren<AudioListener>(true);
+                for (int i = 0; i < listeners.Length; i++)
+                {
+                    listeners[i].enabled = false;
+                }
+            }
+        }
+
+        private void EnsureGlobalAudioDirector()
+        {
+            AudioDirector dir = AudioDirector.EnsureGlobalInstance(_audioBank, _audioMixer);
+            dir.StartMenuAmbience();
+        }
+
+        private void SetBootAudioListenerEnabled(bool enabled)
+        {
+            if (_bootCamera == null) return;
+            AudioListener? listener = _bootCamera.GetComponent<AudioListener>();
+            if (listener != null) listener.enabled = enabled;
         }
 
         private static T CreateScreen<T>(Transform parent, string name) where T : MonoBehaviour

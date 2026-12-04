@@ -144,3 +144,6 @@ rank.Ten,10
 rank.Jack,J
 rank.Queen,Q
 rank.King,K
+ui.table.seat_name_with_char,{0} ({1})
+ui.mod.ai_seat_notice,AI-controlled seat
+ui.mod.direct_session_only,Direct mode: mute/block applies to this match only
