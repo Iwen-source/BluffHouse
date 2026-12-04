@@ -68,9 +68,16 @@ namespace BluffHouse.UI.Screens
 
             _statusLabel = GreyboxUiFactory.CreateLabel(card, "Status", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -276f), new Vector2(460f, 36f));
 
-            Localizer.OnLanguageChanged += _ => RefreshTexts();
+            Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshTexts();
         }
+
+        private void OnDestroy()
+        {
+            Localizer.OnLanguageChanged -= HandleLanguageChanged;
+        }
+
+        private void HandleLanguageChanged(string _) => RefreshTexts();
 
         /// <summary>更新状态提示键文本。</summary>
         public void ShowNotice(string key)

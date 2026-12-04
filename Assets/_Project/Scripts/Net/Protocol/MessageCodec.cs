@@ -140,7 +140,8 @@ namespace BluffHouse.Net.Protocol
                     w.Write(m.TurnSeq); w.Write(m.Phase); w.Write(m.TargetRank); w.Write(m.ActiveSeat);
                     w.Write(m.LastPlayCount); w.Write(m.CanChallenge);
                     WriteFixedBytes(w, m.HandCounts, 4); WriteFixedBytes(w, m.AliveFlags, 4);
-                    WriteIntArray(w, m.MyCards); break;
+                    WriteIntArray(w, m.MyCards);
+                    w.Write(m.LastPlaySeat); w.Write(m.DeadlineMs); break;
                 default:
                     throw new ProtocolFrameException("未注册编码类型: " + msg.Type);
             }
@@ -209,7 +210,7 @@ namespace BluffHouse.Net.Protocol
                 case MessageType.Snapshot:
                     return new SnapshotMsg(
                         r.ReadInt32(), r.ReadByte(), r.ReadByte(), r.ReadByte(), r.ReadByte(), r.ReadBoolean(),
-                        ReadFixedBytes(r, 4), ReadFixedBytes(r, 4), ReadIntArray(r));
+                        ReadFixedBytes(r, 4), ReadFixedBytes(r, 4), ReadIntArray(r), r.ReadSByte(), r.ReadInt64());
                 default:
                     throw new ProtocolFrameException("未知消息类型: " + (byte)type);
             }

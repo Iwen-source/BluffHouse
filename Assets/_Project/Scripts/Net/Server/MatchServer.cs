@@ -202,7 +202,14 @@ namespace BluffHouse.Net.Server
             {
                 _machine.SetPlayerConnection(matchSeat, true);
                 _dispatcher.SendTo(connectionId, new HelloAckMsg(true, (byte)matchSeat, reg.ReconnectToken, "reconnected"));
-                _dispatcher.SendPrivateSnapshot(_machine, connectionId, matchSeat);
+                // 重连首帧必须具备所有座位真实昵称/AccountId/IsBot 以及完整 Snapshot（含 LastPlaySeat 与 DeadlineMs）
+                byte hostSeat = _registry.HostSeat >= 0 ? (byte)_registry.HostSeat : (byte)0;
+                _dispatcher.SendTo(connectionId, new LobbyStateMsg(_registry.BuildLobbySnapshot(), hostSeat, RoomCode));
+                MatchPhase? effectivePhase = _pendingTurnStart != null ? MatchPhase.Dealing : (MatchPhase?)null;
+                long effectiveDeadline = _pendingTurnStart != null
+                    ? Math.Max(_activeTurnDeadlineMs, _pendingGateReleaseMs + _turnTimeoutMs)
+                    : _activeTurnDeadlineMs;
+                _dispatcher.SendPrivateSnapshot(_machine, connectionId, matchSeat, effectiveDeadline, effectivePhase);
                 if (_pendingTurnStart == null)
                 {
                     _dispatcher.SendCurrentTurnStart(_machine, connectionId, _activeTurnDeadlineMs);
@@ -282,6 +289,7 @@ namespace BluffHouse.Net.Server
                 _nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             }
 
+            BroadcastLobbyState();
             _dispatcher.Broadcast(new MatchStartMsg(_matchId, matchSeed, (byte)players.Count));
             ResetPacingForMatch(_nowMs, config.TurnSeconds);
             int beforeCount = _matchEventLog.Count;
@@ -289,6 +297,12 @@ namespace BluffHouse.Net.Server
             _machine.Start();
             _timer.Reset(_nowMs);
             DispatchNewLogEvents(beforeCount);
+            // 开局首帧即刻下发含 TurnSeq/ActiveSeat/DeadlineMs 的私有快照（保留 Dealing 门控阶段防抢跑），杜绝 HUD 首帧渲染第 0 回合/未知玩家/0s
+            long initialDeadline = _pendingTurnStart != null
+                ? Math.Max(_activeTurnDeadlineMs, _pendingGateReleaseMs + _turnTimeoutMs)
+                : _activeTurnDeadlineMs;
+            MatchPhase? initialPhase = _pendingTurnStart != null ? MatchPhase.Dealing : (MatchPhase?)null;
+            _dispatcher.BroadcastPrivateSnapshots(_machine, _matchSeatToLobbySeat, initialDeadline, initialPhase);
         }
 
         private void HandlePlayCards(int connectionId, PlayCardsMsg msg)

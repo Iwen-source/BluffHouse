@@ -255,16 +255,30 @@ namespace BluffHouse.Net.Protocol
         public byte[] AliveFlags { get; }
         /// <summary>仅属于接收者本人的手牌 Id 列表。</summary>
         public int[] MyCards { get; }
+        /// <summary>上一手出牌座位号（-1 表示本轮尚无上一手）。</summary>
+        public sbyte LastPlaySeat { get; }
+        /// <summary>当前回合权威截止时间（Unix 毫秒，0 表示暂无）。</summary>
+        public long DeadlineMs { get; }
 
-        /// <summary>初始化重连快照消息。</summary>
+        /// <summary>初始化重连快照消息（向后兼容 9 参构造）。</summary>
         public SnapshotMsg(
             int turnSeq, byte phase, byte targetRank, byte activeSeat, byte lastPlayCount, bool canChallenge,
             byte[] handCounts, byte[] aliveFlags, int[] myCards)
+            : this(turnSeq, phase, targetRank, activeSeat, lastPlayCount, canChallenge, handCounts, aliveFlags, myCards, -1, 0L)
+        {
+        }
+
+        /// <summary>初始化包含上一手座位与权威截止时间的完整重连快照消息。</summary>
+        public SnapshotMsg(
+            int turnSeq, byte phase, byte targetRank, byte activeSeat, byte lastPlayCount, bool canChallenge,
+            byte[] handCounts, byte[] aliveFlags, int[] myCards, sbyte lastPlaySeat, long deadlineMs)
         {
             TurnSeq = turnSeq; Phase = phase; TargetRank = targetRank; ActiveSeat = activeSeat;
             LastPlayCount = lastPlayCount; CanChallenge = canChallenge;
             HandCounts = handCounts ?? new byte[4]; AliveFlags = aliveFlags ?? new byte[4];
             MyCards = myCards ?? Array.Empty<int>();
+            LastPlaySeat = lastPlaySeat;
+            DeadlineMs = deadlineMs;
         }
     }
 }

@@ -41,10 +41,17 @@ namespace BluffHouse.UI.Screens
             var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(0f, -264f), new Vector2(192f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
             _closeLabel = closeBtn.GetComponentInChildren<TextMeshProUGUI>();
 
-            Localizer.OnLanguageChanged += _ => RefreshTexts();
+            Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshTexts();
             gameObject.SetActive(false);
         }
+
+        private void OnDestroy()
+        {
+            Localizer.OnLanguageChanged -= HandleLanguageChanged;
+        }
+
+        private void HandleLanguageChanged(string _) => RefreshTexts();
 
         /// <summary>打开弹窗并刷新 8 成就最新解锁状态。</summary>
         public void Show()

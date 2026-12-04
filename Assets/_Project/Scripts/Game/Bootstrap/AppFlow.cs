@@ -2,6 +2,7 @@
 
 using System;
 using BluffHouse.Core;
+using BluffHouse.Game.Localization;
 using BluffHouse.Net.Client;
 using BluffHouse.Net.Protocol;
 using BluffHouse.Net.Server;
@@ -243,9 +244,9 @@ namespace BluffHouse.Game.Bootstrap
             if (msg is HelloAckMsg ack && ack.Ok && _pendingFillBots && _server != null)
             {
                 _pendingFillBots = false;
-                _server.AddBotToLobby("Bot_Gambler");
-                _server.AddBotToLobby("Bot_Lady");
-                _server.AddBotToLobby("Bot_Elder");
+                _server.AddBotToLobby(Localizer.Get("bot.name.0"));
+                _server.AddBotToLobby(Localizer.Get("bot.name.1"));
+                _server.AddBotToLobby(Localizer.Get("bot.name.2"));
             }
             else if (msg is MatchStartMsg || msg is SnapshotMsg)
             {

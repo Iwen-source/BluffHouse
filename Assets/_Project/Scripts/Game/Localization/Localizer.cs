@@ -29,6 +29,9 @@ namespace BluffHouse.Game.Localization
         /// <summary>语言切换通知事件（参数为新语言代码）。</summary>
         public static event Action<string>? OnLanguageChanged;
 
+        /// <summary>当前已注册的 OnLanguageChanged 监听者数量（供防泄漏验收）。</summary>
+        public static int LanguageChangedListenerCount => OnLanguageChanged?.GetInvocationList().Length ?? 0;
+
         /// <summary>从双语配置资产一次性装载中英两份词表并切换至目标语言。</summary>
         public static void LoadFromSettings(StringTableSettings? settings, string? preferredLanguage = null)
         {

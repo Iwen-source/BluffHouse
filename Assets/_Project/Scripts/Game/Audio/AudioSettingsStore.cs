@@ -43,6 +43,12 @@ namespace BluffHouse.Game.Audio
     {
         private const string FileName = "settings.json";
 
+        /// <summary>累计落盘写文件次数（供设置滑条防高频写盘验收）。</summary>
+        public static int SaveCallCount { get; private set; }
+
+        /// <summary>重置写盘次数统计（仅供测试使用）。</summary>
+        public static void ResetSaveCallCountForTest() => SaveCallCount = 0;
+
         /// <summary>获取默认 settings.json 绝对路径。</summary>
         public static string DefaultPath => Path.Combine(Application.persistentDataPath, FileName);
 
@@ -79,6 +85,7 @@ namespace BluffHouse.Game.Audio
 
                 string json = JsonUtility.ToJson(Sanitize(data), true);
                 File.WriteAllText(path, json);
+                SaveCallCount++;
                 return true;
             }
             catch (Exception ex)

@@ -55,9 +55,16 @@ namespace BluffHouse.UI.Screens
             _inviteBtnLabel = _inviteBtn.GetComponentInChildren<TextMeshProUGUI>();
             _leaveBtnLabel = GreyboxUiFactory.CreateButton(card, "LeaveBtn", string.Empty, new Vector2(0f, -236f), new Vector2(224f, 44f), new Color(0.50f, 0.16f, 0.16f, 1f), OnClickLeave).GetComponentInChildren<TextMeshProUGUI>();
 
-            Localizer.OnLanguageChanged += _ => RefreshStaticTexts();
+            Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshStaticTexts();
         }
+
+        private void OnDestroy()
+        {
+            Localizer.OnLanguageChanged -= HandleLanguageChanged;
+        }
+
+        private void HandleLanguageChanged(string _) => RefreshStaticTexts();
 
         /// <summary>按当前客户端状态镜像刷新大厅视图。</summary>
         public void Refresh()
@@ -117,7 +124,8 @@ namespace BluffHouse.UI.Screens
         private void OnClickAddBot()
         {
             int nextIndex = _flow?.Server != null ? _flow.Server.Registry.OccupiedCount : 1;
-            _flow?.Server?.AddBotToLobby("Bot_" + nextIndex);
+            string botName = GreyboxUiFactory.TextOf("bot.name." + (nextIndex % 4));
+            _flow?.Server?.AddBotToLobby(botName);
         }
 
         private void OnClickInvite() => _flow?.RequestInviteFriend();

@@ -210,8 +210,14 @@ namespace BluffHouse.Net.Client
                     Phase = (MatchPhase)snap.Phase;
                     TargetRank = (Rank)snap.TargetRank;
                     ActiveSeat = snap.ActiveSeat;
+                    LastPlaySeat = snap.LastPlaySeat;
                     LastPlayCount = snap.LastPlayCount;
+                    if (snap.DeadlineMs > 0L) DeadlineMs = snap.DeadlineMs;
                     CanChallenge = snap.CanChallenge;
+                    if (PlayerCount <= 0)
+                    {
+                        PlayerCount = LobbyPlayers.Count > 0 ? Math.Min(4, LobbyPlayers.Count) : 4;
+                    }
                     for (int i = 0; i < 4; i++)
                     {
                         _handCounts[i] = snap.HandCounts[i];

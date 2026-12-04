@@ -22,6 +22,7 @@ namespace BluffHouse.UI.Screens
         private const float BannerDurationSeconds = 3.5f;
         private const float BannerFadeOutSeconds = 0.4f;
         private const float ErrorToastDurationSeconds = 2.5f;
+        private const float AiNoticeDurationSeconds = 2.0f;
 
         private AppFlow? _flow;
         private ClientStateMirror? _subscribedMirror;
@@ -29,11 +30,13 @@ namespace BluffHouse.UI.Screens
         private Action<int, string>? _onOpenModeration;
         private Image? _bgImage;
         private Image? _redFlashOverlay;
+        private RectTransform? _bannerBarPanel;
         private RectTransform? _errorToastPanel;
         private TextMeshProUGUI? _errorToastLabel;
+        private RectTransform? _aiSeatNoticePanel;
+        private TextMeshProUGUI? _aiSeatNoticeLabel;
         private TextMeshProUGUI? _targetRankLabel;
         private TextMeshProUGUI? _turnTimerLabel;
-        private TextMeshProUGUI? _lastPlayLabel;
         private TextMeshProUGUI? _selfStatusLabel;
         private TextMeshProUGUI? _eventBannerLabel;
         private TextMeshProUGUI? _voiceStatusLabel;
@@ -61,15 +64,38 @@ namespace BluffHouse.UI.Screens
         private bool _has3DScene;
         private float _bannerHideAt;
         private float _errorToastHideAt;
+        private float _aiSeatNoticeHideAt;
+        private string _activeEventBannerText = string.Empty;
 
         /// <summary>当前战局事件横幅文本（只读，供验收测试核对）。</summary>
-        public string CurrentBannerText => _eventBannerLabel != null ? _eventBannerLabel.text : string.Empty;
+        public string CurrentBannerText => _activeEventBannerText;
+
+        /// <summary>当前顶部回合栏显示文本（只读，供首帧无假值验收核对）。</summary>
+        public string CurrentTurnTimerText => _turnTimerLabel != null && _turnTimerLabel.gameObject.activeSelf ? _turnTimerLabel.text : string.Empty;
 
         /// <summary>当前独立错误 Toast 是否处于显示状态。</summary>
         public bool IsErrorToastVisible => _errorToastPanel != null && _errorToastPanel.gameObject.activeSelf;
 
         /// <summary>当前独立错误 Toast 文本。</summary>
         public string CurrentErrorToastText => _errorToastLabel != null ? _errorToastLabel.text : string.Empty;
+
+        /// <summary>当前右上贴边 AI 托管轻提示是否处于显示状态。</summary>
+        public bool IsAiSeatNoticeVisible => _aiSeatNoticePanel != null && _aiSeatNoticePanel.gameObject.activeSelf;
+
+        /// <summary>当前右上贴边 AI 托管轻提示文本。</summary>
+        public string CurrentAiSeatNoticeText => _aiSeatNoticeLabel != null ? _aiSeatNoticeLabel.text : string.Empty;
+
+        /// <summary>统计 TopBar 下方中央区域当前可见横条数量（必须恒 ≤ 1）。</summary>
+        public int VisibleCenterStripCount
+        {
+            get
+            {
+                int count = 0;
+                if (_bannerBarPanel != null && _bannerBarPanel.gameObject.activeSelf) count++;
+                if (_errorToastPanel != null && _errorToastPanel.gameObject.activeSelf) count++;
+                return count;
+            }
+        }
 
         /// <summary>绑定流程控制器与弹窗回调并构建透明叠层 HUD。</summary>
         public void Initialize(AppFlow flow, Action? onOpenSettings = null, Action<int, string>? onOpenModeration = null)
@@ -79,7 +105,7 @@ namespace BluffHouse.UI.Screens
             _onOpenModeration = onOpenModeration;
             BuildHudLayout();
 
-            Localizer.OnLanguageChanged += _ => RefreshStaticTexts();
+            Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshStaticTexts();
         }
 
@@ -126,17 +152,23 @@ namespace BluffHouse.UI.Screens
                 _targetRankLabel.text = GreyboxUiFactory.FormatOf("ui.table.target", GreyboxUiFactory.TextOf("rank." + state.TargetRank));
             }
 
-            long remainMs = Math.Max(0L, state.DeadlineMs - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+            long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            bool hasTurnData = state.TurnSeq > 0 && state.ActiveSeat >= 0 && state.ActiveSeat < 4 && state.DeadlineMs > 0L;
+            long remainMs = hasTurnData ? Math.Max(0L, state.DeadlineMs - nowMs) : 0L;
             long remainSec = (remainMs + 999L) / 1000L;
             if (_turnTimerLabel != null)
             {
-                _turnTimerLabel.text = state.ActiveSeat == state.MySeat
-                    ? GreyboxUiFactory.FormatOf("ui.table.turn_you", state.TurnSeq, remainSec)
-                    : GreyboxUiFactory.FormatOf("ui.table.turn_other", state.TurnSeq, ResolveSeatLabel(state.ActiveSeat), remainSec);
-                _turnTimerLabel.color = remainSec <= 5L ? new Color(0.95f, 0.28f, 0.24f, 1f) : new Color(0.95f, 0.92f, 0.86f, 1f);
+                _turnTimerLabel.gameObject.SetActive(hasTurnData);
+                if (hasTurnData)
+                {
+                    _turnTimerLabel.text = state.ActiveSeat == state.MySeat
+                        ? GreyboxUiFactory.FormatOf("ui.table.turn_you", state.TurnSeq, remainSec)
+                        : GreyboxUiFactory.FormatOf("ui.table.turn_other", state.TurnSeq, ResolveSeatShortName(state, state.ActiveSeat), remainSec);
+                    _turnTimerLabel.color = remainSec <= 5L ? new Color(0.95f, 0.28f, 0.24f, 1f) : new Color(0.95f, 0.92f, 0.86f, 1f);
+                }
             }
 
-            if (isMyTurn && remainSec > 0L && remainSec <= 5L && remainSec != _lastTickSoundSec)
+            if (isMyTurn && hasTurnData && remainSec > 0L && remainSec <= 5L && remainSec != _lastTickSoundSec)
             {
                 _lastTickSoundSec = remainSec;
                 AudioDirector.Active?.PlayUi(SfxId.TimerTick);
@@ -145,16 +177,18 @@ namespace BluffHouse.UI.Screens
             RefreshVoiceIndicator();
             RefreshSeatPlates(state);
 
-            if (_lastPlayLabel != null)
+            // 合并「上一手」与战局横幅：无活跃战局事件时在唯一中央横条中展示「上一手」，杜绝同一事件两处重复显示
+            if (_eventBannerLabel != null && _bannerHideAt <= 0f)
             {
-                _lastPlayLabel.text = state.LastPlayCount > 0
-                    ? GreyboxUiFactory.FormatOf("ui.table.last_play", ResolveSeatLabel(state.LastPlaySeat), state.LastPlayCount)
+                _eventBannerLabel.text = state.LastPlayCount > 0 && state.LastPlaySeat >= 0
+                    ? GreyboxUiFactory.FormatOf("ui.table.last_play", ResolveSeatShortName(state, state.LastPlaySeat), state.LastPlayCount)
                     : GreyboxUiFactory.TextOf("ui.table.last_play_none");
             }
 
             if (_selfStatusLabel != null && state.MySeat >= 0 && state.MySeat < 4)
             {
-                _selfStatusLabel.text = GreyboxUiFactory.FormatOf(state.AliveFlags[state.MySeat] == 1 ? "ui.table.self_alive" : "ui.table.self_dead", state.MySeat);
+                string selfRole = ResolveSeatLabel(state.MySeat);
+                _selfStatusLabel.text = GreyboxUiFactory.FormatOf(state.AliveFlags[state.MySeat] == 1 ? "ui.table.self_alive" : "ui.table.self_dead", selfRole);
             }
 
             UpdateBannerAndToastTimers(Time.unscaledTime);
@@ -172,6 +206,7 @@ namespace BluffHouse.UI.Screens
 
         private void OnDestroy()
         {
+            Localizer.OnLanguageChanged -= HandleLanguageChanged;
             if (_subscribedMirror != null)
             {
                 _subscribedMirror.OnStateChanged -= OnMirrorStateChanged;
@@ -179,31 +214,7 @@ namespace BluffHouse.UI.Screens
             }
         }
 
-        private void RefreshStaticTexts()
-        {
-            if (_settingsBtnLabel != null) _settingsBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.settings");
-            if (_leaveBtnLabel != null) _leaveBtnLabel.text = GreyboxUiFactory.TextOf("ui.table.leave");
-            if (_playBtnLabel != null) _playBtnLabel.text = GreyboxUiFactory.TextOf("ui.table.play");
-            if (_challengeBtnLabel != null) _challengeBtnLabel.text = GreyboxUiFactory.TextOf("ui.table.challenge");
-            if (_passBtnLabel != null) _passBtnLabel.text = GreyboxUiFactory.TextOf("ui.table.pass");
-            if (_controlsHintLabel != null) _controlsHintLabel.text = GreyboxUiFactory.TextOf("ui.table.hint_controls");
-        }
-
-        private void RefreshVoiceIndicator()
-        {
-            if (_voiceStatusLabel == null) return;
-            IVoiceService voice = NullVoiceService.Active;
-            if (voice.IsLocalSpeaking)
-            {
-                _voiceStatusLabel.text = GreyboxUiFactory.TextOf("ui.table.voice_talking");
-                _voiceStatusLabel.color = new Color(0.36f, 0.90f, 0.44f, 1f);
-            }
-            else
-            {
-                _voiceStatusLabel.text = GreyboxUiFactory.TextOf(voice.IsFreeMic ? "ui.table.voice_free" : "ui.table.voice_ptt");
-                _voiceStatusLabel.color = new Color(0.84f, 0.80f, 0.74f, 1f);
-            }
-        }
+        private void HandleLanguageChanged(string _) => RefreshStaticTexts();
 
         private void RefreshSeatPlates(ClientStateMirror state)
         {
@@ -320,7 +331,7 @@ namespace BluffHouse.UI.Screens
             ClientStateMirror state = _flow.Client.State;
             if (state.TryGetSeatIdentity(seatIdx, out SeatIdentity identity) && identity.IsBot)
             {
-                ShowErrorToast(GreyboxUiFactory.TextOf("ui.mod.ai_seat_notice"), Time.unscaledTime);
+                ShowAiSeatNotice(GreyboxUiFactory.TextOf("ui.mod.ai_seat_notice"), Time.unscaledTime);
                 return;
             }
 
@@ -372,28 +383,6 @@ namespace BluffHouse.UI.Screens
             _selectedCardIds.Clear();
             TableController.Active?.HandView?.ClearSelection();
             _flow?.LeaveToMenu();
-        }
-
-        /// <summary>解析席位卡片显示名：有真实昵称时返回「玩家昵称（角色名）」，否则退回角色名。</summary>
-        public static string ResolveSeatDisplayName(ClientStateMirror? state, int seat)
-        {
-            string charName = ResolveSeatLabel(seat);
-            if (state != null && state.TryGetSeatIdentity(seat, out SeatIdentity identity) && !string.IsNullOrWhiteSpace(identity.Name))
-            {
-                if (string.Equals(identity.Name, charName, StringComparison.Ordinal)) return charName;
-                return GreyboxUiFactory.FormatOf("ui.table.seat_name_with_char", identity.Name, charName);
-            }
-
-            return charName;
-        }
-
-        /// <summary>解析席位显示名（无效座位号兜底返回本地化“未知玩家”，禁止把 -1 渲染到屏幕）。</summary>
-        public static string ResolveSeatLabel(int seat)
-        {
-            if (seat < 0 || seat >= 4) return GreyboxUiFactory.TextOf("ui.table.unknown_player");
-            return TableController.Active != null
-                ? TableController.Active.GetSeatCharacterName(seat)
-                : GreyboxUiFactory.TextOf("ui.table.unknown_player");
         }
     }
 }

@@ -6,11 +6,12 @@ using BluffHouse.Game.Localization;
 using BluffHouse.Game.Meta;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace BluffHouse.UI.Screens
 {
-    /// <summary>设置弹窗：三条音量 + 中英语言即时切换 + 语音模式（按键 V / 自由麦）+ 打开日志目录，统一持久化至 settings.json。</summary>
+    /// <summary>设置弹窗：三条音量（拖动零写盘、松手/关闭单次写盘）+ 中英语言即时切换 + 语音模式 + 打开日志目录。</summary>
     public sealed class SettingsPanel : MonoBehaviour
     {
         private TextMeshProUGUI? _titleLabel;
@@ -29,8 +30,10 @@ namespace BluffHouse.UI.Screens
         private TextMeshProUGUI? _masterVal;
         private TextMeshProUGUI? _musicVal;
         private TextMeshProUGUI? _sfxVal;
+        private AudioSettingsData _cachedSettings = AudioSettingsData.CreateDefault();
         private bool _updatingUi;
         private bool _freeMic;
+        private bool _hasPendingDiskSave;
 
         /// <summary>构建设置面板控件。</summary>
         public void Initialize()
@@ -58,39 +61,58 @@ namespace BluffHouse.UI.Screens
             var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(120f, -196f), new Vector2(216f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
             _closeBtnLabel = closeBtn.GetComponentInChildren<TextMeshProUGUI>();
 
-            Localizer.OnLanguageChanged += _ => RefreshTexts();
+            Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshTexts();
             gameObject.SetActive(false);
         }
+
+        private void OnDestroy()
+        {
+            Localizer.OnLanguageChanged -= HandleLanguageChanged;
+        }
+
+        private void HandleLanguageChanged(string _) => RefreshTexts();
 
         /// <summary>打开设置弹窗并回填最新设置值。</summary>
         public void Show()
         {
-            AudioSettingsData data = AudioSettingsStore.Load();
+            _cachedSettings = AudioSettingsStore.Load();
             if (AudioDirector.Active != null)
             {
-                data.masterVolume = AudioDirector.Active.MasterVolume;
-                data.musicVolume = AudioDirector.Active.MusicVolume;
-                data.sfxVolume = AudioDirector.Active.SfxVolume;
+                _cachedSettings.masterVolume = AudioDirector.Active.MasterVolume;
+                _cachedSettings.musicVolume = AudioDirector.Active.MusicVolume;
+                _cachedSettings.sfxVolume = AudioDirector.Active.SfxVolume;
             }
 
-            _freeMic = data.voiceFreeMic;
+            _freeMic = _cachedSettings.voiceFreeMic;
+            _hasPendingDiskSave = false;
             _updatingUi = true;
-            if (_masterSlider != null) _masterSlider.value = data.masterVolume;
-            if (_musicSlider != null) _musicSlider.value = data.musicVolume;
-            if (_sfxSlider != null) _sfxSlider.value = data.sfxVolume;
+            if (_masterSlider != null) _masterSlider.value = _cachedSettings.masterVolume;
+            if (_musicSlider != null) _musicSlider.value = _cachedSettings.musicVolume;
+            if (_sfxSlider != null) _sfxSlider.value = _cachedSettings.sfxVolume;
             _updatingUi = false;
 
-            RefreshValueLabels(data.masterVolume, data.musicVolume, data.sfxVolume);
+            RefreshValueLabels(_cachedSettings.masterVolume, _cachedSettings.musicVolume, _cachedSettings.sfxVolume);
             RefreshTexts();
             gameObject.SetActive(true);
         }
 
-        /// <summary>保存设置并关闭弹窗。</summary>
+        /// <summary>保存未落盘的设置并关闭弹窗。</summary>
         public void Hide()
         {
-            SaveAllSettings();
+            FlushPendingSettingsToDisk();
             gameObject.SetActive(false);
+        }
+
+        /// <summary>松手或测试结束拖动时将挂起的设置一次性落盘。</summary>
+        public void FlushPendingSettingsToDisk()
+        {
+            if (!_hasPendingDiskSave) return;
+            _hasPendingDiskSave = false;
+            ApplyVolumesInMemory();
+            _cachedSettings.languageCode = Localizer.CurrentLanguage;
+            _cachedSettings.voiceFreeMic = _freeMic;
+            AudioSettingsStore.Save(_cachedSettings);
         }
 
         /// <summary>按当前语言刷新全部设置面板标签。</summary>
@@ -118,19 +140,37 @@ namespace BluffHouse.UI.Screens
         {
             label = GreyboxUiFactory.CreateLabel(card, id + "Label", string.Empty, 18f, TextAlignmentOptions.MidlineLeft, new Vector2(-196f, y), new Vector2(180f, 36f));
             slider = GreyboxUiFactory.CreateSlider(card, id + "Slider", new Vector2(40f, y), new Vector2(240f, 28f), 0.8f, _ => OnSliderChanged());
+            BindSliderReleaseSave(slider.gameObject);
             valueLabel = GreyboxUiFactory.CreateLabel(card, id + "Val", "80%", 17f, TextAlignmentOptions.MidlineRight, new Vector2(224f, y), new Vector2(80f, 36f));
+        }
+
+        private void BindSliderReleaseSave(GameObject sliderGo)
+        {
+            EventTrigger trigger = sliderGo.GetComponent<EventTrigger>();
+            if (trigger == null) trigger = sliderGo.AddComponent<EventTrigger>();
+
+            EventTrigger.Entry pointerUp = new EventTrigger.Entry { eventID = EventTriggerType.PointerUp };
+            pointerUp.callback.AddListener(_ => FlushPendingSettingsToDisk());
+            trigger.triggers.Add(pointerUp);
+
+            EventTrigger.Entry endDrag = new EventTrigger.Entry { eventID = EventTriggerType.EndDrag };
+            endDrag.callback.AddListener(_ => FlushPendingSettingsToDisk());
+            trigger.triggers.Add(endDrag);
         }
 
         private void OnSliderChanged()
         {
             if (_updatingUi) return;
-            SaveAllSettings();
+            // P2-06：拖动期间严禁同步写盘，仅实时更新音频与标签，松手或关闭面板时单次落盘
+            ApplyVolumesInMemory();
+            _hasPendingDiskSave = true;
         }
 
         private void SelectLanguage(string langCode)
         {
             Localizer.SetLanguage(langCode);
-            SaveAllSettings();
+            _hasPendingDiskSave = true;
+            FlushPendingSettingsToDisk();
         }
 
         private void ToggleVoiceMode()
@@ -138,28 +178,24 @@ namespace BluffHouse.UI.Screens
             _freeMic = !_freeMic;
             NullVoiceService.Active.IsFreeMic = _freeMic;
             RefreshTexts();
-            SaveAllSettings();
+            _hasPendingDiskSave = true;
+            FlushPendingSettingsToDisk();
         }
 
-        private void SaveAllSettings()
+        private void ApplyVolumesInMemory()
         {
-            float m = _masterSlider != null ? _masterSlider.value : 0.85f;
-            float mu = _musicSlider != null ? _musicSlider.value : 0.60f;
-            float s = _sfxSlider != null ? _sfxSlider.value : 0.90f;
+            float m = _masterSlider != null ? _masterSlider.value : _cachedSettings.masterVolume;
+            float mu = _musicSlider != null ? _musicSlider.value : _cachedSettings.musicVolume;
+            float s = _sfxSlider != null ? _sfxSlider.value : _cachedSettings.sfxVolume;
+            _cachedSettings.masterVolume = m;
+            _cachedSettings.musicVolume = mu;
+            _cachedSettings.sfxVolume = s;
             RefreshValueLabels(m, mu, s);
 
             if (AudioDirector.Active != null)
             {
                 AudioDirector.Active.SetVolumes(m, mu, s, saveToDisk: false);
             }
-
-            AudioSettingsData existing = AudioSettingsStore.Load();
-            existing.masterVolume = m;
-            existing.musicVolume = mu;
-            existing.sfxVolume = s;
-            existing.languageCode = Localizer.CurrentLanguage;
-            existing.voiceFreeMic = _freeMic;
-            AudioSettingsStore.Save(existing);
         }
 
         private void RefreshValueLabels(float m, float mu, float s)

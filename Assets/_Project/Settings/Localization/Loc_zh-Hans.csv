@@ -30,8 +30,8 @@ ui.table.turn_you,第 {0} 回合 | 轮到你行动 | {1}s
 ui.table.turn_other,第 {0} 回合 | {1} 行动中 | {2}s
 ui.table.last_play,上一手：{0} 打出 {1} 张
 ui.table.last_play_none,上一手：暂无出牌
-ui.table.self_alive,座位 {0}（存活）
-ui.table.self_dead,座位 {0}（已出局）
+ui.table.self_alive,{0}
+ui.table.self_dead,{0}（已出局）
 ui.table.play,打出选中牌
 ui.table.challenge,骗子！质疑
 ui.table.challenge_confirm,确认质疑！
@@ -147,3 +147,7 @@ rank.King,K
 ui.table.seat_name_with_char,{0}（{1}）
 ui.mod.ai_seat_notice,AI 托管席位
 ui.mod.direct_session_only,直连模式：静音与屏蔽仅本局有效，不跨局保留
+bot.name.0,赌徒·老K
+bot.name.1,女郎·艾拉
+bot.name.2,老头·巴克
+bot.name.3,酒客·维克

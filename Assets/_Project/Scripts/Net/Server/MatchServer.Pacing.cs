@@ -218,7 +218,7 @@ namespace BluffHouse.Net.Server
                         SeatRegistration? timedOutReg = _registry.GetSeat(_matchSeatToLobbySeat[pa.Seat]);
                         if (timedOutReg != null && !timedOutReg.IsBot && timedOutReg.IsConnected && timedOutReg.ConnectionId >= 0)
                         {
-                            _dispatcher.SendPrivateSnapshot(_machine, timedOutReg.ConnectionId, pa.Seat);
+                            _dispatcher.SendPrivateSnapshot(_machine, timedOutReg.ConnectionId, pa.Seat, _activeTurnDeadlineMs);
                             EmitPacingLog($"t={nowMs}ms TimeoutAutoPlaySnapshot seat={pa.Seat} remain={_machine.Players[pa.Seat].Hand.Count}");
                         }
                     }

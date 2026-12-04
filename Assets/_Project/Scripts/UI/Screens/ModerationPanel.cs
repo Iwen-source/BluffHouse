@@ -70,10 +70,17 @@ namespace BluffHouse.UI.Screens
             var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(116f, -188f), new Vector2(208f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
             _closeBtnLabel = closeBtn.GetComponentInChildren<TextMeshProUGUI>();
 
-            Localizer.OnLanguageChanged += _ => RefreshTexts();
+            Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshTexts();
             gameObject.SetActive(false);
         }
+
+        private void OnDestroy()
+        {
+            Localizer.OnLanguageChanged -= HandleLanguageChanged;
+        }
+
+        private void HandleLanguageChanged(string _) => RefreshTexts();
 
         /// <summary>打开指定目标席位的玩家操作菜单（绑定真实 SteamID 或直连会话临时 ID，严禁伪造 900000+seat）。</summary>
         public void ShowForSeat(

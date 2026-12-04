@@ -84,8 +84,8 @@ namespace BluffHouse.Tests.PlayMode
             yield return null;
 
             Assert.IsFalse(modPanel.gameObject.activeInHierarchy, "点击 AI 托管席位绝不可弹出语音/举报弹窗");
-            Assert.IsTrue(hud.IsErrorToastVisible, "点击 AI 托管席位应显示提示");
-            Assert.IsTrue(hud.CurrentErrorToastText.Contains("AI"), "提示内容应包含 AI 托管席位说明，实际=" + hud.CurrentErrorToastText);
+            Assert.IsTrue(hud.IsAiSeatNoticeVisible, "点击 AI 托管席位应显示右上贴边轻量提示");
+            Assert.IsTrue(hud.CurrentAiSeatNoticeText.Contains("AI"), "提示内容应包含 AI 托管席位说明，实际=" + hud.CurrentAiSeatNoticeText);
             CaptureTableScreenshot(Path.Combine(EvidenceDir, "f_solo_ai_seat_notice.png"));
 
             // 2. 离开单人局，开启本地 Loopback 多人局（HostAlice + GuestBob + 2 Bots）

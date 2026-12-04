@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Collections;
+using System.Collections.Generic;
 using BluffHouse.Game.Audio;
 using BluffHouse.Game.Bootstrap;
 using BluffHouse.Game.Localization;
@@ -38,11 +39,21 @@ namespace BluffHouse.UI.Screens
         private ModerationPanel? _moderation;
         private TutorialOverlay? _tutorial;
         private PrivacyPanel? _privacy;
+        private enum TableSceneState { Unloaded = 0, Loading = 1, Loaded = 2, Unloading = 3 }
+
         private RectTransform? _toastPanel;
         private TextMeshProUGUI? _toastLabel;
         private float _toastHideAt;
-        private bool _tableSceneLoaded;
-        private bool _tableSceneLoading;
+        private TableSceneState _tableSceneState = TableSceneState.Unloaded;
+        private bool _desiredTableScene;
+        private bool _transitionPumpRunning;
+        private readonly List<string> _sceneTransitionLog = new List<string>(16);
+
+        /// <summary>累计执行 Table.unity 加载次数（供再来一局与互斥状态机验收）。</summary>
+        public int TableSceneLoadCount { get; private set; }
+
+        /// <summary>Table.unity 场景加载/卸载互斥状态机完整日志。</summary>
+        public IReadOnlyList<string> SceneTransitionLog => _sceneTransitionLog;
 
         /// <summary>由 Editor 构建工具注入序列化主题、双语表与全局音频混音器资源。</summary>
         public void ConfigureAssets(
@@ -202,28 +213,52 @@ namespace BluffHouse.UI.Screens
             if (_result != null) _result.gameObject.SetActive(screen == AppScreenState.Result);
             if (screen != AppScreenState.Table) _moderation?.Hide();
 
-            bool needTableScene = screen == AppScreenState.Table || screen == AppScreenState.Result;
-            if (needTableScene && !_tableSceneLoaded && !_tableSceneLoading)
+            _desiredTableScene = screen == AppScreenState.Table || screen == AppScreenState.Result;
+            if (!_transitionPumpRunning)
             {
-                StartCoroutine(CoLoadTableScene());
+                StartCoroutine(CoPumpTableSceneTransitions());
             }
-            else if (!needTableScene && _tableSceneLoaded)
+        }
+
+        /// <summary>P1-08：Table.unity 串行互斥状态机泵，严禁并发加载与卸载重叠。</summary>
+        private IEnumerator CoPumpTableSceneTransitions()
+        {
+            _transitionPumpRunning = true;
+            try
             {
-                StartCoroutine(CoUnloadTableScene());
+                while (true)
+                {
+                    if (_desiredTableScene && _tableSceneState == TableSceneState.Unloaded)
+                    {
+                        yield return CoLoadTableScene();
+                        continue;
+                    }
+
+                    if (!_desiredTableScene && _tableSceneState == TableSceneState.Loaded)
+                    {
+                        yield return CoUnloadTableScene();
+                        continue;
+                    }
+
+                    break;
+                }
+            }
+            finally
+            {
+                _transitionPumpRunning = false;
             }
         }
 
         private IEnumerator CoLoadTableScene()
         {
             if (!Application.CanStreamedLevelBeLoaded(TableSceneName)) yield break;
-            _tableSceneLoading = true;
+            _tableSceneState = TableSceneState.Loading;
+            TableSceneLoadCount++;
+            LogSceneTransition("Unloaded->Loading (loadCount=" + TableSceneLoadCount + ")");
 
             void OnTableLoaded(Scene loaded, LoadSceneMode mode)
             {
-                if (loaded.name == TableSceneName)
-                {
-                    SetBootAudioListenerEnabled(false);
-                }
+                if (loaded.name == TableSceneName) SetBootAudioListenerEnabled(false);
             }
 
             SceneManager.sceneLoaded += OnTableLoaded;
@@ -238,8 +273,8 @@ namespace BluffHouse.UI.Screens
             }
 
             SetBootAudioListenerEnabled(false);
-            _tableSceneLoading = false;
-            _tableSceneLoaded = true;
+            _tableSceneState = TableSceneState.Loaded;
+            LogSceneTransition("Loading->Loaded");
             if (_bootCamera != null) _bootCamera.gameObject.SetActive(false);
             _table?.SetHas3DSceneBackground(true);
 
@@ -257,6 +292,8 @@ namespace BluffHouse.UI.Screens
 
         private IEnumerator CoUnloadTableScene()
         {
+            _tableSceneState = TableSceneState.Unloading;
+            LogSceneTransition("Loaded->Unloading");
             if (TableController.Active?.EventPlayer != null && _table != null)
             {
                 TableController.Active.EventPlayer.OnRedFlashChanged -= _table.SetRedFlashAlpha;
@@ -265,7 +302,6 @@ namespace BluffHouse.UI.Screens
             NullVoiceService.Active.SetTableActive(false);
             _table?.SetRedFlashAlpha(0f);
             _table?.SetHas3DSceneBackground(false);
-            _tableSceneLoaded = false;
 
             // 先关闭 Table 侧相机监听，再同步开启 Boot 相机监听，确保异步卸载期间恒为 1 个 AudioListener
             DisableTableSceneAudioListeners();
@@ -279,7 +315,16 @@ namespace BluffHouse.UI.Screens
                 if (op != null) { while (!op.isDone) yield return null; }
             }
 
+            _tableSceneState = TableSceneState.Unloaded;
+            LogSceneTransition("Unloading->Unloaded");
             AudioDirector.Active?.RestoreMenuAudio();
+        }
+
+        private void LogSceneTransition(string step)
+        {
+            string entry = "[C4-SCENE] " + step + " | state=" + _tableSceneState + " | desired=" + _desiredTableScene;
+            _sceneTransitionLog.Add(entry);
+            Debug.Log(entry);
         }
 
         private static void DisableTableSceneAudioListeners()

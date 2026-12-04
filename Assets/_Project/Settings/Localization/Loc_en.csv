@@ -30,8 +30,8 @@ ui.table.turn_you,Turn #{0} | Your Turn | {1}s
 ui.table.turn_other,Turn #{0} | {1}'s Turn | {2}s
 ui.table.last_play,Last Play: {0} played {1} card(s)
 ui.table.last_play_none,Last Play: None
-ui.table.self_alive,Seat {0} (Alive)
-ui.table.self_dead,Seat {0} (Eliminated)
+ui.table.self_alive,{0}
+ui.table.self_dead,{0} (Eliminated)
 ui.table.play,Play Selected
 ui.table.challenge,LIAR! Challenge
 ui.table.challenge_confirm,Confirm LIAR!
@@ -147,3 +147,7 @@ rank.King,K
 ui.table.seat_name_with_char,{0} ({1})
 ui.mod.ai_seat_notice,AI-controlled seat
 ui.mod.direct_session_only,Direct mode: mute/block applies to this match only
+bot.name.0,Gambler K
+bot.name.1,Lady Ella
+bot.name.2,Elder Buck
+bot.name.3,Patron Vic
