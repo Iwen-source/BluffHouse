@@ -46,8 +46,11 @@ ui.table.banner_challenge_truth,{0} 质疑 {1}：全为真牌！{2} 接受左轮
 ui.table.banner_roulette_safe,{0} 扣下扳机……咔哒，空枪逃生！
 ui.table.banner_roulette_dead,{0} 扣下扳机……砰！中弹淘汰！
 ui.table.banner_round_reset,新一轮开始，目标点数切换为 {0}
+ui.table.banner_play,{0} 打出了 {1} 张牌
+ui.table.banner_elim,{0} 已出局！
 ui.table.banner_error,操作被拒绝：{0}
-ui.table.hint_controls,鼠标环顾 | 点击选牌（1-3张）| 右键取消 | 按住 V 语音
+ui.table.unknown_player,未知玩家
+ui.table.hint_controls,鼠标环顾 | 点击选牌（1-3张）| Esc 取消选择 | 按住 V 语音
 ui.table.voice_ptt,语音：按住 V 键说话
 ui.table.voice_free,语音：自由麦已开启
 ui.table.voice_talking,正在说话...
@@ -108,7 +111,7 @@ ach.COMEBACK.name,空城计
 ach.COMEBACK.desc,仅剩 2 人且自己手牌为 0 时拿下胜利
 ui.tut.title,酒保的新手提示
 ui.tut.step1,第一步·看牌：留意顶部「本轮目标点数」，手牌里不符点数的牌也能打出去虚张声势。
-ui.tut.step2,第二步·出牌：轮到你时点击下方 1 至 3 张牌，再点「打出选中牌」；右键可快速取消。
+ui.tut.step2,第二步·出牌：轮到你时点击下方 1 至 3 张牌，再点「打出选中牌」；按 Esc 可快速取消。
 ui.tut.step3,第三步·质疑：觉得上家在吹牛？点击「骗子！质疑」翻牌对峙，输家必须扣响左轮！
 ui.tut.next,我知道了
 ui.tut.finish,开始博弈

@@ -58,6 +58,14 @@ namespace BluffHouse.Game.Meta
             }
         }
 
+        /// <summary>在当前会话中重新激活新手引导（不改写磁盘持久化标记，供重播引导与验收使用）。</summary>
+        public void RestartForSession()
+        {
+            _completed = false;
+            _currentStep = 0;
+            OnChanged?.Invoke();
+        }
+
         /// <summary>玩家点击“我知道了”推进至下一步，第 3 步后标记完成并持久化。</summary>
         public void Advance()
         {

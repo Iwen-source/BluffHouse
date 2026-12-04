@@ -27,6 +27,9 @@ namespace BluffHouse.Net.Client
         /// <summary>与服务端断开连接事件。</summary>
         public event Action<string>? OnDisconnected;
 
+        /// <summary>客户端本地拦截非法/过期出牌请求通知（例如超时自动出牌后的幽灵牌点击）。</summary>
+        public event Action<string>? OnLocalPlayBlocked;
+
         /// <summary>初始化联机客户端。</summary>
         public MatchClient(INetworkSession session)
         {
@@ -81,12 +84,31 @@ namespace BluffHouse.Net.Client
             Send(new KickPlayerMsg(targetSeat));
         }
 
-        /// <summary>提交出牌意图。</summary>
+        /// <summary>提交出牌意图（先校验所选牌均存在于本地手牌镜像，防止发送过期幽灵牌吃 CardNotInHand）。</summary>
         public void SubmitPlayCards(int[] cardIds)
         {
-            if (_mirror.MySeat < 0) return;
-            _lastPendingPlayedIds = cardIds != null ? (int[])cardIds.Clone() : Array.Empty<int>();
+            if (_mirror.MySeat < 0 || cardIds == null || cardIds.Length == 0) return;
+            for (int i = 0; i < cardIds.Length; i++)
+            {
+                if (!IsCardInLocalHand(cardIds[i]))
+                {
+                    OnLocalPlayBlocked?.Invoke($"Blocked stale play locally: cardId={cardIds[i]} not in MyHandIds (count={_mirror.MyHandIds.Count})");
+                    return;
+                }
+            }
+
+            _lastPendingPlayedIds = (int[])cardIds.Clone();
             Send(new PlayCardsMsg(_mirror.TurnSeq, (byte)_mirror.MySeat, _lastPendingPlayedIds));
+        }
+
+        private bool IsCardInLocalHand(int cardId)
+        {
+            for (int i = 0; i < _mirror.MyHandIds.Count; i++)
+            {
+                if (_mirror.MyHandIds[i] == cardId) return true;
+            }
+
+            return false;
         }
 
         /// <summary>提交质疑上一手意图。</summary>

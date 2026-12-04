@@ -75,6 +75,9 @@ namespace BluffHouse.Game.Bootstrap
         /// <summary>当前权威服务端实例（仅房主非空）。</summary>
         public MatchServer? Server => _server;
 
+        /// <summary>当前是否为单人房主对阵 AI 模式（多人联机模式为 false，绝不允许暂停对局）。</summary>
+        public bool IsSoloMatch => _server != null && _server.IsSoloVsBots;
+
         /// <summary>当前客户端控制器。</summary>
         public MatchClient? Client => _client;
 

@@ -86,9 +86,14 @@ namespace BluffHouse.Game.Table
             NullVoiceService.Active.SetTableActive(true);
         }
 
-        /// <summary>供 UI 获取指定席位角色本地化名称。</summary>
+        /// <summary>供 UI 获取指定席位角色本地化名称（无效座位兜底返回“未知玩家”，禁止暴露 -1 等内部索引）。</summary>
         public string GetSeatCharacterName(int seatIndex)
         {
+            if (seatIndex < 0 || seatIndex >= 4)
+            {
+                return Localizer.Get("ui.table.unknown_player");
+            }
+
             for (int i = 0; i < _seatViews.Length; i++)
             {
                 if (_seatViews[i] != null && _seatViews[i].SeatIndex == seatIndex)
@@ -97,7 +102,7 @@ namespace BluffHouse.Game.Table
                 }
             }
 
-            return "Seat " + seatIndex;
+            return Localizer.Get("ui.table.unknown_player");
         }
 
         /// <summary>手动向表现层喂入一条协议消息（供 PlayMode 演出集成测试驱动）。</summary>

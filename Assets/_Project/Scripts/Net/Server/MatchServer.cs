@@ -37,6 +37,28 @@ namespace BluffHouse.Net.Server
         /// <summary>当前是否处于对局中。</summary>
         public bool IsMatchRunning => _machine != null && _machine.Phase != MatchPhase.Ended;
 
+        /// <summary>当前房间是否为单人房主对阵 AI（仅 1 名人类玩家且其余为 Bot 时为 true）。</summary>
+        public bool IsSoloVsBots
+        {
+            get
+            {
+                int humans = 0;
+                int bots = 0;
+                for (int i = 0; i < ClientRegistry.MaxSeats; i++)
+                {
+                    SeatRegistration? reg = _registry.GetSeat(i);
+                    if (reg == null) continue;
+                    if (reg.IsBot) bots++;
+                    else humans++;
+                }
+
+                return humans == 1 && bots > 0;
+            }
+        }
+
+        /// <summary>可选回合超时覆盖秒数（大于 0 时覆盖默认 25s，供超时验收与测试使用）。</summary>
+        public int TurnSecondsOverride { get; set; }
+
         /// <summary>服务端客户端注册表只读访问。</summary>
         public ClientRegistry Registry => _registry;
 
@@ -240,6 +262,7 @@ namespace BluffHouse.Net.Server
             }
 
             MatchConfig config = new MatchConfig { PlayerCount = players.Count };
+            if (TurnSecondsOverride > 0) config.TurnSeconds = TurnSecondsOverride;
             int matchSeed = _rng.Next(int.MaxValue);
             _matchId++;
             _matchEventLog = new EventLog();

@@ -116,6 +116,7 @@ namespace BluffHouse.UI.Screens
                 _toastPanel.gameObject.SetActive(false);
             }
 
+            SyncTutorialAndServerPause();
             SyncCameraLookLock();
 
             if (_bootstrap == null) return;
@@ -125,14 +126,32 @@ namespace BluffHouse.UI.Screens
             else if (state == AppScreenState.Result) _result?.Refresh();
         }
 
-        /// <summary>当设置/举报/教程/结算等模态面板任一打开时自动锁定 3D 相机，全部关闭时恢复。</summary>
+        /// <summary>P1-10：单人模式教程激活时暂停本地权威服务端且居中弹窗；多人模式绝不暂停且切为左下角非阻塞提示条。</summary>
+        private void SyncTutorialAndServerPause()
+        {
+            if (_bootstrap == null) return;
+            bool inTable = _bootstrap.Flow.CurrentScreen == AppScreenState.Table;
+            bool isSolo = _bootstrap.Flow.IsSoloMatch;
+            if (_tutorial != null)
+            {
+                _tutorial.SetCompactCornerMode(!isSolo);
+            }
+
+            if (_bootstrap.Flow.Server != null)
+            {
+                bool shouldPause = inTable && isSolo && TutorialService.Instance.IsActive;
+                _bootstrap.Flow.Server.SetPaused(shouldPause, System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+            }
+        }
+
+        /// <summary>当设置/举报/单人阻塞教程/结算等模态面板任一打开时自动锁定 3D 相机，全部关闭时恢复。</summary>
         private void SyncCameraLookLock()
         {
             if (TableController.Active?.CameraRig == null) return;
             bool modalOpen =
                 (_settings != null && _settings.gameObject.activeInHierarchy) ||
                 (_moderation != null && _moderation.gameObject.activeInHierarchy) ||
-                (_tutorial != null && _tutorial.gameObject.activeInHierarchy) ||
+                (_tutorial != null && _tutorial.IsBlockingModal) ||
                 (_result != null && _result.gameObject.activeInHierarchy);
             TableController.Active.CameraRig.SetLookEnabled(!modalOpen);
         }

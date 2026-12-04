@@ -275,16 +275,20 @@ namespace BluffHouse.Game.Table
 
         private int RaycastHandCardId(Ray ray)
         {
-            if (Physics.Raycast(ray, out RaycastHit hit, 3.5f))
+            RaycastHit[] hits = Physics.RaycastAll(ray, 3.5f);
+            float bestDist = float.MaxValue;
+            int bestId = -1;
+            for (int i = 0; i < hits.Length; i++)
             {
-                CardView? view = hit.collider.GetComponentInParent<CardView>();
-                if (view != null && _handCards.Contains(view))
+                CardView? view = hits[i].collider.GetComponentInParent<CardView>();
+                if (view != null && _handCards.Contains(view) && hits[i].distance < bestDist)
                 {
-                    return view.CardId;
+                    bestDist = hits[i].distance;
+                    bestId = view.CardId;
                 }
             }
 
-            return -1;
+            return bestId;
         }
 
         private void RelayoutHand(float duration)

@@ -20,12 +20,57 @@ namespace BluffHouse.Net.Server
         private int _aiThinkScheduledTurnSeq = -1;
         private int _roundCounter = 1;
         private long _turnTimeoutMs = 25000L;
+        private bool _isPaused;
+        private long _pausedAtMs;
 
         /// <summary>演出与 AI 节奏时长缩放系数（默认 1.0；单元测试与 PlayMode 测试可设为 0 加速）。</summary>
         public float PresentationDelayScale
         {
             get => _presentationDelayScale;
             set => _presentationDelayScale = value < 0f ? 0f : value;
+        }
+
+        /// <summary>当前是否处于单人教程暂停状态（仅冻结服务端逻辑推进，严禁触碰 Time.timeScale）。</summary>
+        public bool IsPaused => _isPaused;
+
+        /// <summary>暂停或恢复服务端 AI 推进与回合倒计时（仅允许在单人 Solo vs AI 模式下启用）。</summary>
+        public void SetPaused(bool paused, long nowMs)
+        {
+            if (paused && !IsSoloVsBots) return;
+            if (_isPaused == paused) return;
+            _isPaused = paused;
+            if (paused)
+            {
+                _pausedAtMs = nowMs;
+                EmitPacingLog($"t={nowMs}ms ServerPaused (Solo tutorial active)");
+                return;
+            }
+
+            long pauseDelta = Math.Max(0L, nowMs - _pausedAtMs);
+            if (_pendingTurnStart != null)
+            {
+                _pendingGateReleaseMs += pauseDelta;
+            }
+
+            if (_aiThinkScheduledTurnSeq >= 0)
+            {
+                _aiThinkUntilMs += pauseDelta;
+            }
+
+            // 解除暂停后从当前时刻重新起算本回合完整 deadline，并同步给客户端
+            _activeTurnDeadlineMs = nowMs + _turnTimeoutMs;
+            EmitPacingLog($"t={nowMs}ms ServerResumed pauseDelta={pauseDelta}ms newDeadline={_activeTurnDeadlineMs}ms");
+            if (_machine != null && _machine.Phase == MatchPhase.AwaitingPlay && _pendingTurnStart == null)
+            {
+                for (int i = 0; i < _matchSeatToLobbySeat.Count; i++)
+                {
+                    SeatRegistration? reg = _registry.GetSeat(_matchSeatToLobbySeat[i]);
+                    if (reg != null && !reg.IsBot && reg.IsConnected && reg.ConnectionId >= 0)
+                    {
+                        _dispatcher.SendCurrentTurnStart(_machine, reg.ConnectionId, _activeTurnDeadlineMs);
+                    }
+                }
+            }
         }
 
         /// <summary>当前演出门控释放时间戳（Unix 毫秒）。</summary>
@@ -47,6 +92,8 @@ namespace BluffHouse.Net.Server
             _aiThinkUntilMs = 0L;
             _aiThinkScheduledTurnSeq = -1;
             _roundCounter = 1;
+            _isPaused = false;
+            _pausedAtMs = 0L;
         }
 
         private void DispatchEventsWithPacing(IReadOnlyList<DomainEvent> events)
@@ -105,7 +152,7 @@ namespace BluffHouse.Net.Server
 
         private void AdvancePacingOnPoll(long nowMs)
         {
-            if (_machine == null || _machine.Phase != MatchPhase.AwaitingPlay) return;
+            if (_isPaused || _machine == null || _machine.Phase != MatchPhase.AwaitingPlay) return;
 
             if (_pendingTurnStart != null && nowMs >= _pendingGateReleaseMs)
             {
@@ -115,7 +162,7 @@ namespace BluffHouse.Net.Server
 
         private void HandlePacedTimerTick(long nowMs)
         {
-            if (_machine == null || _matchEventLog == null || _machine.Phase != MatchPhase.AwaitingPlay) return;
+            if (_isPaused || _machine == null || _matchEventLog == null || _machine.Phase != MatchPhase.AwaitingPlay) return;
 
             if (_pendingTurnStart != null)
             {
@@ -160,7 +207,23 @@ namespace BluffHouse.Net.Server
             int beforeCount = _matchEventLog.Count;
             long coreTriggerMs = Math.Max(nowMs, _machine.CurrentTurn.DeadlineUnixMs);
             _machine.Tick(coreTriggerMs);
-            if (_matchEventLog.Count > beforeCount) DispatchNewLogEvents(beforeCount);
+            if (_matchEventLog.Count > beforeCount)
+            {
+                DispatchNewLogEvents(beforeCount);
+                // P1-07：超时自动出牌后立刻向该超时玩家单播私有 SnapshotMsg，毫秒级同步剩余手牌防止幽灵牌
+                for (int i = beforeCount; i < _matchEventLog.Count; i++)
+                {
+                    if (_matchEventLog.Entries[i].Event is PlayAccepted pa && pa.Seat >= 0 && pa.Seat < _matchSeatToLobbySeat.Count)
+                    {
+                        SeatRegistration? timedOutReg = _registry.GetSeat(_matchSeatToLobbySeat[pa.Seat]);
+                        if (timedOutReg != null && !timedOutReg.IsBot && timedOutReg.IsConnected && timedOutReg.ConnectionId >= 0)
+                        {
+                            _dispatcher.SendPrivateSnapshot(_machine, timedOutReg.ConnectionId, pa.Seat);
+                            EmitPacingLog($"t={nowMs}ms TimeoutAutoPlaySnapshot seat={pa.Seat} remain={_machine.Players[pa.Seat].Hand.Count}");
+                        }
+                    }
+                }
+            }
         }
 
         private void EmitPacingLog(string line)

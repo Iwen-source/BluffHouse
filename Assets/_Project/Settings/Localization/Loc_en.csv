@@ -46,8 +46,11 @@ ui.table.banner_challenge_truth,{0} called {1}: ALL HONEST! {2} spins the revolv
 ui.table.banner_roulette_safe,{0} pulled the trigger... CLICK! Survived!
 ui.table.banner_roulette_dead,{0} pulled the trigger... BANG! Eliminated!
 ui.table.banner_round_reset,New round! Target rank is now {0}
+ui.table.banner_play,{0} played {1} card(s)
+ui.table.banner_elim,{0} has been eliminated!
 ui.table.banner_error,Action rejected: {0}
-ui.table.hint_controls,Mouse Look | Click 1-3 Cards | Right-Click Clear | Hold V Voice
+ui.table.unknown_player,Unknown Player
+ui.table.hint_controls,Mouse Look | Click 1-3 Cards | Esc Clear | Hold V Voice
 ui.table.voice_ptt,Voice: Hold V to Talk
 ui.table.voice_free,Voice: Open Mic Active
 ui.table.voice_talking,Speaking...
@@ -108,7 +111,7 @@ ach.COMEBACK.name,Empty Hand Comeback
 ach.COMEBACK.desc,Win while down to 2 players and holding 0 cards
 ui.tut.title,Bartender's Quick Guide
 ui.tut.step1,Step 1 - Check Hand: Watch the Target Rank at the top. You may bluff with mismatched cards.
-ui.tut.step2,Step 2 - Play Cards: On your turn select 1-3 cards and click Play Selected. Right-click clears selection.
+ui.tut.step2,Step 2 - Play Cards: On your turn select 1-3 cards and click Play Selected. Press Esc to clear selection.
 ui.tut.step3,Step 3 - Call Liar: Suspect a bluff? Hit LIAR! to reveal their cards. The loser pulls the trigger!
 ui.tut.next,Got It
 ui.tut.finish,Let's Play
