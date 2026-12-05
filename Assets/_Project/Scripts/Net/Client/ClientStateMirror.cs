@@ -40,6 +40,7 @@ namespace BluffHouse.Net.Client
         private readonly byte[] _aliveFlags = { 1, 1, 1, 1 };
         private readonly SeatIdentity[] _seatIdentities = new SeatIdentity[4];
         private readonly HashSet<(int TurnSeq, byte Seat)> _presentedRoulette = new HashSet<(int, byte)>();
+        private readonly List<RouletteResultMsg> _pendingRoulette = new List<RouletteResultMsg>(2);
         private int _lastAppliedPlayTurnSeq = -1;
         private int _deadlineTurnSeq = -1;
 
@@ -102,6 +103,8 @@ namespace BluffHouse.Net.Client
         public ChallengeResolvedMsg? LastChallenge { get; private set; }
         /// <summary>最近一次左轮轮盘结果。</summary>
         public RouletteResultMsg? LastRoulette { get; private set; }
+        /// <summary>已收到但尚未播完的轮盘结果，按到达顺序保留。</summary>
+        public IReadOnlyList<RouletteResultMsg> PendingRouletteResults => _pendingRoulette;
         /// <summary>已收到的消息计数。</summary>
         public int ReceivedEventSeq { get; private set; }
 
@@ -160,6 +163,7 @@ namespace BluffHouse.Net.Client
                     LastChallenge = null;
                     LastRoulette = null;
                     _presentedRoulette.Clear();
+                    _pendingRoulette.Clear();
                     for (int i = 0; i < 4; i++)
                     {
                         _aliveFlags[i] = i < start.PlayerCount ? (byte)1 : (byte)0;
@@ -215,9 +219,10 @@ namespace BluffHouse.Net.Client
                     LastChallenge = cr;
                     break;
                 case RouletteResultMsg rr:
-                    if (HasPresentedRoulette(rr)) return;
+                    if (HasPresentedRoulette(rr) || FindPendingRouletteIndex(rr) >= 0) return;
                     if (Phase == MatchPhase.Resolving && TurnSeq == rr.TurnSeq) Phase = MatchPhase.Roulette;
                     LastRoulette = rr;
+                    _pendingRoulette.Add(rr);
                     break;
                 case PlayerEliminatedMsg elim:
                     if (elim.Seat < 4)
@@ -305,7 +310,15 @@ namespace BluffHouse.Net.Client
         public bool HasPresentedRoulette(RouletteResultMsg roulette) => _presentedRoulette.Contains((roulette.TurnSeq, roulette.Seat));
 
         /// <summary>演出完成后保存轮盘去重键，供重连请求确认。</summary>
-        public void MarkRoulettePresented(RouletteResultMsg roulette) => _presentedRoulette.Add((roulette.TurnSeq, roulette.Seat));
+        public void MarkRoulettePresented(RouletteResultMsg roulette)
+        {
+            _presentedRoulette.Add((roulette.TurnSeq, roulette.Seat));
+            int pendingIndex = FindPendingRouletteIndex(roulette);
+            if (pendingIndex >= 0) _pendingRoulette.RemoveAt(pendingIndex);
+        }
+
+        private int FindPendingRouletteIndex(RouletteResultMsg roulette) =>
+            _pendingRoulette.FindIndex(pending => (pending.TurnSeq, pending.Seat) == (roulette.TurnSeq, roulette.Seat));
 
         /// <summary>在本地发起出牌受理后或重新进入大厅时辅助把已打出的牌从本地视图移除（等待服务端最终状态覆盖）。</summary>
         public void RemoveLocalPlayedCards(int[] cardIds)

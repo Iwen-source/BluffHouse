@@ -147,6 +147,126 @@ namespace BluffHouse.Tests.PlayMode
             }
         }
 
+        [UnityTest]
+        public IEnumerator Should_PlayBothMissedRouletteResultsInOrder_When_ReconnectingBeforeTableBinding()
+        {
+            yield return SceneManager.LoadSceneAsync("Table", LoadSceneMode.Single);
+            TableController controller = TableController.Active!;
+            Assert.IsNotNull(controller);
+            EventPlayer player = controller.EventPlayer!;
+            Assert.IsNotNull(player);
+            player.SetDurationScale(0.05f);
+
+            LoopbackHub hub = new LoopbackHub();
+            using MatchServer server = new MatchServer(new LoopbackSession(hub), seed: 202609, presentationDelayScale: 0f);
+            using MatchClient host = new MatchClient(new LoopbackSession(hub));
+            using MatchClient guest = new MatchClient(new LoopbackSession(hub));
+            using MatchClient guestTwo = new MatchClient(new LoopbackSession(hub));
+            using MatchClient offline = new MatchClient(new LoopbackSession(hub));
+            using LoopbackSession freshWire = new LoopbackSession(hub);
+            using MatchClient fresh = new MatchClient(freshWire);
+            MatchClient[] players = { host, guest, guestTwo, offline };
+            long now = 100000L;
+            Assert.IsTrue(server.Start());
+            for (int i = 0; i < players.Length; i++)
+                Assert.IsTrue(players[i].Connect("127.0.0.1", 7777, "Player" + i));
+            Pump(server, host, now);
+            host.StartMatch();
+            Pump(server, host, ++now);
+            string token = offline.State.ReconnectToken;
+            offline.Disconnect();
+
+            List<RouletteResultMsg> resolved = new List<RouletteResultMsg>();
+            host.State.OnStateChanged += msg =>
+            {
+                if (msg is RouletteResultMsg roulette) resolved.Add(roulette);
+            };
+            for (int step = 0; step < 40 && resolved.Count < 2; step++)
+            {
+                int seat = host.State.ActiveSeat;
+                if (seat >= 0 && seat < players.Length && seat != offline.State.MySeat)
+                {
+                    MatchClient actor = players[seat];
+                    if (actor.State.CanChallenge) actor.SubmitChallenge();
+                    else if (actor.State.MyHandIds.Count > 0) actor.SubmitPlayCards(new[] { actor.State.MyHandIds[0] });
+                    else actor.SubmitPass();
+                }
+                now += 260L;
+                Pump(server, host, now);
+            }
+
+            Assert.AreEqual(2, resolved.Count);
+            Assert.IsFalse(offline.State.LastRoulette.HasValue);
+            Assert.Less(resolved[0].TurnSeq, resolved[1].TurnSeq);
+
+            List<(int TurnSeq, byte Seat)> wireOrder = new List<(int, byte)>();
+            List<MessageType> received = new List<MessageType>();
+            fresh.State.OnStateChanged += msg => received.Add(msg.Type);
+            void CaptureReplay(MessageSpyRecord record)
+            {
+                if (record.TargetConnectionId != freshWire.LocalConnectionId || record.MessageType != MessageType.RouletteResult) return;
+                RouletteResultMsg roulette = (RouletteResultMsg)MessageCodec.Decode(record.FrameBytes, 0, record.FrameBytes.Length);
+                wireOrder.Add((roulette.TurnSeq, roulette.Seat));
+            }
+
+            int rouletteStarts = 0;
+            bool firstFinishedBeforeSecond = false;
+            void CountPresentation(PresentationStepKind step)
+            {
+                if (step != PresentationStepKind.RouletteOutcome) return;
+                rouletteStarts++;
+                if (rouletteStarts == 2) firstFinishedBeforeSecond = fresh.State.HasPresentedRoulette(resolved[0]);
+            }
+
+            player.OnStepStarted += CountPresentation;
+            MessageCodec.OnFrameDispatched += CaptureReplay;
+            try
+            {
+                Assert.IsTrue(fresh.Reconnect("127.0.0.1", 7777, token));
+                Pump(server, fresh, ++now);
+                Assert.IsTrue(fresh.State.IsJoined);
+                int snapshotIndex = received.IndexOf(MessageType.Snapshot);
+                int firstRouletteIndex = received.IndexOf(MessageType.RouletteResult);
+                Assert.That(snapshotIndex, Is.GreaterThanOrEqualTo(0).And.LessThan(firstRouletteIndex));
+                var firstKey = (resolved[0].TurnSeq, resolved[0].Seat);
+                var secondKey = (resolved[1].TurnSeq, resolved[1].Seat);
+                CollectionAssert.AreEqual(new[] { firstKey, secondKey }, wireOrder);
+                Assert.AreEqual(2, fresh.State.PendingRouletteResults.Count);
+
+                controller.BindMirror(fresh.State);
+                Assert.IsTrue(player.IsPlaying);
+                long remainingBefore = fresh.State.DeadlineMs - now;
+                now += 1000L;
+                Pump(server, fresh, now);
+                long remainingAfter = fresh.State.DeadlineMs - now;
+                Assert.AreEqual(1000L, remainingBefore - remainingAfter);
+
+                float timeout = Time.realtimeSinceStartup + 4f;
+                while (player.IsPlaying && Time.realtimeSinceStartup < timeout) yield return null;
+                Assert.IsFalse(player.IsPlaying);
+                Assert.IsTrue(firstFinishedBeforeSecond);
+                Assert.IsTrue(fresh.State.HasPresentedRoulette(resolved[1]));
+                Assert.AreEqual(0, fresh.State.PendingRouletteResults.Count);
+
+                fresh.Disconnect();
+                Assert.IsTrue(fresh.Reconnect("127.0.0.1", 7777, token));
+                Pump(server, fresh, ++now);
+                controller.BindMirror(fresh.State);
+                CollectionAssert.AreEqual(new[] { firstKey, secondKey, firstKey, secondKey }, wireOrder);
+                Assert.AreEqual(2, rouletteStarts);
+                Assert.IsFalse(player.IsPlaying);
+                Debug.Log($"[M4b] wire={firstKey.TurnSeq}/{firstKey.Seat},{secondKey.TurnSeq}/{secondKey.Seat} " +
+                          $"reconnectWireTotal={wireOrder.Count} playbackStarts={rouletteStarts} " +
+                          $"firstFinishedBeforeSecond={firstFinishedBeforeSecond} countdown={remainingBefore}->{remainingAfter}");
+            }
+            finally
+            {
+                player.OnStepStarted -= CountPresentation;
+                MessageCodec.OnFrameDispatched -= CaptureReplay;
+                controller.BindMirror(null);
+            }
+        }
+
         private static void Pump(MatchServer server, MatchClient client, long nowMs)
         {
             server.Poll(nowMs);

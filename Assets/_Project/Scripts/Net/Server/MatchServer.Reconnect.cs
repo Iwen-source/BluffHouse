@@ -1,5 +1,6 @@
 #nullable enable
 
+using System;
 using BluffHouse.Core;
 using BluffHouse.Net.Protocol;
 
@@ -7,6 +8,8 @@ namespace BluffHouse.Net.Server
 {
     public sealed partial class MatchServer
     {
+        private const int ReconnectRouletteResultLimit = 2;
+
         private void HandleReconnect(int connectionId, ReconnectMsg msg)
         {
             if (!Protocol.ProtocolVersion.IsCompatible(msg.ProtocolVersion))
@@ -38,10 +41,11 @@ namespace BluffHouse.Net.Server
             _dispatcher.SendTo(connectionId, new MatchStartMsg(_matchId, (byte)_machine.Players.Count, _matchHumanCount));
             _dispatcher.SendPrivateSnapshot(_machine, connectionId, matchSeat, _activeTurnDeadlineMs, SnapshotPhaseOverride);
 
-            // 同一连接先应用权威快照，再把最近的演出结果交给客户端去重排队。
-            if (_machine.LastRouletteResult is RouletteResult roulette)
+            // 同一连接先应用权威快照，再按结算顺序补发最近两次轮盘。
+            var rouletteHistory = _machine.CachedRouletteResults;
+            for (int i = Math.Max(0, rouletteHistory.Count - ReconnectRouletteResultLimit); i < rouletteHistory.Count; i++)
             {
-                _dispatcher.SendTo(connectionId, ServerEventDispatcher.CreateRouletteMessage(roulette));
+                _dispatcher.SendTo(connectionId, ServerEventDispatcher.CreateRouletteMessage(rouletteHistory[i]));
             }
 
             if (_activeTurnDeadlineMs > 0L)

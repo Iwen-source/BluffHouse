@@ -80,7 +80,7 @@ namespace BluffHouse.Game.Table
             AchievementService.Instance.BeginMatch();
             TutorialService.Instance.TryStartForMatch();
             NullVoiceService.Active.SetTableActive(true);
-            if (mirror.LastRoulette is RouletteResultMsg roulette) QueueRoulette(roulette, _activeLocalSeat);
+            foreach (RouletteResultMsg roulette in mirror.PendingRouletteResults) QueueRoulette(roulette, _activeLocalSeat);
         }
 
         /// <summary>供 UI 获取指定席位角色本地化名称（无效座位兜底返回“未知玩家”，禁止暴露 -1 等内部索引）。</summary>
