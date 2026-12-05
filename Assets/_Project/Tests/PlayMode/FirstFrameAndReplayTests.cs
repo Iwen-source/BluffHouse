@@ -162,13 +162,21 @@ namespace BluffHouse.Tests.PlayMode
                 // 让至少 1 手出牌发生，然后让访客老李断线并用 ReconnectToken 重连
                 string savedToken = guestClient.State.ReconnectToken;
                 Assert.IsFalse(string.IsNullOrEmpty(savedToken), "访客重连令牌不应为空");
+                MatchClient hostClient = boot.Flow.Client;
                 yield return PollClientUntil(guestClient, () =>
                 {
-                    if (boot.Flow.Client.State.Phase == MatchPhase.AwaitingPlay && boot.Flow.Client.State.ActiveSeat == 0 && boot.Flow.Client.State.MyHandIds.Count > 0)
+                    ClientStateMirror hostState = hostClient.State;
+                    if (hostState.LastPlayCount > 0) return true;
+
+                    MatchClient actor = hostState.ActiveSeat == guestClient.State.MySeat ? guestClient : hostClient;
+                    ClientStateMirror state = actor.State;
+                    if (state.Phase == MatchPhase.AwaitingPlay && state.TurnSeq == hostState.TurnSeq &&
+                        state.ActiveSeat == state.MySeat && state.MyHandIds.Count > 0)
                     {
-                        boot.Flow.Client.SubmitPlayCards(new[] { boot.Flow.Client.State.MyHandIds[0] });
+                        actor.SubmitPlayCards(new[] { state.MyHandIds[0] });
                     }
-                    return boot.Flow.Client.State.LastPlayCount > 0;
+
+                    return false;
                 }, 6f);
 
                 guestClient.Dispose();

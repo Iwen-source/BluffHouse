@@ -1,8 +1,10 @@
 #nullable enable
 
 using System;
+using System.Buffers.Binary;
 using System.Collections;
 using System.Collections.Generic;
+using BluffHouse.Core;
 using BluffHouse.Net.Client;
 using BluffHouse.Net.Protocol;
 using BluffHouse.Net.Server;
@@ -30,6 +32,7 @@ namespace BluffHouse.Tests.PlayMode
             LoopbackSession[] sessions = new LoopbackSession[4];
             MatchClient[] clients = new MatchClient[4];
             byte[]? matchStartFrame = null;
+            byte[]? seatZeroSnapshotFrame = null;
             long nowMs = 1000L;
 
             try
@@ -41,6 +44,7 @@ namespace BluffHouse.Tests.PlayMode
                     if (i == 0) sessions[i].OnClientReceived += frame =>
                     {
                         if (frame[0] == (byte)MessageType.MatchStart) matchStartFrame = frame;
+                        if (frame[0] == (byte)MessageType.Snapshot) seatZeroSnapshotFrame = frame;
                     };
                     clients[i].Connect("127.0.0.1", 7777, "P" + i, (ulong)(2000 + i));
                 }
@@ -86,9 +90,25 @@ namespace BluffHouse.Tests.PlayMode
                 Assert.AreEqual(1, start.MatchId);
                 Assert.AreEqual(4, start.PlayerCount);
                 Assert.AreEqual(4, start.HumanPlayerCount);
-                Assert.IsNull(typeof(MatchStartMsg).GetProperty("Seed"));
-                UnityEngine.Debug.Log("[M1] MatchStart 座位 0 实收: " + BitConverter.ToString(receivedFrame));
-                UnityEngine.Debug.Log("[M1] 座位 0 手牌复算失败: MatchStart 缺少洗牌种子。");
+
+                Assert.IsNotNull(seatZeroSnapshotFrame);
+                byte[] snapshotFrame = seatZeroSnapshotFrame!;
+                SnapshotMsg snapshot = (SnapshotMsg)MessageCodec.Decode(snapshotFrame, 0, snapshotFrame.Length);
+                Assert.AreEqual(5, snapshot.MyCards.Length);
+                CollectionAssert.AreEqual(clients[0].State.MyHandIds, snapshot.MyCards);
+
+                HashSet<int> candidates = new HashSet<int> { (int)start.Type, start.MatchId, start.PlayerCount, start.HumanPlayerCount };
+                const int headerLength = 3;
+                for (int offset = headerLength; offset <= receivedFrame.Length - sizeof(int); offset++)
+                    candidates.Add(BinaryPrimitives.ReadInt32LittleEndian(receivedFrame.AsSpan(offset, sizeof(int))));
+
+                foreach (int candidate in candidates)
+                {
+                    Deck deck = new Deck(new DeterministicRng(candidate));
+                    int[] hand = new int[snapshot.MyCards.Length];
+                    for (int index = 0; index < hand.Length; index++) hand[index] = deck.Draw().Id;
+                    CollectionAssert.AreNotEquivalent(snapshot.MyCards, hand, $"候选值 {candidate} 生成了与座位 0 快照相同的手牌。");
+                }
             }
             finally
             {

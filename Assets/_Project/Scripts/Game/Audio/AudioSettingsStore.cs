@@ -52,8 +52,11 @@ namespace BluffHouse.Game.Audio
         /// <summary>重置写盘次数统计（仅供测试使用）。</summary>
         public static void ResetSaveCallCountForTest() => SaveCallCount = 0;
 
+        /// <summary>供 PlayMode 测试临时替换默认设置文件路径。</summary>
+        public static string? SettingsPathOverrideForTests { get; set; }
+
         /// <summary>获取默认 settings.json 绝对路径。</summary>
-        public static string DefaultPath => Path.Combine(Application.persistentDataPath, FileName);
+        public static string DefaultPath => SettingsPathOverrideForTests ?? Path.Combine(Application.persistentDataPath, FileName);
 
         /// <summary>从指定路径读取用户设置（缺失或损坏时回退默认值）。</summary>
         public static AudioSettingsData Load(string? pathOverride = null)

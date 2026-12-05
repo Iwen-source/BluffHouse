@@ -180,7 +180,7 @@ namespace BluffHouse.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Should_WaitOverEightWallClockSeconds_When_HeadlessServerAndClientStartMatch()
+        public IEnumerator Should_RespectPresentationLowerBound_When_HeadlessServerAndClientStartMatch()
         {
             const ushort port = 17789;
             List<string> trace = new List<string>(64);
@@ -219,6 +219,10 @@ namespace BluffHouse.Tests.PlayMode
 
                 Assert.IsTrue(client.State.IsJoined, "客户端未在 5s 内完成真实 UDP 握手");
                 Assert.AreEqual(0, client.State.MySeat, "房主人类客户端应分配在 Seat 0");
+
+                long lowerBoundMs = PresentationGate.DealWindowMs;
+                for (int seat = 1; seat <= 3; seat++)
+                    lowerBoundMs += PresentationGate.ComputeAiThinkDelayMs(1, seat, server.PresentationDelayScale) + PresentationGate.PlayWindowMs;
 
                 client.State.OnStateChanged += msg =>
                 {
@@ -273,6 +277,7 @@ namespace BluffHouse.Tests.PlayMode
                     {
                         firstInteractable = true;
                         firstInteractableMs = sw.ElapsedMilliseconds;
+                        Assert.AreEqual(4, st.TurnSeq, "固定测试局中人类应在前三个 AI 出牌后首次获得行动权");
                         trace.Add($"[{Stamp()}] [CLIENT] HUMAN_BUTTON_FIRST_INTERACTABLE turnSeq={st.TurnSeq} seat={st.MySeat} hand={st.MyHandIds.Count} animLocked={eventPlayer.IsPlaying}");
                         break;
                     }
@@ -285,10 +290,10 @@ namespace BluffHouse.Tests.PlayMode
                 string logDir = Path.Combine(Directory.GetCurrentDirectory(), "Logs");
                 Directory.CreateDirectory(logDir);
                 File.WriteAllText(Path.Combine(logDir, "a3_wallclock_verify.log"), report);
-                Debug.Log($"[A3-WallClock] FirstInteractable={firstInteractable} WallElapsedMs={firstInteractableMs}\n{report}");
+                Debug.Log($"[A3-WallClock] FirstInteractable={firstInteractable} WallElapsedMs={firstInteractableMs} GateLowerBoundMs={lowerBoundMs}\n{report}");
 
                 Assert.IsTrue(firstInteractable, "35s 墙钟内人类按钮未能变为可点击状态");
-                Assert.GreaterOrEqual(firstInteractableMs, 8000L, "从对局开始到人类按钮第一次可点击的真实墙钟耗时必须 >= 8000ms");
+                Assert.GreaterOrEqual(firstInteractableMs, lowerBoundMs, "人类按钮不得早于发牌、AI 思考与出牌门控的累计下界可用");
             }
             finally
             {

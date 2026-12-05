@@ -19,6 +19,10 @@ namespace BluffHouse.Tests.PlayMode
         [UnityTest]
         public IEnumerator TableScene_PlaysFullPresentationSequence_WithoutErrors()
         {
+            StringAssert.StartsWith(Path.Combine(Directory.GetCurrentDirectory(), "Temp"), AudioSettingsStore.DefaultPath);
+            Assert.AreEqual(120, AudioSettingsStore.Load().targetFrameRate);
+            Assert.AreEqual(120, Application.targetFrameRate);
+
             AsyncOperation? loadOp = SceneManager.LoadSceneAsync("Table", LoadSceneMode.Single);
             Assert.IsNotNull(loadOp, "Table.unity 未注册至 EditorBuildSettings");
             while (!loadOp!.isDone) yield return null;
