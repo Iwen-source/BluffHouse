@@ -16,6 +16,7 @@ namespace BluffHouse.Net.Server
     {
         /// <summary>断线保留重连宽限期（60 秒）。</summary>
         public const long ReconnectGraceMs = 60000L;
+        private const long ReconnectRejectionDrainMs = 1000L;
 
         private readonly INetworkSession _session;
         private readonly DeterministicRng _rng;
@@ -26,6 +27,7 @@ namespace BluffHouse.Net.Server
         private readonly Dictionary<int, AiPlayer> _autoAis = new Dictionary<int, AiPlayer>();
         private readonly List<int> _matchSeatToLobbySeat = new List<int>(4);
         private readonly Dictionary<int, int> _lobbySeatToMatchSeat = new Dictionary<int, int>();
+        private readonly List<(int ConnectionId, long CloseAtMs)> _rejectedReconnects = new List<(int, long)>();
 
         private MatchStateMachine? _machine;
         private EventLog? _matchEventLog;
@@ -100,6 +102,14 @@ namespace BluffHouse.Net.Server
         {
             _nowMs = nowMs;
             _session.Poll(nowMs);
+            for (int i = _rejectedReconnects.Count - 1; i >= 0; i--)
+            {
+                (int connectionId, long closeAtMs) = _rejectedReconnects[i];
+                if (nowMs < closeAtMs) continue;
+                _rejectedReconnects.RemoveAt(i);
+                _session.DisconnectClient(connectionId);
+            }
+
             if (_machine != null && _machine.Phase == MatchPhase.AwaitingPlay)
             {
                 AdvancePacingOnPoll(nowMs);
@@ -123,6 +133,7 @@ namespace BluffHouse.Net.Server
 
         private void HandleClientDisconnected(int connectionId)
         {
+            _rejectedReconnects.RemoveAll(attempt => attempt.ConnectionId == connectionId);
             SeatRegistration? reg = _registry.HandleDisconnect(connectionId, IsMatchRunning, _nowMs);
             if (reg == null) return;
 
@@ -141,6 +152,7 @@ namespace BluffHouse.Net.Server
 
         private void HandleServerReceived(int connectionId, byte[] frame)
         {
+            if (_rejectedReconnects.Exists(attempt => attempt.ConnectionId == connectionId)) return;
             INetMessage msg;
             try
             {
@@ -195,10 +207,14 @@ namespace BluffHouse.Net.Server
 
         private void HandleReconnect(int connectionId, ReconnectMsg msg)
         {
-            if (!_registry.TryReconnect(connectionId, msg.Token, out SeatRegistration? reg) || reg == null)
+            bool hasRoom = _registry.HostSeat >= 0;
+            if (!_registry.TryReconnect(connectionId, msg.Token, _nowMs, ReconnectGraceMs,
+                    out SeatRegistration? reg, out bool expired) || reg == null)
             {
-                _dispatcher.SendTo(connectionId, new HelloAckMsg(false, 0, string.Empty, "invalid_token"));
-                _session.DisconnectClient(connectionId);
+                string reason = expired ? "reconnect_token_expired" : hasRoom ? "invalid_token" : "room_not_found";
+                _dispatcher.SendTo(connectionId, new HelloAckMsg(false, 0, string.Empty, reason));
+                // 给传输层留出发送拒绝应答的时间，期间丢弃此连接后续请求。
+                _rejectedReconnects.Add((connectionId, _nowMs + ReconnectRejectionDrainMs));
                 return;
             }
 

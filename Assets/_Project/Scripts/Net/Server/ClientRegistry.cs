@@ -116,10 +116,12 @@ namespace BluffHouse.Net.Server
             return true;
         }
 
-        /// <summary>凭重连令牌恢复掉线座位的连接绑定。</summary>
-        public bool TryReconnect(int newConnectionId, string token, out SeatRegistration? registration)
+        /// <summary>凭令牌在宽限期内恢复连接，首次发现超期时作废令牌。</summary>
+        public bool TryReconnect(int newConnectionId, string token, long nowMs, long graceMs,
+            out SeatRegistration? registration, out bool expired)
         {
             registration = null;
+            expired = false;
             if (string.IsNullOrEmpty(token) || !_tokenToSeat.TryGetValue(token, out int seat))
             {
                 return false;
@@ -127,6 +129,13 @@ namespace BluffHouse.Net.Server
 
             SeatRegistration? reg = _seats[seat];
             if (reg == null || reg.IsBot) return false;
+
+            if (reg.DisconnectedAtMs >= 0L && nowMs - reg.DisconnectedAtMs > graceMs)
+            {
+                _tokenToSeat.Remove(token);
+                expired = true;
+                return false;
+            }
 
             if (reg.ConnectionId >= 0) _connToSeat.Remove(reg.ConnectionId);
             reg.ConnectionId = newConnectionId;
