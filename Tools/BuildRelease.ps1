@@ -23,6 +23,46 @@ if (-not $SkipUnityBuild) {
         throw "Unity Editor not found at: $UnityPath"
     }
 
+    # 构建前读取当前 HEAD 短哈希写入 BuildInfo.cs，确保 UI 版本号戳与出包提交一致
+    $gitExe = if (Test-Path "C:\Program Files\Git\cmd\git.exe") { "C:\Program Files\Git\cmd\git.exe" } else { "git" }
+    $commitHash = (& $gitExe -C $ProjectPath rev-parse --short HEAD).Trim()
+    if ([string]::IsNullOrWhiteSpace($commitHash)) { $commitHash = "unknown" }
+    $buildInfoPath = Join-Path $ProjectPath "Assets\_Project\Scripts\Game\Bootstrap\BuildInfo.cs"
+    $buildInfoContent = @"
+#nullable enable
+
+using System;
+using System.Diagnostics;
+using System.Globalization;
+
+namespace BluffHouse.Game.Bootstrap
+{
+    /// <summary>构建元信息（CommitShortHash 由 Tools/BuildRelease.ps1 在构建前写入）与当前进程启动时刻。</summary>
+    public static class BuildInfo
+    {
+        /// <summary>出包时刻的 Git 短哈希（由 Tools/BuildRelease.ps1 自动生成）。</summary>
+        public const string CommitShortHash = "$commitHash";
+
+        /// <summary>当前进程启动时刻（精确到秒，运行时动态读取，用于区分独立进程截图）。</summary>
+        public static readonly string ProcessStartTimeText = ResolveProcessStartTime();
+
+        private static string ResolveProcessStartTime()
+        {
+            try
+            {
+                return Process.GetCurrentProcess().StartTime.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+            }
+            catch
+            {
+                return DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+            }
+        }
+    }
+}
+"@
+    Set-Content -Path $buildInfoPath -Value $buildInfoContent -Encoding UTF8
+    Write-Host "[BuildRelease] Generated BuildInfo.CommitShortHash=$commitHash"
+
     if (Test-Path $logFile) { Remove-Item -Force $logFile }
 
     Write-Host "[BuildRelease] Starting Windows64 IL2CPP Release build (BuildOptions.None, version=$Version)..."

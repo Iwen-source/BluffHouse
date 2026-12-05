@@ -10,6 +10,7 @@
 | **ART-04** | 桌面发色与对手逆光剪影 | 桌面绿色仍偏荧光，与目标深绿绒布质感有差距；对手席位在逆光角度下呈纯黑剪影（见 `docs/evidence/a4/` 验收截图） | `docs/evidence/a4/`、`Table.unity` 灯光与桌布材质 | 待排期 |
 | **POST-01** | 大厅房主踢人入口与 AI 难度切换 | C5 范围裁剪移出：大厅 UI 房主踢人按钮与 AI 难度选择（Random / Greedy / Bayesian），解锁条件：核心玩法验收通过后 | `LobbyScreen.cs`、`MatchServer.cs`、`Core/Ai/` | 延后（核心玩法验收后） |
 | **PATCH-01** | FishNet 4.7.4 第三方源码消警告补丁 | C6 为消除 Unity 6000.0 LTS 下的第三方 `CS0618` / `CS0162` / `CS0414` 警告，修改了 FishNet 8 个 `.cs` 源码文件与 2 个 `.asmdef` 排除约束；升级 FishNet 时须核对并按需重新应用 | `Assets/ThirdParty/FishNet/**`（详见下方台账） | 升级时复核 |
+| **PATCH-02** | 试玩版临时验收探针（正式发布前必须删除） | 为在非交互桌面环境下驱动 Release 包跨进程验收，`ReleaseVerifyRunner` 未加 `#if DEVELOPMENT_BUILD` 守卫（仅命令行 `-c6-verify=` / `-d1-verify=` 激活，正常启动零介入）；正式发布前必须删除或加编译守卫 | `Assets/_Project/Scripts/UI/Screens/ReleaseVerifyRunner.cs`、`ReleaseVerifyRunner.D1.cs` | 正式发布前删除 |
 
 ## 第三方源码补丁台账（PATCH-01）
 
@@ -41,3 +42,11 @@
    git apply --check fishnet_patch01.patch && git apply fishnet_patch01.patch
    ```
    若因上游行号变化冲突，按上表 8 个 `.cs` 与 2 个 `.asmdef` 逐项手动复核应用即可。
+
+## 试玩版临时验收探针台账（PATCH-02）
+
+- **定位**：试玩版临时验收探针，**正式发布前必须删除**（或整段包入 `#if UNITY_EDITOR || DEVELOPMENT_BUILD`）。
+- **激活方式**：仅当启动命令行显式传入 `-c6-verify=<dir>` 或 `-d1-verify=<mode>|<dir>` 时由 `[RuntimeInitializeOnLoadMethod]` 挂载；正常双击启动不传该参数时零实例创建、零 UI 介入。
+- **涉及文件清单**：
+  1. `Assets/_Project/Scripts/UI/Screens/ReleaseVerifyRunner.cs`
+  2. `Assets/_Project/Scripts/UI/Screens/ReleaseVerifyRunner.D1.cs`

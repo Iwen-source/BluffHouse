@@ -80,6 +80,9 @@ namespace BluffHouse.UI.Screens
             var closeBtn = GreyboxUiFactory.CreateButton(card, "CloseBtn", string.Empty, new Vector2(120f, -222f), new Vector2(216f, 44f), new Color(0.24f, 0.44f, 0.30f, 1f), Hide);
             _closeBtnLabel = closeBtn.GetComponentInChildren<TextMeshProUGUI>();
 
+            TextMeshProUGUI procStamp = GreyboxUiFactory.CreateLabel(card, "ProcessStamp", string.Format("v{0} ({1}) | Start {2}", Application.version, BuildInfo.CommitShortHash, BuildInfo.ProcessStartTimeText), 11f, TextAlignmentOptions.BottomRight, new Vector2(138f, -268f), new Vector2(308f, 20f));
+            procStamp.color = new Color(0.55f, 0.52f, 0.50f, 0.78f);
+
             Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshTexts();
             gameObject.SetActive(false);

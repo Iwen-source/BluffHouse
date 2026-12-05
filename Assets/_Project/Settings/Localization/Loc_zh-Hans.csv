@@ -67,10 +67,10 @@ ui.settings.language,界面语言
 ui.settings.lang_zh,简体中文
 ui.settings.lang_en,English
 ui.settings.fps_cap,帧率上限
-ui.settings.voice_mode,语音模式
+ui.settings.voice_mode,语音模式（暂未接通）
 ui.settings.voice_ptt,按键说话（V，推荐防回声）
 ui.settings.voice_free,自由麦（带降噪门限）
-ui.settings.voice_hint,提示：建议佩戴耳机并使用按键说话（V）以避免扬声器回声。
+ui.settings.voice_hint,提示：当前试玩版语音传输暂未接通，正式版开放。
 ui.settings.open_logs,打开日志目录
 ui.settings.close,保存并关闭
 ui.mod.title,玩家操作：{0}
