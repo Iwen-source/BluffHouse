@@ -60,6 +60,8 @@ namespace BluffHouse.Game.Presentation
 
         /// <summary>当前排队待播的步骤数。</summary>
         public int PendingCount => _queue.Count;
+        /// <summary>演出步骤实际开始时发出的通知。</summary>
+        public event Action<PresentationStepKind>? OnStepStarted;
 
         /// <summary>当前中弹局部速度曲线采样值（仅作用于局部演出，绝不修改全局时钟）。</summary>
         public float CurrentLocalSpeed => _currentLocalSpeed;
@@ -246,6 +248,7 @@ namespace BluffHouse.Game.Presentation
             {
                 QueuedStep step = _queue.First.Value;
                 _queue.RemoveFirst();
+                OnStepStarted?.Invoke(step.Kind);
                 yield return StartCoroutine(step.PlayRoutine());
             }
 

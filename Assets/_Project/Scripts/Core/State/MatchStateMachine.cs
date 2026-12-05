@@ -29,7 +29,6 @@ namespace BluffHouse.Core
         private int _lastCommittedSeat = -1;
         private CommandKind _lastCommittedKind = CommandKind.None;
         private int[]? _lastCommittedCardIds;
-        private CommandResult _lastCommittedResult;
 
         /// <summary>使用显式种子初始化可重放的确定性对局。</summary>
         public MatchStateMachine(MatchConfig config, string[] names, int seed, IEventSink sink)
@@ -194,7 +193,7 @@ namespace BluffHouse.Core
             }
 
             CommandResult result = CommandResult.Success(batch);
-            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Play, cmd.CardIds, result);
+            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Play, cmd.CardIds);
             return result;
         }
 
@@ -245,7 +244,7 @@ namespace BluffHouse.Core
             }
 
             CommandResult result = CommandResult.Success(batch);
-            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Challenge, null, result);
+            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Challenge, null);
             return result;
         }
 
@@ -267,7 +266,7 @@ namespace BluffHouse.Core
             ResetRound(cmd.Seat, batch);
 
             CommandResult result = CommandResult.Success(batch);
-            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Pass, null, result);
+            RecordCommitted(cmd.TurnSeq, cmd.Seat, CommandKind.Pass, null);
             return result;
         }
 
@@ -345,7 +344,7 @@ namespace BluffHouse.Core
                 kind == _lastCommittedKind &&
                 AreSameIds(_lastCommittedCardIds, cardIds))
             {
-                result = _lastCommittedResult;
+                result = CommandResult.AcceptedWithoutReplay();
                 return true;
             }
 
@@ -353,13 +352,12 @@ namespace BluffHouse.Core
             return false;
         }
 
-        private void RecordCommitted(int turnSeq, int seat, CommandKind kind, int[]? cardIds, CommandResult result)
+        private void RecordCommitted(int turnSeq, int seat, CommandKind kind, int[]? cardIds)
         {
             _lastCommittedTurnSeq = turnSeq;
             _lastCommittedSeat = seat;
             _lastCommittedKind = kind;
             _lastCommittedCardIds = cardIds != null ? (int[])cardIds.Clone() : null;
-            _lastCommittedResult = result;
         }
 
         private static bool AreSameIds(int[]? left, int[]? right)

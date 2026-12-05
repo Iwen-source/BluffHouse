@@ -72,6 +72,9 @@ namespace BluffHouse.Net.Protocol
         Pong = 113,
 
         /// <summary>S2C 断线重连与状态兜底快照（含公开信息与本人私有手牌）。</summary>
-        Snapshot = 114
+        Snapshot = 114,
+
+        /// <summary>S2C 已接受命令的重传确认单播。</summary>
+        CommandAck = 115
     }
 }

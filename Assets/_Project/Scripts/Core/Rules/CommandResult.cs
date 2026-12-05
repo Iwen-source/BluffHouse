@@ -37,6 +37,9 @@ namespace BluffHouse.Core
             return new CommandResult(true, ErrorCode.None, events);
         }
 
+        /// <summary>确认已提交过的命令，返回成功且不重放领域事件。</summary>
+        public static CommandResult AcceptedWithoutReplay() => new CommandResult(true, ErrorCode.None, EmptyEvents);
+
         /// <summary>构造失败结果。</summary>
         /// <param name="code">错误码。</param>
         public static CommandResult Failure(ErrorCode code)

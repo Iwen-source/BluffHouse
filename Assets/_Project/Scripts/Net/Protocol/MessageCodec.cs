@@ -134,6 +134,8 @@ namespace BluffHouse.Net.Protocol
                     w.Write(m.WinnerSeat); break;
                 case ErrorMsg m:
                     w.Write(m.TurnSeq); w.Write(m.Code); WriteStr(w, m.Message, 128); break;
+                case CommandAckMsg m:
+                    w.Write(m.TurnSeq); break;
                 case PongMsg m:
                     w.Write(m.ClientTimeMs); w.Write(m.ServerTimeMs); break;
                 case SnapshotMsg m:
@@ -207,6 +209,9 @@ namespace BluffHouse.Net.Protocol
                     return new MatchEndedMsg(r.ReadByte());
                 case MessageType.Error:
                     return new ErrorMsg(r.ReadInt32(), r.ReadByte(), ReadStr(r, 128));
+                case MessageType.CommandAck:
+                    if (r.BaseStream.Length != sizeof(int)) throw new ProtocolFrameException("CommandAck 消息体长度不符合当前协议。");
+                    return new CommandAckMsg(r.ReadInt32());
                 case MessageType.Pong:
                     return new PongMsg(r.ReadInt64(), r.ReadInt64());
                 case MessageType.Snapshot:

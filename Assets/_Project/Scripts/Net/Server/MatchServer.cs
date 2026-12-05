@@ -330,21 +330,29 @@ namespace BluffHouse.Net.Server
         {
             if (!TryResolveSenderMatchSeat(connectionId, msg.Seat, msg.TurnSeq, out int matchSeat)) return;
             CommandResult res = _machine!.Submit(new PlayCardsCommand(msg.TurnSeq, matchSeat, msg.CardIds));
-            ProcessCommandResult(connectionId, msg.TurnSeq, res);
+            ReplyToSubmittedCommand(connectionId, msg.TurnSeq, res);
         }
 
         private void HandleChallenge(int connectionId, ChallengeMsg msg)
         {
             if (!TryResolveSenderMatchSeat(connectionId, msg.Seat, msg.TurnSeq, out int matchSeat)) return;
             CommandResult res = _machine!.Submit(new ChallengeCommand(msg.TurnSeq, matchSeat));
-            ProcessCommandResult(connectionId, msg.TurnSeq, res);
+            ReplyToSubmittedCommand(connectionId, msg.TurnSeq, res);
         }
 
         private void HandlePass(int connectionId, PassMsg msg)
         {
             if (!TryResolveSenderMatchSeat(connectionId, msg.Seat, msg.TurnSeq, out int matchSeat)) return;
             CommandResult res = _machine!.Submit(new PassCommand(msg.TurnSeq, matchSeat));
-            ProcessCommandResult(connectionId, msg.TurnSeq, res);
+            ReplyToSubmittedCommand(connectionId, msg.TurnSeq, res);
+        }
+
+        private void ReplyToSubmittedCommand(int connectionId, int turnSeq, CommandResult result)
+        {
+            if (result.Ok && result.Events.Count == 0)
+                _dispatcher.SendTo(connectionId, new CommandAckMsg(turnSeq));
+            else
+                ProcessCommandResult(connectionId, turnSeq, result);
         }
 
         private bool TryResolveSenderMatchSeat(int connectionId, byte claimedSeat, int turnSeq, out int matchSeat)

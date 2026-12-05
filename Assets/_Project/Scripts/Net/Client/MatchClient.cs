@@ -190,9 +190,12 @@ namespace BluffHouse.Net.Client
             if (msg is ErrorMsg || msg is MatchStartMsg || msg is RoundResetMsg)
             {
                 _lastSubmittedPlayTurnSeq = -1;
+                _lastPendingPlayedIds = null;
             }
 
-            if (msg is PlayAcceptedMsg pa && pa.Seat == _mirror.MySeat && _lastPendingPlayedIds != null)
+            if (_lastPendingPlayedIds != null &&
+                (msg is PlayAcceptedMsg pa && pa.Seat == _mirror.MySeat && pa.TurnSeq == _lastSubmittedPlayTurnSeq ||
+                 msg is CommandAckMsg ack && ack.TurnSeq == _lastSubmittedPlayTurnSeq))
             {
                 _mirror.RemoveLocalPlayedCards(_lastPendingPlayedIds);
                 _lastPendingPlayedIds = null;

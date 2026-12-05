@@ -219,6 +219,17 @@ namespace BluffHouse.Net.Protocol
         }
     }
 
+    /// <summary>S2C 115: 向原提交者确认已处理的回合命令，不触发表现。</summary>
+    public readonly struct CommandAckMsg : INetMessage
+    {
+        /// <summary>消息类型。</summary>
+        public MessageType Type => MessageType.CommandAck;
+        /// <summary>已确认的命令回合。</summary>
+        public int TurnSeq { get; }
+        /// <summary>初始化命令确认。</summary>
+        public CommandAckMsg(int turnSeq) => TurnSeq = turnSeq;
+    }
+
     /// <summary>S2C 113: 心跳回应。</summary>
     public readonly struct PongMsg : INetMessage
     {

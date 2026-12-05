@@ -22,7 +22,6 @@ namespace BluffHouse.Game.Table
         [SerializeField] private EventPlayer? _eventPlayer;
         [SerializeField] private SeatView[] _seatViews = Array.Empty<SeatView>();
 
-        private AppFlow? _flow;
         private ClientStateMirror? _boundMirror;
         private int _aliveBeforeWin = 4;
         private int _activeLocalSeat;
@@ -64,13 +63,15 @@ namespace BluffHouse.Game.Table
         }
 
         /// <summary>绑定当前运行的 AppFlow 与客户端镜像，开始按服务端消息驱动 3D 表现。</summary>
-        public void BindFlow(AppFlow? flow)
+        public void BindFlow(AppFlow? flow) => BindMirror(flow?.Client?.State);
+
+        /// <summary>绑定协议镜像并同步场景当前状态。</summary>
+        public void BindMirror(ClientStateMirror? mirror)
         {
             UnbindMirror();
-            _flow = flow;
-            if (_flow?.Client == null) return;
+            if (mirror == null) return;
 
-            _boundMirror = _flow.Client.State;
+            _boundMirror = mirror;
             _boundMirror.OnStateChanged += HandleMirrorMessage;
             SyncFromCurrentState(_boundMirror);
             AudioDirector.Active?.StartTableAmbience();
