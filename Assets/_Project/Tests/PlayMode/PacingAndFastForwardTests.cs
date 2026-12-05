@@ -22,7 +22,7 @@ namespace BluffHouse.Tests.PlayMode
     public sealed class PacingAndFastForwardTests
     {
         [Test]
-        public void Should_PaceMatchStartAndAiTurnsOverEightSeconds_When_DelayScaleIsOne()
+        public void Should_RespectPresentationLowerBound_When_LoopbackPacesMatchStartAndAiTurns()
         {
             LoopbackHub hub = new LoopbackHub();
             using MatchServer server = new MatchServer(new LoopbackSession(hub), seed: 202609, presentationDelayScale: 1.0f);
@@ -82,7 +82,9 @@ namespace BluffHouse.Tests.PlayMode
             long elapsedMs = humanTurnReceivedAt - matchStartMs;
             Debug.Log($"[A3-Verify-a] Start={matchStartMs}ms -> HumanTurn={humanTurnReceivedAt}ms | Elapsed={elapsedMs}ms | AiActs={aiActCountBeforeHuman}\n"
                       + string.Join("\n", logs));
-            Assert.GreaterOrEqual(elapsedMs, 8000L, "发牌 + 3 个 AI 回合与各演出窗口总耗时必须 >= 8s");
+            long lowerBoundMs = GetFirstHumanTurnLowerBoundMs(server.PresentationDelayScale);
+            // 下界为发牌 1000ms + 三个 AI 各自的（思考延迟 + 出牌 500ms）。
+            Assert.GreaterOrEqual(elapsedMs, lowerBoundMs, "轮到人类前必须经过发牌、AI 思考与出牌门控的累计下界");
 
             // 验收 b：DeadlineUnixMs 必须等于 gate 释放时刻 + 25000ms（严格晚于 gate 释放时刻）
             long gateReleaseMs = server.GateReleaseUnixMs;
@@ -220,9 +222,7 @@ namespace BluffHouse.Tests.PlayMode
                 Assert.IsTrue(client.State.IsJoined, "客户端未在 5s 内完成真实 UDP 握手");
                 Assert.AreEqual(0, client.State.MySeat, "房主人类客户端应分配在 Seat 0");
 
-                long lowerBoundMs = PresentationGate.DealWindowMs;
-                for (int seat = 1; seat <= 3; seat++)
-                    lowerBoundMs += PresentationGate.ComputeAiThinkDelayMs(1, seat, server.PresentationDelayScale) + PresentationGate.PlayWindowMs;
+                long lowerBoundMs = GetFirstHumanTurnLowerBoundMs(server.PresentationDelayScale);
 
                 client.State.OnStateChanged += msg =>
                 {
@@ -293,12 +293,24 @@ namespace BluffHouse.Tests.PlayMode
                 Debug.Log($"[A3-WallClock] FirstInteractable={firstInteractable} WallElapsedMs={firstInteractableMs} GateLowerBoundMs={lowerBoundMs}\n{report}");
 
                 Assert.IsTrue(firstInteractable, "35s 墙钟内人类按钮未能变为可点击状态");
+                // 下界为发牌 1000ms + 三个 AI 各自的（思考延迟 + 出牌 500ms）。
                 Assert.GreaterOrEqual(firstInteractableMs, lowerBoundMs, "人类按钮不得早于发牌、AI 思考与出牌门控的累计下界可用");
             }
             finally
             {
                 UnityEngine.Object.Destroy(epGo);
             }
+        }
+
+        private static long GetFirstHumanTurnLowerBoundMs(float delayScale)
+        {
+            long lowerBoundMs = PresentationGate.DealWindowMs;
+            for (int seat = 1; seat <= 3; seat++)
+            {
+                lowerBoundMs += PresentationGate.ComputeAiThinkDelayMs(1, seat, delayScale) + PresentationGate.PlayWindowMs;
+            }
+
+            return lowerBoundMs;
         }
 
         private static void Pump(MatchServer server, MatchClient client, ref long now, int steps, long deltaMs)
