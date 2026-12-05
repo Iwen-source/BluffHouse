@@ -1,5 +1,6 @@
 ﻿param(
     [string]$Version = "0.5.0",
+    [string]$ReleaseTag = "",
     [string]$UnityPath = "D:\Unity\Editors\6000.0.85f2\Editor\Unity.exe",
     [string]$ProjectPath = (Resolve-Path "$PSScriptRoot\..").Path,
     [switch]$SkipUnityBuild
@@ -23,9 +24,27 @@ if (-not $SkipUnityBuild) {
         throw "Unity Editor not found at: $UnityPath"
     }
 
-    # 构建前读取当前 HEAD 短哈希写入 BuildInfo.cs，确保 UI 版本号戳与出包提交一致
+    # 1. 堵死脏工作区出包：检查 Assets/、Tools/、docs/ 下是否存在未提交改动或未跟踪文件
     $gitExe = if (Test-Path "C:\Program Files\Git\cmd\git.exe") { "C:\Program Files\Git\cmd\git.exe" } else { "git" }
-    $commitHash = (& $gitExe -C $ProjectPath rev-parse --short HEAD).Trim()
+    $dirtyFiles = & $gitExe -C $ProjectPath status --porcelain -- Assets/ Tools/ docs/
+    if ($dirtyFiles) {
+        Write-Host "[BuildRelease] 检测到以下未提交改动或未跟踪文件：" -ForegroundColor Red
+        $dirtyFiles | ForEach-Object { Write-Host "  $_" -ForegroundColor Red }
+        throw "[BuildRelease] 存在未提交改动，请先提交后再出包。"
+    }
+
+    # 2. 解析构建标识（优先显式 ReleaseTag -> 当前 HEAD 精确 tag -> git rev-parse --short HEAD）并写入 BuildInfo.cs
+    $commitHash = ""
+    if (-not [string]::IsNullOrWhiteSpace($ReleaseTag)) {
+        $commitHash = $ReleaseTag.Trim()
+    } else {
+        $exactTag = (& $gitExe -C $ProjectPath describe --tags --exact-match HEAD 2>$null)
+        if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($exactTag)) {
+            $commitHash = $exactTag.Trim()
+        } else {
+            $commitHash = (& $gitExe -C $ProjectPath rev-parse --short HEAD).Trim()
+        }
+    }
     if ([string]::IsNullOrWhiteSpace($commitHash)) { $commitHash = "unknown" }
     $buildInfoPath = Join-Path $ProjectPath "Assets\_Project\Scripts\Game\Bootstrap\BuildInfo.cs"
     $buildInfoContent = @"

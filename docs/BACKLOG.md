@@ -11,6 +11,7 @@
 | **POST-01** | 大厅房主踢人入口与 AI 难度切换 | C5 范围裁剪移出：大厅 UI 房主踢人按钮与 AI 难度选择（Random / Greedy / Bayesian），解锁条件：核心玩法验收通过后 | `LobbyScreen.cs`、`MatchServer.cs`、`Core/Ai/` | 延后（核心玩法验收后） |
 | **PATCH-01** | FishNet 4.7.4 第三方源码消警告补丁 | C6 为消除 Unity 6000.0 LTS 下的第三方 `CS0618` / `CS0162` / `CS0414` 警告，修改了 FishNet 8 个 `.cs` 源码文件与 2 个 `.asmdef` 排除约束；升级 FishNet 时须核对并按需重新应用 | `Assets/ThirdParty/FishNet/**`（详见下方台账） | 升级时复核 |
 | **PATCH-02** | 试玩版临时验收探针（正式发布前必须删除） | 为在非交互桌面环境下驱动 Release 包跨进程验收，`ReleaseVerifyRunner` 未加 `#if DEVELOPMENT_BUILD` 守卫（仅命令行 `-c6-verify=` / `-d1-verify=` 激活，正常启动零介入）；正式发布前必须删除或加编译守卫 | `Assets/_Project/Scripts/UI/Screens/ReleaseVerifyRunner.cs`、`ReleaseVerifyRunner.D1.cs` | 正式发布前删除 |
+| **TEST-01** | PlayMode 测试未隔离本机 `persistentDataPath/settings.json` | 本机 `persistentDataPath/settings.json` 若存在 `targetFrameRate=60`，`GameBootstrap.Awake()` 会将帧率锁在 60 FPS，导致 `FishNetUdp_HostSoloVs3Ai_CompletesFullMatch` 与 `Should_WaitOverEightWallClockSeconds_When_HeadlessServerAndClientStartMatch` 2 条帧步进/墙钟用例失败。复现：在 `settings.json` 写入 `"targetFrameRate": 60` 后直接运行 PlayMode。建议：在测试基类 `SetUp` 中显式重置 `Application.targetFrameRate` 与测试专用持久化路径，彻底隔离本机存档 | `Assets/_Project/Tests/PlayMode/{FishNetUdpTests,PacingAndFastForwardTests}.cs`、`AudioSettingsStore.cs` | 待排期 |
 
 ## 第三方源码补丁台账（PATCH-01）
 
