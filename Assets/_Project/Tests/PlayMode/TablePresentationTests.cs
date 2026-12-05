@@ -63,7 +63,7 @@ namespace BluffHouse.Tests.PlayMode
             controller.SimulateMessageForTest(new DealPrivateMsg(0, new[] { 0, 13, 26, 39, 51 }), localSeat: 0);
             controller.SimulateMessageForTest(new PlayAcceptedMsg(1, 1, 2, 13), localSeat: 0);
             controller.SimulateMessageForTest(new ChallengeResolvedMsg(2, 1, new[] { 12, 25 }, true, 1), localSeat: 0);
-            controller.SimulateMessageForTest(new RouletteResultMsg(1, false, 3, 6), localSeat: 0);
+            controller.SimulateMessageForTest(new RouletteResultMsg(2, 1, false, 3, 6), localSeat: 0);
             controller.SimulateMessageForTest(new RoundResetMsg(12, 2, new byte[] { 5, 0, 5, 5 }), localSeat: 0);
             controller.SimulateMessageForTest(new MatchEndedMsg(0), localSeat: 0);
 

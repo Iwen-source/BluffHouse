@@ -98,7 +98,7 @@ namespace BluffHouse.Net.Protocol
                 case EmoteMsg m:
                     w.Write(m.EmoteId); break;
                 case ReconnectMsg m:
-                    WriteStr(w, m.Token, 64); w.Write(m.LastEventSeq); break;
+                    WriteStr(w, m.Token, 64); w.Write(m.ProtocolVersion); w.Write(m.LastEventSeq); break;
                 case KickPlayerMsg m:
                     w.Write(m.TargetSeat); break;
                 case HelloAckMsg m:
@@ -125,7 +125,7 @@ namespace BluffHouse.Net.Protocol
                     w.Write(m.Challenger); w.Write(m.Target); WriteIntArray(w, m.CardIds);
                     w.Write(m.Lie); w.Write(m.LoserSeat); break;
                 case RouletteResultMsg m:
-                    w.Write(m.Seat); w.Write(m.Survived); w.Write(m.ChamberIndex); w.Write(m.Chambers); break;
+                    w.Write(m.TurnSeq); w.Write(m.Seat); w.Write(m.Survived); w.Write(m.ChamberIndex); w.Write(m.Chambers); break;
                 case PlayerEliminatedMsg m:
                     w.Write(m.Seat); w.Write(m.Reason); break;
                 case RoundResetMsg m:
@@ -168,7 +168,7 @@ namespace BluffHouse.Net.Protocol
                 case MessageType.Emote:
                     return new EmoteMsg(r.ReadByte());
                 case MessageType.Reconnect:
-                    return new ReconnectMsg(ReadStr(r, 64), r.ReadInt32());
+                    return ReadReconnect(r);
                 case MessageType.KickPlayer:
                     return new KickPlayerMsg(r.ReadByte());
                 case MessageType.HelloAck:
@@ -200,7 +200,9 @@ namespace BluffHouse.Net.Protocol
                 case MessageType.ChallengeResolved:
                     return new ChallengeResolvedMsg(r.ReadByte(), r.ReadByte(), ReadIntArray(r), r.ReadBoolean(), r.ReadByte());
                 case MessageType.RouletteResult:
-                    return new RouletteResultMsg(r.ReadByte(), r.ReadBoolean(), r.ReadByte(), r.ReadByte());
+                    if (r.BaseStream.Length != sizeof(int) + 4 * sizeof(byte))
+                        throw new ProtocolFrameException("RouletteResult 消息体长度不符合当前协议。");
+                    return new RouletteResultMsg(r.ReadInt32(), r.ReadByte(), r.ReadBoolean(), r.ReadByte(), r.ReadByte());
                 case MessageType.PlayerEliminated:
                     return new PlayerEliminatedMsg(r.ReadByte(), r.ReadByte());
                 case MessageType.RoundReset:
@@ -221,6 +223,17 @@ namespace BluffHouse.Net.Protocol
                 default:
                     throw new ProtocolFrameException("未知消息类型: " + (byte)type);
             }
+        }
+
+        private static ReconnectMsg ReadReconnect(BinaryReader reader)
+        {
+            const int suffixSize = 2 * sizeof(int);
+            if (reader.BaseStream.Length < sizeof(ushort) + suffixSize)
+                throw new ProtocolFrameException("Reconnect 消息体长度不符合当前协议。");
+            string token = ReadStr(reader, 64);
+            if (reader.BaseStream.Length - reader.BaseStream.Position != suffixSize)
+                throw new ProtocolFrameException("Reconnect 消息体长度不符合当前协议。");
+            return new ReconnectMsg(token, reader.ReadInt32(), reader.ReadInt32());
         }
 
         private static void WriteIntArray(BinaryWriter w, int[] arr)

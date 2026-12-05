@@ -20,7 +20,7 @@ namespace BluffHouse.Tests.EditMode
             Assert.AreEqual("ready", SteamConfig.MemberKeyReady);
             Assert.AreEqual("seat", SteamConfig.MemberKeySeat);
             Assert.AreEqual("liars_deck", SteamConfig.ValueModeLiarsDeck);
-            Assert.AreEqual("2", SteamConfig.CurrentVersionString);
+            Assert.AreEqual("3", SteamConfig.CurrentVersionString);
             Assert.AreEqual(4, SteamConfig.MaxLobbyMembers);
 
             const ulong hostId = 76561198012345678UL;

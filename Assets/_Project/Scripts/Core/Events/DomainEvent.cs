@@ -123,6 +123,9 @@ namespace BluffHouse.Core
     /// <summary>俄罗斯轮盘结果事件。</summary>
     public sealed class RouletteResult : DomainEvent
     {
+        /// <summary>触发本次轮盘结算的回合序号。</summary>
+        public int TurnSeq { get; }
+
         /// <summary>扣动扳机的座位号。</summary>
         public int Seat { get; }
 
@@ -136,8 +139,9 @@ namespace BluffHouse.Core
         public int Chambers { get; }
 
         /// <summary>初始化轮盘结果事件。</summary>
-        public RouletteResult(int seat, bool survived, int chamberIndex, int chambers)
+        public RouletteResult(int turnSeq, int seat, bool survived, int chamberIndex, int chambers)
         {
+            TurnSeq = turnSeq;
             Seat = seat;
             Survived = survived;
             ChamberIndex = chamberIndex;

@@ -143,12 +143,12 @@ namespace BluffHouse.Game.Presentation
         }
 
         /// <summary>入队左轮轮盘结果演出（结果类，积压快进时必须保留）。</summary>
-        public void EnqueueRoulette(int loserSeat, bool survived, bool isLocalPlayer)
+        public void EnqueueRoulette(int loserSeat, bool survived, bool isLocalPlayer, Action? onCompleted = null)
         {
             EnqueueStep(new QueuedStep(
                 PresentationStepKind.RouletteOutcome,
                 isOutcome: true,
-                () => CoRouletteSequence(loserSeat, survived, isLocalPlayer),
+                () => CoRouletteSequence(loserSeat, survived, isLocalPlayer, onCompleted),
                 () => { if (!survived) MarkSeatEliminated(loserSeat); }));
         }
 
@@ -268,7 +268,7 @@ namespace BluffHouse.Game.Presentation
             }
         }
 
-        private IEnumerator CoRouletteSequence(int loserSeat, bool survived, bool isLocalPlayer)
+        private IEnumerator CoRouletteSequence(int loserSeat, bool survived, bool isLocalPlayer, Action? onCompleted)
         {
             Vector3 targetPos = ResolveSeatOrigin(loserSeat);
 
@@ -307,8 +307,8 @@ namespace BluffHouse.Game.Presentation
 
             _cameraRig?.PlayRouletteZoom(false, 0.35f * _durationScale);
             _audio?.SetRouletteDucking(false, 0.3f * _durationScale);
+            onCompleted?.Invoke();
         }
-
         private IEnumerator CoHitSlowMoImpact(bool isLocalPlayer)
         {
             float totalUnscaled = (HitFreezeLengthSeconds + HitSlowMoLengthSeconds + 0.48f) * _durationScale;

@@ -39,6 +39,7 @@ namespace BluffHouse.Net.Client
         private readonly byte[] _handCounts = new byte[4];
         private readonly byte[] _aliveFlags = { 1, 1, 1, 1 };
         private readonly SeatIdentity[] _seatIdentities = new SeatIdentity[4];
+        private readonly HashSet<(int TurnSeq, byte Seat)> _presentedRoulette = new HashSet<(int, byte)>();
         private int _lastAppliedPlayTurnSeq = -1;
         private int _deadlineTurnSeq = -1;
 
@@ -143,6 +144,7 @@ namespace BluffHouse.Net.Client
                     }
                     break;
                 case MatchStartMsg start:
+                    if (start.MatchId == MatchId) return;
                     MatchId = start.MatchId;
                     MatchSessionNonce++;
                     PlayerCount = start.PlayerCount;
@@ -157,6 +159,7 @@ namespace BluffHouse.Net.Client
                     LastError = null;
                     LastChallenge = null;
                     LastRoulette = null;
+                    _presentedRoulette.Clear();
                     for (int i = 0; i < 4; i++)
                     {
                         _aliveFlags[i] = i < start.PlayerCount ? (byte)1 : (byte)0;
@@ -212,7 +215,8 @@ namespace BluffHouse.Net.Client
                     LastChallenge = cr;
                     break;
                 case RouletteResultMsg rr:
-                    Phase = MatchPhase.Roulette;
+                    if (HasPresentedRoulette(rr)) return;
+                    if (Phase == MatchPhase.Resolving && TurnSeq == rr.TurnSeq) Phase = MatchPhase.Roulette;
                     LastRoulette = rr;
                     break;
                 case PlayerEliminatedMsg elim:
@@ -296,6 +300,12 @@ namespace BluffHouse.Net.Client
 
             OnStateChanged?.Invoke(message);
         }
+
+        /// <summary>同一局内是否已完整播放指定轮盘结果。</summary>
+        public bool HasPresentedRoulette(RouletteResultMsg roulette) => _presentedRoulette.Contains((roulette.TurnSeq, roulette.Seat));
+
+        /// <summary>演出完成后保存轮盘去重键，供重连请求确认。</summary>
+        public void MarkRoulettePresented(RouletteResultMsg roulette) => _presentedRoulette.Add((roulette.TurnSeq, roulette.Seat));
 
         /// <summary>在本地发起出牌受理后或重新进入大厅时辅助把已打出的牌从本地视图移除（等待服务端最终状态覆盖）。</summary>
         public void RemoveLocalPlayedCards(int[] cardIds)

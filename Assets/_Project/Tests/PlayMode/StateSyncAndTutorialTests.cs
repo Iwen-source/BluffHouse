@@ -217,7 +217,7 @@ namespace BluffHouse.Tests.PlayMode
                 string t2 = hud.CurrentBannerText;
                 Assert.AreNotEqual(t1, t2, "质疑事件必须立刻抢占上一条出牌横幅");
 
-                hud.HandleNetMessageForBanner(new RouletteResultMsg(0, true, 1, 6), 12f);
+                hud.HandleNetMessageForBanner(new RouletteResultMsg(1, 0, true, 1, 6), 12f);
                 string t3 = hud.CurrentBannerText;
                 Assert.AreNotEqual(t2, t3, "轮盘事件必须立刻抢占质疑横幅");
 
@@ -250,7 +250,7 @@ namespace BluffHouse.Tests.PlayMode
             try
             {
                 TableHud hud = CreateHud(canvasGo.transform, flow);
-                hud.HandleNetMessageForBanner(new RouletteResultMsg(0, false, 1, 6), 20f);
+                hud.HandleNetMessageForBanner(new RouletteResultMsg(1, 0, false, 1, 6), 20f);
                 Assert.IsNotEmpty(hud.CurrentBannerText);
 
                 hud.HandleNetMessageForBanner(new RoundResetMsg(2, 13, new byte[] { 0, 5, 5, 5 }), 20.5f);

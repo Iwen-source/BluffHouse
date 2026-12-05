@@ -152,12 +152,16 @@ namespace BluffHouse.Net.Protocol
         public MessageType Type => MessageType.Reconnect;
         /// <summary>服务端签发的重连令牌。</summary>
         public string Token { get; }
+        /// <summary>客户端协议版本。</summary>
+        public int ProtocolVersion { get; }
         /// <summary>客户端已收到的最后事件序号。</summary>
         public int LastEventSeq { get; }
         /// <summary>初始化重连消息。</summary>
-        public ReconnectMsg(string token, int lastEventSeq)
+        public ReconnectMsg(string token, int protocolVersion, int lastEventSeq)
         {
-            Token = token ?? string.Empty; LastEventSeq = lastEventSeq;
+            Token = token ?? string.Empty;
+            ProtocolVersion = protocolVersion;
+            LastEventSeq = lastEventSeq;
         }
     }
 

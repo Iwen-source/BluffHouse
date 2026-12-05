@@ -32,6 +32,7 @@ namespace BluffHouse.Net.Server
         private MatchStateMachine? _machine;
         private EventLog? _matchEventLog;
         private int _matchId;
+        private byte _matchHumanCount;
         private long _nowMs;
         private bool _disposed;
 
@@ -202,37 +203,6 @@ namespace BluffHouse.Net.Server
             BroadcastLobbyState();
         }
 
-        private void HandleReconnect(int connectionId, ReconnectMsg msg)
-        {
-            bool hasRoom = _registry.HostSeat >= 0;
-            if (!_registry.TryReconnect(connectionId, msg.Token, _nowMs, ReconnectGraceMs,
-                    out SeatRegistration? reg, out bool expired) || reg == null)
-            {
-                string reason = expired ? "reconnect_token_expired" : hasRoom ? "invalid_token" : "room_not_found";
-                RejectHandshake(connectionId, reason);
-                return;
-            }
-
-            if (_machine != null && _lobbySeatToMatchSeat.TryGetValue(reg.Seat, out int matchSeat))
-            {
-                _machine.SetPlayerConnection(matchSeat, true);
-                _dispatcher.SendTo(connectionId, new HelloAckMsg(true, (byte)matchSeat, reg.ReconnectToken, "reconnected"));
-                // 重连首帧必须具备所有座位真实昵称/AccountId/IsBot 以及完整 Snapshot（含 LastPlaySeat 与 DeadlineMs）
-                byte hostSeat = _registry.HostSeat >= 0 ? (byte)_registry.HostSeat : (byte)0;
-                _dispatcher.SendTo(connectionId, new LobbyStateMsg(_registry.BuildLobbySnapshot(), hostSeat, RoomCode));
-                _dispatcher.SendPrivateSnapshot(_machine, connectionId, matchSeat, _activeTurnDeadlineMs, SnapshotPhaseOverride);
-                if (_activeTurnDeadlineMs > 0L)
-                {
-                    _dispatcher.SendCurrentTurnStart(_machine, connectionId, _activeTurnDeadlineMs);
-                }
-            }
-            else
-            {
-                _dispatcher.SendTo(connectionId, new HelloAckMsg(true, (byte)reg.Seat, reg.ReconnectToken, "reconnected"));
-                BroadcastLobbyState();
-            }
-        }
-
         private void RejectHandshake(int connectionId, string reason)
         {
             _dispatcher.SendTo(connectionId, new HelloAckMsg(false, 0, string.Empty, reason));
@@ -308,14 +278,14 @@ namespace BluffHouse.Net.Server
                 _nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             }
 
-            byte humanCount = 0;
+            _matchHumanCount = 0;
             for (int i = 0; i < players.Count; i++)
             {
-                if (!players[i].IsBot) humanCount++;
+                if (!players[i].IsBot) _matchHumanCount++;
             }
 
             BroadcastLobbyState();
-            _dispatcher.Broadcast(new MatchStartMsg(_matchId, (byte)players.Count, humanCount));
+            _dispatcher.Broadcast(new MatchStartMsg(_matchId, (byte)players.Count, _matchHumanCount));
             ResetPacingForMatch(_nowMs, config.TurnSeconds);
             int beforeCount = _matchEventLog.Count;
             _machine.Tick(_nowMs);

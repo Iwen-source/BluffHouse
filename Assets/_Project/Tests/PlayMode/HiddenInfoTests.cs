@@ -85,6 +85,7 @@ namespace BluffHouse.Tests.PlayMode
                 Assert.AreEqual(4, dealCount, "4 人开局应恰好单播 4 次 DealPrivate。");
                 Assert.IsNotNull(matchStartFrame);
                 byte[] receivedFrame = matchStartFrame!;
+                Assert.AreEqual(3, BluffHouse.Net.Protocol.ProtocolVersion.Current);
                 CollectionAssert.AreEqual(new byte[] { 103, 6, 0, 1, 0, 0, 0, 4, 4 }, receivedFrame);
                 MatchStartMsg start = (MatchStartMsg)MessageCodec.Decode(receivedFrame, 0, receivedFrame.Length);
                 Assert.AreEqual(1, start.MatchId);

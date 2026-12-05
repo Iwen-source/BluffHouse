@@ -1,6 +1,7 @@
 #nullable enable
 
 using System;
+using System.Collections.Generic;
 using BluffHouse.Game.Audio;
 using BluffHouse.Game.Bootstrap;
 using BluffHouse.Game.Localization;
@@ -23,6 +24,7 @@ namespace BluffHouse.Game.Table
         [SerializeField] private SeatView[] _seatViews = Array.Empty<SeatView>();
 
         private ClientStateMirror? _boundMirror;
+        private readonly HashSet<(int TurnSeq, byte Seat)> _queuedRoulette = new HashSet<(int, byte)>();
         private int _aliveBeforeWin = 4;
         private int _activeLocalSeat;
 
@@ -78,6 +80,7 @@ namespace BluffHouse.Game.Table
             AchievementService.Instance.BeginMatch();
             TutorialService.Instance.TryStartForMatch();
             NullVoiceService.Active.SetTableActive(true);
+            if (mirror.LastRoulette is RouletteResultMsg roulette) QueueRoulette(roulette, _activeLocalSeat);
         }
 
         /// <summary>供 UI 获取指定席位角色本地化名称（无效座位兜底返回“未知玩家”，禁止暴露 -1 等内部索引）。</summary>
@@ -211,6 +214,7 @@ namespace BluffHouse.Game.Table
         {
             ApplyLocalSeatPerspective(mirror.MySeat >= 0 ? mirror.MySeat : 0);
             _eventPlayer?.ResetAll();
+            _queuedRoulette.Clear();
             _handView?.ClearTablePile();
             for (int i = 0; i < _seatViews.Length; i++)
             {
@@ -249,6 +253,7 @@ namespace BluffHouse.Game.Table
                     ModerationService.Instance.BeginNewMatchSession();
                     AchievementService.Instance.BeginMatch();
                     _eventPlayer.ResetAll();
+                    _queuedRoulette.Clear();
                     _handView?.ClearTablePile();
                     for (int i = 0; i < _seatViews.Length; i++)
                     {
@@ -281,23 +286,7 @@ namespace BluffHouse.Game.Table
                     _eventPlayer.EnqueueChallengeReveal(challenge.CardIds);
                     break;
                 case RouletteResultMsg roulette:
-                    if (roulette.Seat == localSeat)
-                    {
-                        AchievementService.Instance.RecordLocalRoulette(roulette.Survived);
-                    }
-
-                    if (!roulette.Survived && _boundMirror != null)
-                    {
-                        int alive = 0;
-                        for (int i = 0; i < _boundMirror.PlayerCount && i < 4; i++)
-                        {
-                            if (_boundMirror.AliveFlags[i] == 1) alive++;
-                        }
-
-                        _aliveBeforeWin = Math.Max(alive, 2);
-                    }
-
-                    _eventPlayer.EnqueueRoulette(roulette.Seat, roulette.Survived, roulette.Seat == localSeat);
+                    QueueRoulette(roulette, localSeat);
                     break;
                 case RoundResetMsg _:
                     _eventPlayer.EnqueueRoundReset();
@@ -316,6 +305,28 @@ namespace BluffHouse.Game.Table
                     _eventPlayer.OnSnapshotReceived(snap.MyCards, snap.AliveFlags);
                     break;
             }
+        }
+
+        private void QueueRoulette(RouletteResultMsg roulette, int localSeat)
+        {
+            ClientStateMirror? mirror = _boundMirror;
+            var key = (roulette.TurnSeq, roulette.Seat);
+            if (_eventPlayer == null || mirror?.HasPresentedRoulette(roulette) == true || !_queuedRoulette.Add(key)) return;
+
+            if (roulette.Seat == localSeat) AchievementService.Instance.RecordLocalRoulette(roulette.Survived);
+
+            if (!roulette.Survived && mirror != null)
+            {
+                int alive = 0;
+                for (int i = 0; i < mirror.PlayerCount && i < 4; i++)
+                {
+                    if (mirror.AliveFlags[i] == 1) alive++;
+                }
+                _aliveBeforeWin = Math.Max(alive, 2);
+            }
+
+            _eventPlayer.EnqueueRoulette(roulette.Seat, roulette.Survived, roulette.Seat == localSeat,
+                () => mirror?.MarkRoulettePresented(roulette));
         }
 
         private static int CountHumanPlayers(AppFlow flow)

@@ -23,6 +23,7 @@ namespace BluffHouse.Core
         internal RouletteResult? Latest => _history.Count > 0 ? _history[_history.Count - 1] : null;
 
         internal RouletteResult SpinAndApply(
+            int turnSeq,
             int loserSeat,
             IReadOnlyList<PlayerState> players,
             Deck? deck,
@@ -30,7 +31,7 @@ namespace BluffHouse.Core
         {
             int chamberIndex = _next(_config.Chambers);
             bool survived = chamberIndex >= _config.Bullets;
-            RouletteResult result = new RouletteResult(loserSeat, survived, chamberIndex, _config.Chambers);
+            RouletteResult result = new RouletteResult(turnSeq, loserSeat, survived, chamberIndex, _config.Chambers);
             _history.Add(result);
             emit(result);
 

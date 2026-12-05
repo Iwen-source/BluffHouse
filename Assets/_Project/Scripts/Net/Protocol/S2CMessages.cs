@@ -144,6 +144,8 @@ namespace BluffHouse.Net.Protocol
     {
         /// <summary>消息类型。</summary>
         public MessageType Type => MessageType.RouletteResult;
+        /// <summary>触发本次结算的回合序号。</summary>
+        public int TurnSeq { get; }
         /// <summary>扣扳机座位号。</summary>
         public byte Seat { get; }
         /// <summary>是否存活。</summary>
@@ -153,9 +155,9 @@ namespace BluffHouse.Net.Protocol
         /// <summary>弹膛总数。</summary>
         public byte Chambers { get; }
         /// <summary>初始化轮盘结果消息。</summary>
-        public RouletteResultMsg(byte seat, bool survived, byte chamberIndex, byte chambers)
+        public RouletteResultMsg(int turnSeq, byte seat, bool survived, byte chamberIndex, byte chambers)
         {
-            Seat = seat; Survived = survived; ChamberIndex = chamberIndex; Chambers = chambers;
+            TurnSeq = turnSeq; Seat = seat; Survived = survived; ChamberIndex = chamberIndex; Chambers = chambers;
         }
     }
 

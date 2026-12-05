@@ -50,7 +50,7 @@ namespace BluffHouse.Net.Server
                             cr.LieDetected, (byte)cr.LoserSeat));
                         break;
                     case RouletteResult rr:
-                        Broadcast(new RouletteResultMsg((byte)rr.Seat, rr.Survived, (byte)rr.ChamberIndex, (byte)rr.Chambers));
+                        Broadcast(CreateRouletteMessage(rr));
                         break;
                     case PlayerEliminated pe:
                         Broadcast(new PlayerEliminatedMsg((byte)pe.Seat, 0));
@@ -64,6 +64,9 @@ namespace BluffHouse.Net.Server
                 }
             }
         }
+
+        internal static RouletteResultMsg CreateRouletteMessage(RouletteResult result) =>
+            new RouletteResultMsg(result.TurnSeq, (byte)result.Seat, result.Survived, (byte)result.ChamberIndex, (byte)result.Chambers);
 
         internal void BroadcastPrivateSnapshots(
             MatchStateMachine machine,

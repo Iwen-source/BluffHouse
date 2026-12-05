@@ -230,7 +230,7 @@ namespace BluffHouse.Core
             Emit(new ChallengeResolved(cmd.Seat, targetSeat, revealed, lieDetected, loserSeat), batch);
 
             Phase = MatchPhase.Roulette;
-            _roulette.SpinAndApply(loserSeat, _players, _deck, e => Emit(e, batch));
+            _roulette.SpinAndApply(cmd.TurnSeq, loserSeat, _players, _deck, e => Emit(e, batch));
 
             if (_roundResolver.CountAlivePlayers(_players) <= 1)
             {

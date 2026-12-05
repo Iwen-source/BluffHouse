@@ -180,10 +180,12 @@ namespace BluffHouse.Tests.EditMode
             sm.Submit(new PlayCardsCommand(sm.CurrentTurn.TurnSeq, seatA, new[] { h[0].Id, h[1].Id }));
 
             Assert.AreEqual(0, sm.Players[seatA].Hand.Count);
-            CommandResult res = sm.Submit(new ChallengeCommand(sm.CurrentTurn.TurnSeq, sm.CurrentTurn.Seat));
+            int challengeTurnSeq = sm.CurrentTurn.TurnSeq;
+            CommandResult res = sm.Submit(new ChallengeCommand(challengeTurnSeq, sm.CurrentTurn.Seat));
             Assert.IsTrue(res.Ok);
             Assert.IsNotNull(Find<ChallengeResolved>(res.Events));
             Assert.IsNotNull(Find<RouletteResult>(res.Events));
+            Assert.AreEqual(challengeTurnSeq, Find<RouletteResult>(res.Events)!.TurnSeq);
             Assert.IsNotNull(Find<RoundReset>(res.Events));
         }
 

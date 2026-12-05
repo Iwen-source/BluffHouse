@@ -162,7 +162,7 @@ namespace BluffHouse.Net.Client
             {
                 _pendingReconnect = false;
                 string token = !string.IsNullOrEmpty(_pendingReconnectToken) ? _pendingReconnectToken : _mirror.ReconnectToken;
-                Send(new ReconnectMsg(token, _mirror.ReceivedEventSeq));
+                Send(new ReconnectMsg(token, Protocol.ProtocolVersion.Current, _mirror.ReceivedEventSeq));
             }
             else
             {
@@ -187,7 +187,7 @@ namespace BluffHouse.Net.Client
                 return;
             }
 
-            if (msg is ErrorMsg || msg is MatchStartMsg || msg is RoundResetMsg)
+            if (msg is ErrorMsg || msg is RoundResetMsg || msg is MatchStartMsg start && start.MatchId != _mirror.MatchId)
             {
                 _lastSubmittedPlayTurnSeq = -1;
                 _lastPendingPlayedIds = null;
