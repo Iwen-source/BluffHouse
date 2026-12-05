@@ -15,14 +15,14 @@ namespace BluffHouse.Net.Server
         /// <summary>出牌演出冷却（0.5s）。</summary>
         public const long PlayWindowMs = 500L;
 
-        /// <summary>质疑翻牌演出冷却（1.5s）。</summary>
-        public const long ChallengeRevealWindowMs = 1500L;
+        /// <summary>质疑翻牌演出冷却（1.55s）。</summary>
+        public const long ChallengeRevealWindowMs = 1550L;
 
-        /// <summary>轮盘转膛演出冷却（1.2s）。</summary>
-        public const long RouletteSpinWindowMs = 1200L;
+        /// <summary>轮盘转膛演出冷却（1.39s）。</summary>
+        public const long RouletteSpinWindowMs = 1390L;
 
-        /// <summary>轮盘开枪结算演出冷却（3.5s）。</summary>
-        public const long RouletteShotWindowMs = 3500L;
+        /// <summary>轮盘开枪结算演出冷却（1.85s）。</summary>
+        public const long RouletteShotWindowMs = 1850L;
 
         /// <summary>回合重开演出冷却（1.0s）。</summary>
         public const long RoundResetWindowMs = 1000L;
