@@ -9,23 +9,23 @@ namespace BluffHouse.Core
     internal sealed class RoundResolver
     {
         private readonly MatchConfig _config;
-        private readonly DeterministicRng _rng;
+        private readonly Func<int, int> _next;
 
-        internal RoundResolver(MatchConfig config, DeterministicRng rng)
+        internal RoundResolver(MatchConfig config, Func<int, int> next)
         {
             _config = config;
-            _rng = rng;
+            _next = next;
         }
 
         internal Rank DrawNextTargetRank(Rank? previousRank)
         {
             if (!previousRank.HasValue)
             {
-                return (Rank)(_rng.Next(13) + 1);
+                return (Rank)(_next(13) + 1);
             }
 
             int prevValue = (int)previousRank.Value;
-            int offset = _rng.Next(12) + 1;
+            int offset = _next(12) + 1;
             return (Rank)(((prevValue - 1 + offset) % 13) + 1);
         }
 

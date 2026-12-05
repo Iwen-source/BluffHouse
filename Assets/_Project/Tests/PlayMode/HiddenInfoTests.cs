@@ -29,6 +29,7 @@ namespace BluffHouse.Tests.PlayMode
 
             LoopbackSession[] sessions = new LoopbackSession[4];
             MatchClient[] clients = new MatchClient[4];
+            byte[]? matchStartFrame = null;
             long nowMs = 1000L;
 
             try
@@ -37,6 +38,10 @@ namespace BluffHouse.Tests.PlayMode
                 {
                     sessions[i] = new LoopbackSession(hub);
                     clients[i] = new MatchClient(sessions[i]);
+                    if (i == 0) sessions[i].OnClientReceived += frame =>
+                    {
+                        if (frame[0] == (byte)MessageType.MatchStart) matchStartFrame = frame;
+                    };
                     clients[i].Connect("127.0.0.1", 7777, "P" + i, (ulong)(2000 + i));
                 }
 
@@ -74,6 +79,16 @@ namespace BluffHouse.Tests.PlayMode
                 }
 
                 Assert.AreEqual(4, dealCount, "4 人开局应恰好单播 4 次 DealPrivate。");
+                Assert.IsNotNull(matchStartFrame);
+                byte[] receivedFrame = matchStartFrame!;
+                CollectionAssert.AreEqual(new byte[] { 103, 6, 0, 1, 0, 0, 0, 4, 4 }, receivedFrame);
+                MatchStartMsg start = (MatchStartMsg)MessageCodec.Decode(receivedFrame, 0, receivedFrame.Length);
+                Assert.AreEqual(1, start.MatchId);
+                Assert.AreEqual(4, start.PlayerCount);
+                Assert.AreEqual(4, start.HumanPlayerCount);
+                Assert.IsNull(typeof(MatchStartMsg).GetProperty("Seed"));
+                UnityEngine.Debug.Log("[M1] MatchStart 座位 0 实收: " + BitConverter.ToString(receivedFrame));
+                UnityEngine.Debug.Log("[M1] 座位 0 手牌复算失败: MatchStart 缺少洗牌种子。");
             }
             finally
             {
@@ -81,6 +96,14 @@ namespace BluffHouse.Tests.PlayMode
                 for (int i = 0; i < 4; i++) clients[i]?.Dispose();
                 server.Dispose();
             }
+        }
+
+        /// <summary>验证当前解码器拒绝旧版含种子的开局帧。</summary>
+        [Test]
+        public void Should_RejectLegacyPayload_When_DecodingMatchStart()
+        {
+            byte[] legacyFrame = { 103, 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 4, 4 };
+            Assert.Throws<ProtocolFrameException>(() => MessageCodec.Decode(legacyFrame, 0, legacyFrame.Length));
         }
 
         /// <summary>验证序列化后的 PlayAccepted 帧字节严格为 10 字节，不包含任何牌面或牌 Id 字段。</summary>

@@ -37,6 +37,25 @@ namespace BluffHouse.Tests.EditMode
             Assert.AreEqual(32, sm.DeckDrawCount);
         }
 
+        /// <summary>验证正式对局用安全随机源发牌，开始事件没有可供复算的种子。</summary>
+        [Test]
+        public void Should_DealDistinctCardsWithoutSeed_When_StartingLiveMatch()
+        {
+            EventLog log = new EventLog();
+            MatchStateMachine match = new MatchStateMachine(new MatchConfig(), FourNames, log);
+            match.Start();
+
+            HashSet<int> dealtIds = new HashSet<int>();
+            foreach (PlayerState player in match.Players)
+            {
+                Assert.AreEqual(5, player.Hand.Count);
+                foreach (Card card in player.Hand) Assert.IsTrue(dealtIds.Add(card.Id));
+            }
+
+            Assert.AreEqual(32, match.DeckDrawCount);
+            Assert.IsNull(((MatchStarted)log.Entries[0].Event).Seed);
+        }
+
         /// <summary>验证非当前行动座位出牌被拒绝且状态不变。</summary>
         [Test]
         public void PlayCards_Should_Reject_When_NotYourTurn()

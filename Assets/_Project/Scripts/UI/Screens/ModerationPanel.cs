@@ -31,7 +31,7 @@ namespace BluffHouse.UI.Screens
         private string? _targetDirectSessionId;
         private AccountIdSource _targetSource = AccountIdSource.Direct;
         private ulong _reporterId;
-        private int _matchSeed;
+        private int _matchId;
         private string _targetDisplayName = string.Empty;
         private string _targetNickname = string.Empty;
         private string _lastReportId = string.Empty;
@@ -104,7 +104,7 @@ namespace BluffHouse.UI.Screens
             string? directSessionId,
             AccountIdSource source,
             ulong reporterId,
-            int matchSeed)
+            int matchId)
         {
             _targetSeat = seat;
             _targetDisplayName = displayName;
@@ -115,7 +115,7 @@ namespace BluffHouse.UI.Screens
                 ? AccountIdSource.Steam
                 : AccountIdSource.Direct;
             _reporterId = reporterId;
-            _matchSeed = matchSeed;
+            _matchId = matchId;
             _lastReportId = string.Empty;
             if (_statusLabel != null)
             {
@@ -185,7 +185,7 @@ namespace BluffHouse.UI.Screens
                 _targetNickname,
                 _targetSource,
                 reason,
-                _matchSeed);
+                _matchId);
             if (_statusLabel != null) _statusLabel.text = GreyboxUiFactory.FormatOf("ui.mod.report_saved", _lastReportId);
             if (_copyIdBtn != null) _copyIdBtn.gameObject.SetActive(true);
         }

@@ -35,8 +35,14 @@ namespace BluffHouse.Game.Meta
         public string targetSource;
         /// <summary>举报原因代码。</summary>
         public string reason;
-        /// <summary>对局随机种子。</summary>
-        public int matchSeed;
+        [SerializeField] private int matchId;
+
+        /// <summary>举报关联的对局编号。</summary>
+        public int MatchId
+        {
+            get => matchId;
+            internal set => matchId = value;
+        }
     }
 
     [Serializable]
@@ -179,11 +185,11 @@ namespace BluffHouse.Game.Meta
             OnModerationChanged?.Invoke();
         }
 
-        /// <summary>提交一条 Steam 举报记录（兼容既有调用签名）。</summary>
-        public string SubmitReport(ulong reporterId, ulong targetId, string reason, int matchSeed)
+        /// <summary>按目标账号提交关联指定对局的举报记录。</summary>
+        public string SubmitReport(ulong reporterId, ulong targetId, string reason, int matchId)
         {
             AccountIdSource src = targetId != 0UL ? AccountIdSource.Steam : AccountIdSource.Direct;
-            return SubmitSeatReport(reporterId, targetId, null, string.Empty, src, reason, matchSeed);
+            return SubmitSeatReport(reporterId, targetId, null, string.Empty, src, reason, matchId);
         }
 
         /// <summary>提交一条可追溯举报记录追加写入 reports.jsonl（记录目标昵称、脱敏真实 ID 或直连会话临时 ID 及来源）。</summary>
@@ -194,7 +200,7 @@ namespace BluffHouse.Game.Meta
             string targetNickname,
             AccountIdSource source,
             string reason,
-            int matchSeed)
+            int matchId)
         {
             string reportId = string.Format(
                 CultureInfo.InvariantCulture,
@@ -216,7 +222,7 @@ namespace BluffHouse.Game.Meta
                 targetNickname = string.IsNullOrWhiteSpace(targetNickname) ? "unknown" : targetNickname.Trim(),
                 targetSource = isSteam ? "steam" : "direct",
                 reason = string.IsNullOrWhiteSpace(reason) ? "unspecified" : reason.Trim(),
-                matchSeed = matchSeed
+                MatchId = matchId
             };
 
             try

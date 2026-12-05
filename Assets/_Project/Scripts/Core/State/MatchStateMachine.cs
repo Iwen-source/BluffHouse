@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 
 namespace BluffHouse.Core
 {
@@ -11,7 +12,7 @@ namespace BluffHouse.Core
         private enum CommandKind { None = 0, Play = 1, Challenge = 2, Pass = 3 }
 
         private readonly MatchConfig _config;
-        private readonly DeterministicRng _rng;
+        private readonly Func<int, int> _next;
         private readonly IEventSink _sink;
         private readonly RouletteService _roulette;
         private readonly RoundResolver _roundResolver;
@@ -30,16 +31,25 @@ namespace BluffHouse.Core
         private int[]? _lastCommittedCardIds;
         private CommandResult _lastCommittedResult;
 
-        /// <summary>初始化吹牛牌局对局状态机。</summary>
+        /// <summary>使用显式种子初始化可重放的确定性对局。</summary>
         public MatchStateMachine(MatchConfig config, string[] names, int seed, IEventSink sink)
+            : this(config, names, seed, new DeterministicRng(seed).Next, sink)
+        { }
+
+        /// <summary>使用系统安全随机源初始化正式对局。</summary>
+        public MatchStateMachine(MatchConfig config, string[] names, IEventSink sink)
+            : this(config, names, null, RandomNumberGenerator.GetInt32, sink)
+        { }
+
+        private MatchStateMachine(MatchConfig config, string[] names, int? seed, Func<int, int> next, IEventSink sink)
         {
             RuleValidator.ValidateConstructorArgs(config, names, sink);
             _config = config;
             Seed = seed;
-            _rng = new DeterministicRng(seed);
+            _next = next;
             _sink = sink;
-            _roulette = new RouletteService(config, _rng);
-            _roundResolver = new RoundResolver(config, _rng);
+            _roulette = new RouletteService(config, _next);
+            _roundResolver = new RoundResolver(config, _next);
             _players = new List<PlayerState>(config.PlayerCount);
             _tableCards = new List<Card>(52);
             _lastPlayCards = new List<Card>(config.MaxCardsPerPlay);
@@ -55,8 +65,8 @@ namespace BluffHouse.Core
         /// <summary>当前所处的对局阶段。</summary>
         public MatchPhase Phase { get; private set; }
 
-        /// <summary>本局使用的随机种子。</summary>
-        public int Seed { get; }
+        /// <summary>仅确定性对局使用的本地种子，正式对局为空。</summary>
+        public int? Seed { get; }
 
         /// <summary>当前行动回合上下文。</summary>
         public TurnContext CurrentTurn { get; private set; }
@@ -112,7 +122,7 @@ namespace BluffHouse.Core
 
             List<DomainEvent> batch = new List<DomainEvent>(12);
             Phase = MatchPhase.Dealing;
-            _deck = new Deck(_rng);
+            _deck = new Deck(_next);
             Emit(new MatchStarted(Seed, _players.Count), batch);
 
             for (int i = 0; i < _players.Count; i++)
@@ -127,7 +137,7 @@ namespace BluffHouse.Core
             }
 
             Rank targetRank = _roundResolver.DrawNextTargetRank(null);
-            int startSeat = _rng.Next(_players.Count);
+            int startSeat = _next(_players.Count);
             _playsInRound = 0;
             _lastPlaySeat = -1;
             _lastPlayCards.Clear();

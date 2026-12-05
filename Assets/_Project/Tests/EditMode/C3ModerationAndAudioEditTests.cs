@@ -26,9 +26,9 @@ namespace BluffHouse.Tests.EditMode
                 Assert.IsTrue(File.Exists(mod.ModerationFilePath), "Steam 屏蔽必须写盘持久化");
 
                 string rptSteam = mod.SubmitSeatReport(
-                    reporterSteam, targetSteam, null, "GuestBob", AccountIdSource.Steam, "verbal_abuse", 202609);
+                    reporterSteam, targetSteam, null, "GuestBob", AccountIdSource.Steam, "verbal_abuse", 9);
                 string rptDirect = mod.SubmitSeatReport(
-                    0UL, 0UL, "direct-m1-n1-s1", "DirectGuest", AccountIdSource.Direct, "griefing", 202610);
+                    0UL, 0UL, "direct-m1-n1-s1", "DirectGuest", AccountIdSource.Direct, "griefing", 10);
 
                 string[] lines = File.ReadAllLines(mod.ReportsFilePath);
                 Assert.AreEqual(2, lines.Length, "应写入两条举报记录");
@@ -38,6 +38,10 @@ namespace BluffHouse.Tests.EditMode
                     && lines[1].Contains("\"targetMaskedId\":\"direct-m1-n1-s1\"") && lines[1].Contains("\"targetSource\":\"direct\""));
                 Assert.IsFalse(lines[0].Contains("90000"), "严禁出现 900000+seat 伪 ID");
                 Assert.IsFalse(lines[1].Contains("90000"), "严禁出现 900000+seat 伪 ID");
+                Assert.AreEqual(9, UnityEngine.JsonUtility.FromJson<ModerationReportRecord>(lines[0]).MatchId);
+                Assert.AreEqual(10, UnityEngine.JsonUtility.FromJson<ModerationReportRecord>(lines[1]).MatchId);
+                StringAssert.DoesNotContain("matchSeed", lines[0]);
+                StringAssert.DoesNotContain("matchSeed", lines[1]);
 
                 ModerationService reloaded = new ModerationService(tempDir);
                 Assert.IsTrue(reloaded.IsSeatBlocked(targetSteam, null));

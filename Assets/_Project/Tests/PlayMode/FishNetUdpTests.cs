@@ -21,6 +21,9 @@ namespace BluffHouse.Tests.PlayMode
         {
             const ushort port = 17777;
             using AppFlow flow = new AppFlow();
+#if UNITY_EDITOR
+            flow.ServerSeedForTests = 202612;
+#endif
             Assert.IsTrue(flow.HostRoom("HostPlayer", port, fillWithAi: true), "UDP Host 启动失败");
             Assert.AreEqual(AppScreenState.Lobby, flow.CurrentScreen);
 

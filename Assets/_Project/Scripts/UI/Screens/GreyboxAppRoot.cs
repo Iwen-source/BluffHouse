@@ -198,10 +198,7 @@ namespace BluffHouse.UI.Screens
             string? directSessionId = source == AccountIdSource.Direct ? state.BuildDirectSessionId(seat) : null;
             string targetNickname = hasIdentity && !string.IsNullOrWhiteSpace(identity.Name) ? identity.Name : displayName;
             ulong reporter = _bootstrap.Flow.IsPlatformLobbyMode ? _bootstrap.Flow.LocalAccountId : 0UL;
-            int seed = TableController.Active != null && TableController.Active.CurrentMatchSeed != 0
-                ? TableController.Active.CurrentMatchSeed
-                : state.MatchSeed;
-            _moderation.ShowForSeat(seat, displayName, targetNickname, targetAccountId, directSessionId, source, reporter, seed);
+            _moderation.ShowForSeat(seat, displayName, targetNickname, targetAccountId, directSessionId, source, reporter, state.MatchId);
         }
 
         private void HandleAchievementUnlocked(string apiName)

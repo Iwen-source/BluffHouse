@@ -49,21 +49,14 @@ namespace BluffHouse.Net.Protocol
         public MessageType Type => MessageType.MatchStart;
         /// <summary>对局编号。</summary>
         public int MatchId { get; }
-        /// <summary>本局随机种子。</summary>
-        public int Seed { get; }
         /// <summary>参战总人数。</summary>
         public byte PlayerCount { get; }
         /// <summary>权威真实人类玩家数（非 Bot 数量，供 FULL_HOUSE 成就判定）。</summary>
         public byte HumanPlayerCount { get; }
-        /// <summary>初始化对局开始消息（向后兼容 3 参构造）。</summary>
-        public MatchStartMsg(int matchId, int seed, byte playerCount)
-            : this(matchId, seed, playerCount, playerCount)
-        {
-        }
         /// <summary>初始化包含权威人类玩家数的对局开始消息。</summary>
-        public MatchStartMsg(int matchId, int seed, byte playerCount, byte humanPlayerCount)
+        public MatchStartMsg(int matchId, byte playerCount, byte humanPlayerCount)
         {
-            MatchId = matchId; Seed = seed; PlayerCount = playerCount; HumanPlayerCount = humanPlayerCount;
+            MatchId = matchId; PlayerCount = playerCount; HumanPlayerCount = humanPlayerCount;
         }
     }
 

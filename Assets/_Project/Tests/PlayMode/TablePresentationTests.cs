@@ -55,7 +55,7 @@ namespace BluffHouse.Tests.PlayMode
                 if (alpha > peakRedFlash) peakRedFlash = alpha;
             };
 
-            controller.SimulateMessageForTest(new MatchStartMsg(1, 12345, 4), localSeat: 0);
+            controller.SimulateMessageForTest(new MatchStartMsg(1, 4, 4), localSeat: 0);
             controller.SimulateMessageForTest(new DealPrivateMsg(0, new[] { 0, 13, 26, 39, 51 }), localSeat: 0);
             controller.SimulateMessageForTest(new PlayAcceptedMsg(1, 1, 2, 13), localSeat: 0);
             controller.SimulateMessageForTest(new ChallengeResolvedMsg(2, 1, new[] { 12, 25 }, true, 1), localSeat: 0);

@@ -24,15 +24,11 @@ namespace BluffHouse.Game.Table
 
         private AppFlow? _flow;
         private ClientStateMirror? _boundMirror;
-        private int _currentMatchSeed;
         private int _aliveBeforeWin = 4;
         private int _activeLocalSeat;
 
         /// <summary>当前本机视角绑定的逻辑座位号（0..3）。</summary>
         public int ActiveLocalSeat => _activeLocalSeat;
-
-        /// <summary>当前对局随机种子（供举报日志留痕）。</summary>
-        public int CurrentMatchSeed => _currentMatchSeed;
 
         /// <summary>当前激活的场景总控实例。</summary>
         public static TableController? Active { get; private set; }
@@ -248,7 +244,6 @@ namespace BluffHouse.Game.Table
                     if (ack.Ok) ApplyLocalSeatPerspective(ack.Seat);
                     break;
                 case MatchStartMsg start:
-                    _currentMatchSeed = start.Seed;
                     _aliveBeforeWin = start.PlayerCount;
                     ModerationService.Instance.BeginNewMatchSession();
                     AchievementService.Instance.BeginMatch();

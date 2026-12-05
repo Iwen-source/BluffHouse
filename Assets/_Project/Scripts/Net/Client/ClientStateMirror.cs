@@ -56,8 +56,6 @@ namespace BluffHouse.Net.Client
 
         /// <summary>当前对局编号。</summary>
         public int MatchId { get; private set; }
-        /// <summary>当前对局随机种子。</summary>
-        public int MatchSeed { get; private set; }
         /// <summary>本局直连会话隔离序号（每次 MatchStartMsg 递增，防止直连临时 ID 跨局复用）。</summary>
         public int MatchSessionNonce { get; private set; }
         /// <summary>本局人数。</summary>
@@ -140,7 +138,6 @@ namespace BluffHouse.Net.Client
                     break;
                 case MatchStartMsg start:
                     MatchId = start.MatchId;
-                    MatchSeed = start.Seed;
                     MatchSessionNonce++;
                     PlayerCount = start.PlayerCount;
                     HumanPlayerCount = start.HumanPlayerCount;

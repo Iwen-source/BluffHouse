@@ -145,6 +145,9 @@ namespace BluffHouse.Tests.PlayMode
                 privacyPanel.Hide();
 
                 // 进大厅（验收 g4 英文大厅 + h1 隐藏 InviteBtn 自动居中 + i 断开重进 Ready 重置）
+#if UNITY_EDITOR
+                boot.Flow.ServerSeedForTests = 202612;
+#endif
                 Assert.IsTrue(boot.Flow.HostRoom("HostAlice", 19882, fillWithAi: true));
                 yield return WaitUntil(() => boot.Flow.Client != null && boot.Flow.Client.State.LobbyPlayers.Count >= 4, 5f);
                 lobbyScreen.Refresh();
@@ -168,7 +171,7 @@ namespace BluffHouse.Tests.PlayMode
                 logs.Add("[C5-I] ReadyReset verified: afterLeave=False, afterReenterLobby=False");
 
                 // 验收 h2：举报弹窗隐藏 CopyIdBtn 时 CloseBtn 自动居中
-                modPanel.ShowForSeat(1, "访客老李（赌徒）", "访客老李", 0UL, "direct-m1-n1-s1", AccountIdSource.Direct, 0UL, 202612);
+                modPanel.ShowForSeat(1, "访客老李（赌徒）", "访客老李", 0UL, "direct-m1-n1-s1", AccountIdSource.Direct, 0UL, 1);
                 yield return null;
                 AudioLifecycleTests.RenderCanvasToPng(bootCam, canvas, Path.Combine(EvidenceDir, "h2_moderation_centered.png"), 1280, 720);
                 modPanel.Hide();

@@ -13,14 +13,14 @@ namespace BluffHouse.Core
     /// <summary>对局开始事件。</summary>
     public sealed class MatchStarted : DomainEvent
     {
-        /// <summary>本局使用的确定性随机种子。</summary>
-        public int Seed { get; }
+        /// <summary>仅确定性对局记录的随机种子，正式对局为空。</summary>
+        public int? Seed { get; }
 
         /// <summary>本局参与人数。</summary>
         public int PlayerCount { get; }
 
         /// <summary>初始化对局开始事件。</summary>
-        public MatchStarted(int seed, int playerCount)
+        public MatchStarted(int? seed, int playerCount)
         {
             Seed = seed;
             PlayerCount = playerCount;

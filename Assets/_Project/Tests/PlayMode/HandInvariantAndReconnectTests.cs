@@ -28,7 +28,7 @@ namespace BluffHouse.Tests.PlayMode
         [Test]
         public void Should_EncodeAndDecodeMatchStartHumanPlayerCount_When_Roundtripped()
         {
-            MatchStartMsg raw = new MatchStartMsg(7, 202612, 4, 1);
+            MatchStartMsg raw = new MatchStartMsg(7, 4, 1);
             byte[] bytes = MessageCodec.Encode(raw);
             INetMessage decoded = MessageCodec.Decode(bytes, 0, bytes.Length);
             Assert.IsInstanceOf<MatchStartMsg>(decoded);
@@ -59,6 +59,9 @@ namespace BluffHouse.Tests.PlayMode
             Assert.IsNotNull(hud);
 
             const ushort port = 19881;
+#if UNITY_EDITOR
+            boot.Flow.ServerSeedForTests = 202612;
+#endif
             Assert.IsTrue(boot.Flow.HostRoom("房主小张", port, fillWithAi: false));
             yield return WaitUntil(() => boot.Flow.Client != null && boot.Flow.Client.State.IsJoined, 5f);
             boot.Flow.Server!.PresentationDelayScale = 0f;

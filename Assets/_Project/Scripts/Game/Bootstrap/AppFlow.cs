@@ -61,6 +61,11 @@ namespace BluffHouse.Game.Bootstrap
         /// <summary>自定义 Client 会话工厂（未设置时默认创建 Tugboat UDP 会话）。</summary>
         public Func<INetworkSession>? ClientSessionFactory { get; set; }
 
+#if UNITY_EDITOR
+        /// <summary>供编辑器集成测试复现固定服务端牌局，默认使用安全随机源。</summary>
+        public int? ServerSeedForTests { get; set; }
+#endif
+
         /// <summary>平台建房拦截回调（如先建 Steam Lobby 再启动会话；返回 true 表示已接管）。</summary>
         public Func<string, ushort, bool, bool>? PlatformHostInterceptor { get; set; }
 
@@ -132,7 +137,11 @@ namespace BluffHouse.Game.Bootstrap
             _lastPort = port;
 
             _hostSession = usePlatformFactory && HostSessionFactory != null ? HostSessionFactory() : new FishNetSession();
+#if UNITY_EDITOR
+            _server = new MatchServer(_hostSession, seed: ServerSeedForTests);
+#else
             _server = new MatchServer(_hostSession);
+#endif
             if (!_server.Start(port))
             {
                 OnNoticeKey?.Invoke("ui.error.host_failed");

@@ -56,7 +56,9 @@ namespace BluffHouse.Core
         /// <summary>使用 Fisher-Yates 算法就地确定性洗牌。</summary>
         /// <typeparam name="T">元素类型。</typeparam>
         /// <param name="list">待洗牌的可变列表。</param>
-        public void Shuffle<T>(IList<T> list)
+        public void Shuffle<T>(IList<T> list) => Shuffle(list, Next);
+
+        internal static void Shuffle<T>(IList<T> list, Func<int, int> next)
         {
             if (list == null)
             {
@@ -65,7 +67,7 @@ namespace BluffHouse.Core
 
             for (int i = list.Count - 1; i > 0; i--)
             {
-                int j = Next(i + 1);
+                int j = next(i + 1);
                 T temp = list[i];
                 list[i] = list[j];
                 list[j] = temp;

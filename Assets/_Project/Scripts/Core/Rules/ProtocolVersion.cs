@@ -6,7 +6,7 @@ namespace BluffHouse.Core
     public static class ProtocolVersion
     {
         /// <summary>当前支持的协议版本号。</summary>
-        public const int Current = 1;
+        public const int Current = 2;
 
         /// <summary>校验客户端协议版本是否与服务端兼容（必须完全一致）。</summary>
         /// <param name="clientVersion">客户端上报的协议版本。</param>

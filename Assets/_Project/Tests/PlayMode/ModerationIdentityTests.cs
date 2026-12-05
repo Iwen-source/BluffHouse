@@ -142,8 +142,8 @@ namespace BluffHouse.Tests.PlayMode
                 try
                 {
                     ModerationService sampleMod = new ModerationService(sampleDir);
-                    sampleMod.SubmitSeatReport(76561198011112222UL, 76561198099998888UL, null, "SteamPlayerBob", AccountIdSource.Steam, "verbal_abuse", boot.Flow.Client.State.MatchSeed);
-                    sampleMod.SubmitSeatReport(0UL, 0UL, boot.Flow.Client.State.BuildDirectSessionId(1), "GuestBob", AccountIdSource.Direct, "griefing", boot.Flow.Client.State.MatchSeed);
+                    sampleMod.SubmitSeatReport(76561198011112222UL, 76561198099998888UL, null, "SteamPlayerBob", AccountIdSource.Steam, "verbal_abuse", boot.Flow.Client.State.MatchId);
+                    sampleMod.SubmitSeatReport(0UL, 0UL, boot.Flow.Client.State.BuildDirectSessionId(1), "GuestBob", AccountIdSource.Direct, "griefing", boot.Flow.Client.State.MatchId);
                     File.Copy(sampleMod.ReportsFilePath, "Logs/c3_reports_sample.jsonl", true);
                 }
                 finally
@@ -155,7 +155,7 @@ namespace BluffHouse.Tests.PlayMode
                 string match1Key = boot.Flow.Client.State.BuildDirectSessionId(1);
                 ModerationService.Instance.SetSeatBlocked(0UL, match1Key, AccountIdSource.Direct, true);
                 Assert.IsTrue(ModerationService.Instance.IsSeatBlocked(0UL, match1Key));
-                boot.Flow.Client.State.Apply(new MatchStartMsg(boot.Flow.Client.State.MatchId + 1, 202699, 4));
+                boot.Flow.Client.State.Apply(new MatchStartMsg(boot.Flow.Client.State.MatchId + 1, 4, 2));
                 ModerationService.Instance.BeginNewMatchSession();
                 string match2Key = boot.Flow.Client.State.BuildDirectSessionId(1);
                 Assert.IsFalse(ModerationService.Instance.IsSeatBlocked(0UL, match2Key), "直连模式跨局不得误屏蔽新玩家");

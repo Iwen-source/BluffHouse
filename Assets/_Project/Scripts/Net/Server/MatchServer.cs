@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using BluffHouse.Core;
 using BluffHouse.Core.Ai;
 using BluffHouse.Core.Replay;
@@ -18,6 +19,7 @@ namespace BluffHouse.Net.Server
 
         private readonly INetworkSession _session;
         private readonly DeterministicRng _rng;
+        private readonly bool _useDeterministicMatchRandomness;
         private readonly ClientRegistry _registry;
         private readonly ServerEventDispatcher _dispatcher;
         private readonly TurnTimer _timer;
@@ -62,11 +64,12 @@ namespace BluffHouse.Net.Server
         /// <summary>服务端客户端注册表只读访问。</summary>
         public ClientRegistry Registry => _registry;
 
-        /// <summary>初始化权威主机服务端。</summary>
-        public MatchServer(INetworkSession session, int seed = 202612, float presentationDelayScale = 1f)
+        /// <summary>初始化权威主机服务端，显式种子供确定性测试使用。</summary>
+        public MatchServer(INetworkSession session, int? seed = null, float presentationDelayScale = 1f)
         {
             _session = session ?? throw new ArgumentNullException(nameof(session));
-            _rng = new DeterministicRng(seed);
+            _useDeterministicMatchRandomness = seed.HasValue;
+            _rng = new DeterministicRng(seed ?? RandomNumberGenerator.GetInt32(int.MaxValue));
             _registry = new ClientRegistry(_rng);
             _dispatcher = new ServerEventDispatcher(_session, _registry);
             _timer = new TurnTimer();
@@ -270,10 +273,11 @@ namespace BluffHouse.Net.Server
 
             MatchConfig config = new MatchConfig { PlayerCount = players.Count };
             if (TurnSecondsOverride > 0) config.TurnSeconds = TurnSecondsOverride;
-            int matchSeed = _rng.Next(int.MaxValue);
             _matchId++;
             _matchEventLog = new EventLog();
-            _machine = new MatchStateMachine(config, names, matchSeed, _matchEventLog);
+            _machine = _useDeterministicMatchRandomness
+                ? new MatchStateMachine(config, names, _rng.Next(int.MaxValue), _matchEventLog)
+                : new MatchStateMachine(config, names, _matchEventLog);
 
             for (int i = 0; i < players.Count; i++)
             {
@@ -296,7 +300,7 @@ namespace BluffHouse.Net.Server
             }
 
             BroadcastLobbyState();
-            _dispatcher.Broadcast(new MatchStartMsg(_matchId, matchSeed, (byte)players.Count, humanCount));
+            _dispatcher.Broadcast(new MatchStartMsg(_matchId, (byte)players.Count, humanCount));
             ResetPacingForMatch(_nowMs, config.TurnSeconds);
             int beforeCount = _matchEventLog.Count;
             _machine.Tick(_nowMs);

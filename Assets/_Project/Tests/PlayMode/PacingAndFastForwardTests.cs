@@ -224,7 +224,7 @@ namespace BluffHouse.Tests.PlayMode
                 {
                     if (msg is MatchStartMsg ms)
                     {
-                        trace.Add($"[{Stamp()}] [CLIENT] MatchStart seed={ms.Seed} players={ms.PlayerCount} mySeat={client.State.MySeat}");
+                        trace.Add($"[{Stamp()}] [CLIENT] MatchStart matchId={ms.MatchId} players={ms.PlayerCount} mySeat={client.State.MySeat}");
                     }
                     else if (msg is DealPrivateMsg dp)
                     {

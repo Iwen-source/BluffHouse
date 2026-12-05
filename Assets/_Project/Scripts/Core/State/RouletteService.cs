@@ -9,13 +9,13 @@ namespace BluffHouse.Core
     internal sealed class RouletteService
     {
         private readonly MatchConfig _config;
-        private readonly DeterministicRng _rng;
+        private readonly Func<int, int> _next;
         private readonly List<RouletteResult> _history = new List<RouletteResult>(8);
 
-        internal RouletteService(MatchConfig config, DeterministicRng rng)
+        internal RouletteService(MatchConfig config, Func<int, int> next)
         {
             _config = config;
-            _rng = rng;
+            _next = next;
         }
 
         internal IReadOnlyList<RouletteResult> History => _history;
@@ -28,7 +28,7 @@ namespace BluffHouse.Core
             Deck? deck,
             Action<DomainEvent> emit)
         {
-            int chamberIndex = _rng.Next(_config.Chambers);
+            int chamberIndex = _next(_config.Chambers);
             bool survived = chamberIndex >= _config.Bullets;
             RouletteResult result = new RouletteResult(loserSeat, survived, chamberIndex, _config.Chambers);
             _history.Add(result);

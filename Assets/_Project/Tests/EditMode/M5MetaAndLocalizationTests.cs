@@ -117,7 +117,7 @@ namespace BluffHouse.Tests.EditMode
                 Assert.IsTrue(mod.IsBlocked(target));
                 Assert.IsTrue(mod.IsMuted(target));
 
-                string reportId = mod.SubmitReport(reporter, target, "verbal_abuse", 202612);
+                string reportId = mod.SubmitReport(reporter, target, "verbal_abuse", 12);
                 Assert.IsTrue(reportId.StartsWith("RPT-", StringComparison.Ordinal));
                 Assert.IsTrue(File.Exists(mod.ReportsFilePath));
 

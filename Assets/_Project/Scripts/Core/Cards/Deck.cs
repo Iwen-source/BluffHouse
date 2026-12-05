@@ -8,15 +8,19 @@ namespace BluffHouse.Core
     /// <summary>标准 52 张扑克牌牌堆，支持确定性洗牌与弃牌堆自动洗回。</summary>
     public sealed class Deck
     {
-        private readonly DeterministicRng _rng;
+        private readonly Func<int, int> _next;
         private readonly List<Card> _drawPile;
         private readonly List<Card> _discardPile;
 
         /// <summary>构造标准 52 张牌堆并使用指定随机数生成器洗牌。</summary>
         /// <param name="rng">确定性随机数生成器。</param>
-        public Deck(DeterministicRng rng)
+        public Deck(DeterministicRng rng) : this((rng ?? throw new ArgumentNullException(nameof(rng))).Next)
         {
-            _rng = rng ?? throw new ArgumentNullException(nameof(rng));
+        }
+
+        internal Deck(Func<int, int> next)
+        {
+            _next = next;
             _drawPile = new List<Card>(52);
             _discardPile = new List<Card>(52);
 
@@ -31,7 +35,7 @@ namespace BluffHouse.Core
                 }
             }
 
-            _rng.Shuffle(_drawPile);
+            DeterministicRng.Shuffle(_drawPile, _next);
         }
 
         /// <summary>当前抽牌堆剩余张数。</summary>
@@ -89,7 +93,7 @@ namespace BluffHouse.Core
                 _discardPile.Clear();
             }
 
-            _rng.Shuffle(_drawPile);
+            DeterministicRng.Shuffle(_drawPile, _next);
         }
     }
 }
