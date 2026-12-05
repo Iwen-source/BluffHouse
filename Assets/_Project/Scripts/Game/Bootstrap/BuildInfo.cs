@@ -10,7 +10,7 @@ namespace BluffHouse.Game.Bootstrap
     public static class BuildInfo
     {
         /// <summary>出包时刻的 Git 短哈希（由 Tools/BuildRelease.ps1 自动生成）。</summary>
-        public const string CommitShortHash = "807f6b2";
+        public const string CommitShortHash = "d1-passed";
 
         /// <summary>当前进程启动时刻（精确到秒，运行时动态读取，用于区分独立进程截图）。</summary>
         public static readonly string ProcessStartTimeText = ResolveProcessStartTime();
