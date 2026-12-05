@@ -57,11 +57,10 @@ namespace BluffHouse.Net.Server
                 _aiThinkUntilMs += pauseDelta;
             }
 
-            // 解除暂停后从当前时刻重新起算本回合完整 deadline，并同步给客户端
-            _activeTurnDeadlineMs = nowMs + _turnTimeoutMs;
-            EmitPacingLog($"t={nowMs}ms ServerResumed pauseDelta={pauseDelta}ms newDeadline={_activeTurnDeadlineMs}ms");
+            // 已开放的回合从恢复时刻重新起算，尚处于门控的回合等释放后再起算。
             if (_machine != null && _machine.Phase == MatchPhase.AwaitingPlay && _pendingTurnStart == null)
             {
+                _activeTurnDeadlineMs = nowMs + _turnTimeoutMs;
                 for (int i = 0; i < _matchSeatToLobbySeat.Count; i++)
                 {
                     SeatRegistration? reg = _registry.GetSeat(_matchSeatToLobbySeat[i]);
@@ -71,13 +70,16 @@ namespace BluffHouse.Net.Server
                     }
                 }
             }
+            EmitPacingLog($"t={nowMs}ms ServerResumed pauseDelta={pauseDelta}ms newDeadline={_activeTurnDeadlineMs}ms");
         }
 
         /// <summary>当前演出门控释放时间戳（Unix 毫秒）。</summary>
         public long GateReleaseUnixMs => _gate.ReleaseUnixMs;
 
-        /// <summary>当前生效的回合超时截止时间戳（从演出释放时刻起算）。</summary>
+        /// <summary>当前生效的回合超时截止时间戳（从演出释放时刻起算，未生效时为 0）。</summary>
         public long ActiveTurnDeadlineUnixMs => _activeTurnDeadlineMs;
+
+        private MatchPhase? SnapshotPhaseOverride => _pendingTurnStart != null ? MatchPhase.Dealing : (MatchPhase?)null;
 
         /// <summary>服务端权威节奏日志回调（供测试与诊断采集完整时间戳）。</summary>
         public event Action<string>? OnPacingLog;
@@ -88,7 +90,7 @@ namespace BluffHouse.Net.Server
             _pendingTurnStart = null;
             _pendingGateReleaseMs = nowMs;
             _turnTimeoutMs = Math.Max(1, turnSeconds) * 1000L;
-            _activeTurnDeadlineMs = nowMs + _turnTimeoutMs;
+            _activeTurnDeadlineMs = 0L;
             _aiThinkUntilMs = 0L;
             _aiThinkScheduledTurnSeq = -1;
             _roundCounter = 1;
@@ -133,7 +135,12 @@ namespace BluffHouse.Net.Server
                 {
                     _pendingTurnStart = turnStarted;
                     _pendingGateReleaseMs = releaseMs;
+                    _activeTurnDeadlineMs = 0L;
                 }
+            }
+            else if (_machine.Phase != MatchPhase.AwaitingPlay)
+            {
+                _activeTurnDeadlineMs = 0L;
             }
         }
 
@@ -218,7 +225,8 @@ namespace BluffHouse.Net.Server
                         SeatRegistration? timedOutReg = _registry.GetSeat(_matchSeatToLobbySeat[pa.Seat]);
                         if (timedOutReg != null && !timedOutReg.IsBot && timedOutReg.IsConnected && timedOutReg.ConnectionId >= 0)
                         {
-                            _dispatcher.SendPrivateSnapshot(_machine, timedOutReg.ConnectionId, pa.Seat, _activeTurnDeadlineMs);
+                            _dispatcher.SendPrivateSnapshot(_machine, timedOutReg.ConnectionId, pa.Seat,
+                                _activeTurnDeadlineMs, SnapshotPhaseOverride);
                             EmitPacingLog($"t={nowMs}ms TimeoutAutoPlaySnapshot seat={pa.Seat} remain={_machine.Players[pa.Seat].Hand.Count}");
                         }
                     }
@@ -244,11 +252,8 @@ namespace BluffHouse.Net.Server
                         SeatRegistration? reg = _registry.GetSeat(_matchSeatToLobbySeat[pa.Seat]);
                         if (reg != null && !reg.IsBot && reg.IsConnected && reg.ConnectionId >= 0)
                         {
-                            MatchPhase? effPhase = _pendingTurnStart != null ? MatchPhase.Dealing : (MatchPhase?)null;
-                            long effDeadline = _pendingTurnStart != null
-                                ? Math.Max(_activeTurnDeadlineMs, _pendingGateReleaseMs + _turnTimeoutMs)
-                                : _activeTurnDeadlineMs;
-                            _dispatcher.SendPrivateSnapshot(_machine, reg.ConnectionId, pa.Seat, effDeadline, effPhase);
+                            _dispatcher.SendPrivateSnapshot(_machine, reg.ConnectionId, pa.Seat,
+                                _activeTurnDeadlineMs, SnapshotPhaseOverride);
                         }
                     }
                 }

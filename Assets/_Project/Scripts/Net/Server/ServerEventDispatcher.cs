@@ -41,12 +41,6 @@ namespace BluffHouse.Net.Server
                     case CardsDealt dealt:
                         SendDealPrivate(dealt, matchSeatToLobbySeat);
                         break;
-                    case TurnStarted ts:
-                        bool canChallenge = machine.LastPlaySeat >= 0 && machine.LastPlaySeat != ts.Context.Seat;
-                        Broadcast(new TurnStartMsg(
-                            ts.Context.TurnSeq, (byte)ts.Context.Seat, (byte)ts.TargetRank,
-                            ts.Context.DeadlineUnixMs, (byte)ts.Context.Lap, canChallenge));
-                        break;
                     case PlayAccepted pa:
                         Broadcast(new PlayAcceptedMsg(pa.TurnSeq, (byte)pa.Seat, (byte)pa.Count, (byte)pa.Claim));
                         break;
@@ -74,7 +68,7 @@ namespace BluffHouse.Net.Server
         internal void BroadcastPrivateSnapshots(
             MatchStateMachine machine,
             IReadOnlyList<int> matchSeatToLobbySeat,
-            long overrideDeadlineMs = -1L,
+            long deadlineMs,
             MatchPhase? overridePhase = null)
         {
             for (int matchSeat = 0; matchSeat < matchSeatToLobbySeat.Count; matchSeat++)
@@ -82,7 +76,7 @@ namespace BluffHouse.Net.Server
                 SeatRegistration? reg = _registry.GetSeat(matchSeatToLobbySeat[matchSeat]);
                 if (reg != null && reg.IsConnected && reg.ConnectionId >= 0)
                 {
-                    SendPrivateSnapshot(machine, reg.ConnectionId, matchSeat, overrideDeadlineMs, overridePhase);
+                    SendPrivateSnapshot(machine, reg.ConnectionId, matchSeat, deadlineMs, overridePhase);
                 }
             }
         }
@@ -91,7 +85,7 @@ namespace BluffHouse.Net.Server
             MatchStateMachine machine,
             int connectionId,
             int matchSeat,
-            long overrideDeadlineMs = -1L,
+            long deadlineMs,
             MatchPhase? overridePhase = null)
         {
             byte[] handCounts = BuildHandCounts(machine);
@@ -110,30 +104,28 @@ namespace BluffHouse.Net.Server
             }
 
             sbyte lastPlaySeat = machine.LastPlaySeat >= 0 ? (sbyte)machine.LastPlaySeat : (sbyte)-1;
-            long deadline = overrideDeadlineMs > 0L ? overrideDeadlineMs : machine.CurrentTurn.DeadlineUnixMs;
             byte phaseByte = (byte)(overridePhase ?? machine.Phase);
             SendTo(connectionId, new SnapshotMsg(
                 machine.CurrentTurn.TurnSeq, phaseByte, (byte)machine.CurrentTurn.TargetRank,
                 (byte)machine.CurrentTurn.Seat, (byte)machine.LastPlayCount, canChallenge,
-                handCounts, aliveFlags, myCards, lastPlaySeat, deadline));
+                handCounts, aliveFlags, myCards, lastPlaySeat, deadlineMs));
         }
 
-        internal void BroadcastTurnStart(MatchStateMachine machine, TurnStarted ts, long overrideDeadlineMs)
+        internal void BroadcastTurnStart(MatchStateMachine machine, TurnStarted ts, long deadlineMs)
         {
             bool canChallenge = machine.LastPlaySeat >= 0 && machine.LastPlaySeat != ts.Context.Seat;
             Broadcast(new TurnStartMsg(
                 ts.Context.TurnSeq, (byte)ts.Context.Seat, (byte)ts.TargetRank,
-                overrideDeadlineMs, (byte)ts.Context.Lap, canChallenge));
+                deadlineMs, (byte)ts.Context.Lap, canChallenge));
         }
 
-        internal void SendCurrentTurnStart(MatchStateMachine machine, int connectionId, long overrideDeadlineMs = -1L)
+        internal void SendCurrentTurnStart(MatchStateMachine machine, int connectionId, long deadlineMs)
         {
             if (machine.Phase != MatchPhase.AwaitingPlay) return;
             bool canChallenge = machine.LastPlaySeat >= 0 && machine.LastPlaySeat != machine.CurrentTurn.Seat;
-            long deadline = overrideDeadlineMs > 0L ? overrideDeadlineMs : machine.CurrentTurn.DeadlineUnixMs;
             SendTo(connectionId, new TurnStartMsg(
                 machine.CurrentTurn.TurnSeq, (byte)machine.CurrentTurn.Seat, (byte)machine.CurrentTurn.TargetRank,
-                deadline, (byte)machine.CurrentTurn.Lap, canChallenge));
+                deadlineMs, (byte)machine.CurrentTurn.Lap, canChallenge));
         }
 
         private void SendDealPrivate(CardsDealt dealt, IReadOnlyList<int> matchSeatToLobbySeat)

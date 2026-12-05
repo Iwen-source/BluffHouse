@@ -40,6 +40,7 @@ namespace BluffHouse.Net.Client
         private readonly byte[] _aliveFlags = { 1, 1, 1, 1 };
         private readonly SeatIdentity[] _seatIdentities = new SeatIdentity[4];
         private int _lastAppliedPlayTurnSeq = -1;
+        private int _deadlineTurnSeq = -1;
 
         /// <summary>是否已通过服务端握手。</summary>
         public bool IsJoined { get; private set; }
@@ -72,6 +73,8 @@ namespace BluffHouse.Net.Client
         public Rank TargetRank { get; private set; } = Rank.Ace;
         /// <summary>当前回合截止时间（Unix 毫秒）。</summary>
         public long DeadlineMs { get; private set; }
+        /// <summary>同一回合收到更早的非零快照截止时间的次数。</summary>
+        public int StaleDeadlineCount { get; private set; }
         /// <summary>当前轮次绕桌圈数。</summary>
         public int Lap { get; private set; }
         /// <summary>当前是否允许发起质疑（严格由服务端下发，UI 不自行推算）。</summary>
@@ -145,6 +148,8 @@ namespace BluffHouse.Net.Client
                     WinnerSeat = -1;
                     LastPlaySeat = -1;
                     LastPlayCount = 0;
+                    DeadlineMs = 0L;
+                    _deadlineTurnSeq = -1;
                     _lastAppliedPlayTurnSeq = -1;
                     LastError = null;
                     LastChallenge = null;
@@ -169,6 +174,7 @@ namespace BluffHouse.Net.Client
                     ActiveSeat = turn.Seat;
                     TargetRank = (Rank)turn.TargetRank;
                     DeadlineMs = turn.DeadlineMs;
+                    _deadlineTurnSeq = turn.TurnSeq;
                     Lap = turn.Lap;
                     CanChallenge = turn.CanChallenge;
                     break;
@@ -247,7 +253,20 @@ namespace BluffHouse.Net.Client
                     ActiveSeat = snap.ActiveSeat;
                     LastPlaySeat = snap.LastPlaySeat;
                     LastPlayCount = snap.LastPlayCount;
-                    if (snap.DeadlineMs > 0L) DeadlineMs = snap.DeadlineMs;
+                    if (snap.DeadlineMs > 0L)
+                    {
+                        if (snap.TurnSeq == _deadlineTurnSeq && snap.DeadlineMs < DeadlineMs)
+                        {
+                            StaleDeadlineCount++;
+                            UnityEngine.Debug.LogWarning(
+                                $"[INVARIANT] StaleDeadline turnSeq={snap.TurnSeq} wireDeadline={snap.DeadlineMs} currentDeadline={DeadlineMs} count={StaleDeadlineCount}");
+                        }
+                        else
+                        {
+                            DeadlineMs = snap.DeadlineMs;
+                            _deadlineTurnSeq = snap.TurnSeq;
+                        }
+                    }
                     CanChallenge = snap.CanChallenge;
                     if (PlayerCount <= 0)
                     {

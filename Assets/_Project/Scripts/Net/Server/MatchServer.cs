@@ -103,7 +103,8 @@ namespace BluffHouse.Net.Server
             if (_machine != null && _machine.Phase == MatchPhase.AwaitingPlay)
             {
                 AdvancePacingOnPoll(nowMs);
-                _timer.Update(nowMs, HandlePacedTimerTick, _ => _dispatcher.BroadcastPrivateSnapshots(_machine, _matchSeatToLobbySeat));
+                _timer.Update(nowMs, HandlePacedTimerTick, _ => _dispatcher.BroadcastPrivateSnapshots(
+                    _machine, _matchSeatToLobbySeat, _activeTurnDeadlineMs, SnapshotPhaseOverride));
             }
         }
 
@@ -208,12 +209,8 @@ namespace BluffHouse.Net.Server
                 // 重连首帧必须具备所有座位真实昵称/AccountId/IsBot 以及完整 Snapshot（含 LastPlaySeat 与 DeadlineMs）
                 byte hostSeat = _registry.HostSeat >= 0 ? (byte)_registry.HostSeat : (byte)0;
                 _dispatcher.SendTo(connectionId, new LobbyStateMsg(_registry.BuildLobbySnapshot(), hostSeat, RoomCode));
-                MatchPhase? effectivePhase = _pendingTurnStart != null ? MatchPhase.Dealing : (MatchPhase?)null;
-                long effectiveDeadline = _pendingTurnStart != null
-                    ? Math.Max(_activeTurnDeadlineMs, _pendingGateReleaseMs + _turnTimeoutMs)
-                    : _activeTurnDeadlineMs;
-                _dispatcher.SendPrivateSnapshot(_machine, connectionId, matchSeat, effectiveDeadline, effectivePhase);
-                if (_pendingTurnStart == null)
+                _dispatcher.SendPrivateSnapshot(_machine, connectionId, matchSeat, _activeTurnDeadlineMs, SnapshotPhaseOverride);
+                if (_activeTurnDeadlineMs > 0L)
                 {
                     _dispatcher.SendCurrentTurnStart(_machine, connectionId, _activeTurnDeadlineMs);
                 }
@@ -307,12 +304,8 @@ namespace BluffHouse.Net.Server
             _machine.Start();
             _timer.Reset(_nowMs);
             DispatchNewLogEvents(beforeCount);
-            // 开局首帧即刻下发含 TurnSeq/ActiveSeat/DeadlineMs 的私有快照（保留 Dealing 门控阶段防抢跑），杜绝 HUD 首帧渲染第 0 回合/未知玩家/0s
-            long initialDeadline = _pendingTurnStart != null
-                ? Math.Max(_activeTurnDeadlineMs, _pendingGateReleaseMs + _turnTimeoutMs)
-                : _activeTurnDeadlineMs;
-            MatchPhase? initialPhase = _pendingTurnStart != null ? MatchPhase.Dealing : (MatchPhase?)null;
-            _dispatcher.BroadcastPrivateSnapshots(_machine, _matchSeatToLobbySeat, initialDeadline, initialPhase);
+            // 首帧同步回合和行动者，门控期间截止时间为 0。
+            _dispatcher.BroadcastPrivateSnapshots(_machine, _matchSeatToLobbySeat, _activeTurnDeadlineMs, SnapshotPhaseOverride);
         }
 
         private void HandlePlayCards(int connectionId, PlayCardsMsg msg)

@@ -11,6 +11,7 @@ using BluffHouse.Net.Session;
 using BluffHouse.UI.Screens;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 namespace BluffHouse.Tests.PlayMode
@@ -18,6 +19,112 @@ namespace BluffHouse.Tests.PlayMode
     /// <summary>C2(P1-06/P1-07/P1-10) 事件横幅抢占与错误Toast、超时防幽灵牌、单多人教程与Seat-1兜底测试。</summary>
     public sealed class StateSyncAndTutorialTests
     {
+        [Test]
+        public void Should_KeepAuthoritativeDeadline_When_PeriodicSnapshotCrossesTheCountdown()
+        {
+            LoopbackHub hub = new LoopbackHub();
+            using MatchServer server = new MatchServer(new LoopbackSession(hub), seed: 202609);
+            using MatchClient host = new MatchClient(new LoopbackSession(hub));
+            using MatchClient guest = new MatchClient(new LoopbackSession(hub));
+            using MatchClient reconnected = new MatchClient(new LoopbackSession(hub));
+            Assert.IsTrue(server.Start());
+            Assert.IsTrue(host.Connect("127.0.0.1", 7777, "Host"));
+            Assert.IsTrue(guest.Connect("127.0.0.1", 7777, "Guest"));
+            const long startedAt = 100000L;
+            server.Poll(startedAt);
+            Assert.IsTrue(host.State.IsJoined && guest.State.IsJoined);
+
+            List<SnapshotMsg> wireSnapshots = new List<SnapshotMsg>();
+            TurnStartMsg? firstTurn = null;
+            void CaptureWire(MessageSpyRecord record)
+            {
+                if (record.MessageType == MessageType.Snapshot)
+                    wireSnapshots.Add((SnapshotMsg)MessageCodec.Decode(record.FrameBytes, 0, record.FrameBytes.Length));
+                if (record.MessageType == MessageType.TurnStart && !firstTurn.HasValue)
+                    firstTurn = (TurnStartMsg)MessageCodec.Decode(record.FrameBytes, 0, record.FrameBytes.Length);
+            }
+
+            MessageCodec.OnFrameDispatched += CaptureWire;
+            try
+            {
+                host.StartMatch();
+                server.Poll(startedAt);
+                Assert.IsFalse(firstTurn.HasValue, "发牌门控中不得收到 TurnStart");
+                Assert.AreEqual(2, wireSnapshots.Count);
+                Assert.IsTrue(wireSnapshots.TrueForAll(snap => snap.DeadlineMs == 0L));
+                Debug.Log($"[M2b] OpeningGate wireDeadline={wireSnapshots[0].DeadlineMs}");
+
+                string token = guest.State.ReconnectToken;
+                guest.Disconnect();
+                wireSnapshots.Clear();
+                Assert.IsTrue(reconnected.Reconnect("127.0.0.1", 7777, token));
+                server.Poll(startedAt + 50L);
+                Assert.IsTrue(reconnected.State.IsJoined);
+                Assert.AreEqual(1, wireSnapshots.Count);
+                Assert.AreEqual(0L, wireSnapshots[0].DeadlineMs, "门控期间重连首帧截止时间必须为 0");
+                Assert.IsFalse(firstTurn.HasValue);
+                Debug.Log($"[M2b] ReconnectGate wireDeadline={wireSnapshots[0].DeadlineMs}");
+
+                long secondAt = startedAt + TurnTimer.SnapshotIntervalMs;
+                long firstAt = secondAt - 2000L;
+                server.Poll(firstAt);
+                host.Poll(firstAt);
+                Assert.IsTrue(firstTurn.HasValue);
+                TurnStartMsg turn = firstTurn.GetValueOrDefault();
+                long firstDeadline = host.State.DeadlineMs;
+                Assert.AreEqual(turn.DeadlineMs, firstDeadline);
+
+                wireSnapshots.Clear();
+                server.Poll(secondAt);
+                host.Poll(secondAt);
+                long secondDeadline = host.State.DeadlineMs;
+                long remainingDrop = (firstDeadline - firstAt) - (secondDeadline - secondAt);
+                Assert.AreEqual(2, wireSnapshots.Count, "周期快照应单播给两名在线玩家");
+                Assert.IsTrue(wireSnapshots.TrueForAll(snap =>
+                    snap.TurnSeq == turn.TurnSeq && snap.DeadlineMs == turn.DeadlineMs));
+                Assert.AreEqual(turn.TurnSeq, host.State.TurnSeq);
+                Assert.AreEqual(firstDeadline, secondDeadline);
+                Assert.AreEqual(2000L, remainingDrop);
+                Debug.Log($"[M2b] Periodic turnSeq={turn.TurnSeq} wireDeadline={wireSnapshots[0].DeadlineMs} " +
+                          $"turnDeadline={turn.DeadlineMs} mirror={firstDeadline}/{secondDeadline} remainingDrop={remainingDrop}ms");
+
+                reconnected.Disconnect();
+                wireSnapshots.Clear();
+                Assert.IsTrue(guest.Reconnect("127.0.0.1", 7777, token));
+                server.Poll(secondAt + 50L);
+                Assert.IsTrue(guest.State.IsJoined);
+                Assert.AreEqual(1, wireSnapshots.Count);
+                Assert.AreEqual(turn.DeadlineMs, wireSnapshots[0].DeadlineMs);
+                Debug.Log($"[M2b] ReconnectActive wireDeadline={wireSnapshots[0].DeadlineMs}");
+            }
+            finally
+            {
+                MessageCodec.OnFrameDispatched -= CaptureWire;
+            }
+        }
+
+        [Test]
+        public void Should_KeepCurrentDeadlineAndCountViolation_When_SameTurnSnapshotIsOlder()
+        {
+            ClientStateMirror mirror = new ClientStateMirror();
+            SnapshotMsg Snapshot(int seq, long deadline) => new SnapshotMsg(seq, (byte)MatchPhase.AwaitingPlay,
+                (byte)Rank.Ace, 0, 0, false, new byte[4], new byte[4], System.Array.Empty<int>(), -1, deadline);
+
+            mirror.Apply(new TurnStartMsg(4, 0, (byte)Rank.Ace, 25000L, 0, false));
+            mirror.Apply(Snapshot(4, 0L));
+            Assert.AreEqual(25000L, mirror.DeadlineMs);
+            const string expected = "[INVARIANT] StaleDeadline turnSeq=4 wireDeadline=10000 currentDeadline=25000 count=1";
+            LogAssert.Expect(LogType.Warning, expected);
+            mirror.Apply(Snapshot(4, 10000L));
+            Assert.AreEqual(25000L, mirror.DeadlineMs);
+            Assert.AreEqual(1, mirror.StaleDeadlineCount);
+
+            mirror.Apply(Snapshot(5, 0L));
+            mirror.Apply(Snapshot(5, 20000L));
+            Assert.AreEqual(20000L, mirror.DeadlineMs, "新回合可建立自己的截止时间");
+            Assert.AreEqual(1, mirror.StaleDeadlineCount);
+        }
+
         [Test]
         public void Should_SyncHandImmediatelyAndBlockStalePlay_When_TurnTimesOut()
         {
