@@ -319,7 +319,7 @@ namespace BluffHouse.Net.Server
 
         private void ReplyToSubmittedCommand(int connectionId, int turnSeq, CommandResult result)
         {
-            if (result.Ok && result.Events.Count == 0)
+            if (result.WasReplay)
                 _dispatcher.SendTo(connectionId, new CommandAckMsg(turnSeq));
             else
                 ProcessCommandResult(connectionId, turnSeq, result);

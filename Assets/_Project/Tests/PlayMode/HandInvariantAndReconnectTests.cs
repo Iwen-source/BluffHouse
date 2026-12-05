@@ -11,6 +11,7 @@ using BluffHouse.Game.Meta;
 using BluffHouse.Game.Table;
 using BluffHouse.Net.Client;
 using BluffHouse.Net.Protocol;
+using BluffHouse.Net.Server;
 using BluffHouse.Net.Session;
 using BluffHouse.UI.Screens;
 using NUnit.Framework;
@@ -39,6 +40,69 @@ namespace BluffHouse.Tests.PlayMode
             ClientStateMirror mirror = new ClientStateMirror();
             mirror.Apply(msg);
             Assert.AreEqual(1, mirror.HumanPlayerCount);
+        }
+
+        [Test]
+        public void Should_PreserveFourHumanMatchCount_When_GuestReconnectsIntoFreshClient()
+        {
+            LoopbackHub hub = new LoopbackHub();
+            using MatchServer server = new MatchServer(new LoopbackSession(hub), seed: 202609, presentationDelayScale: 0f);
+            using MatchClient host = new MatchClient(new LoopbackSession(hub));
+            using MatchClient guest = new MatchClient(new LoopbackSession(hub));
+            using MatchClient guestTwo = new MatchClient(new LoopbackSession(hub));
+            using MatchClient guestThree = new MatchClient(new LoopbackSession(hub));
+            using MatchClient fresh = new MatchClient(new LoopbackSession(hub));
+            MatchClient[] original = { host, guest, guestTwo, guestThree };
+            long now = 100000L;
+            Assert.IsTrue(server.Start());
+            for (int i = 0; i < original.Length; i++)
+                Assert.IsTrue(original[i].Connect("127.0.0.1", 7777, "Human" + i));
+            server.Poll(now);
+            host.StartMatch();
+            server.Poll(++now);
+            host.Poll(now);
+            foreach (MatchClient client in original)
+            {
+                Assert.IsTrue(client.State.IsJoined);
+                Assert.AreEqual(4, client.State.HumanPlayerCount);
+            }
+
+            int disconnectedSeat = guest.State.MySeat;
+            string token = guest.State.ReconnectToken;
+            guest.Disconnect();
+            Assert.IsFalse(server.Registry.GetSeat(disconnectedSeat)!.IsConnected);
+            int disconnectedHostHumans = host.State.HumanPlayerCount;
+            Assert.AreEqual(4, disconnectedHostHumans);
+            Assert.AreEqual(4, host.State.LobbyPlayers.Count);
+
+            MatchStartMsg? resumedStart = null;
+            fresh.State.OnStateChanged += msg =>
+            {
+                if (msg is MatchStartMsg start) resumedStart = start;
+            };
+            Assert.IsTrue(fresh.Reconnect("127.0.0.1", 7777, token));
+            server.Poll(++now);
+            fresh.Poll(now);
+            Assert.IsTrue(fresh.State.IsJoined);
+            Assert.AreEqual(4, resumedStart?.HumanPlayerCount);
+            Assert.AreEqual(4, fresh.State.HumanPlayerCount);
+            Assert.AreEqual(4, fresh.State.LobbyPlayers.Count);
+
+            string achievementPath = Path.Combine(Path.GetTempPath(), "BluffHouse_M4a_" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                AchievementService achievements = new AchievementService(achievementPath);
+                achievements.BeginMatch();
+                achievements.RecordMatchEnded(false, fresh.State.HumanPlayerCount, 2, 0);
+                Assert.IsTrue(achievements.IsUnlocked(AchievementId.FullHouse));
+                Debug.Log($"[M4a] startedHumans=4 disconnectedHostHumans={disconnectedHostHumans} " +
+                          $"reconnectWireHumans={resumedStart?.HumanPlayerCount} reconnectedHumans={fresh.State.HumanPlayerCount} " +
+                          $"lobbySeats={fresh.State.LobbyPlayers.Count} FULL_HOUSE={achievements.IsUnlocked(AchievementId.FullHouse)}");
+            }
+            finally
+            {
+                File.Delete(achievementPath);
+            }
         }
 
         [UnityTest]

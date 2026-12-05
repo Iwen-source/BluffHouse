@@ -116,6 +116,8 @@ namespace BluffHouse.Tests.EditMode
 
             CommandResult duplicate = sm.Submit(new PlayCardsCommand(seq, seat, ids));
             Assert.IsTrue(duplicate.Ok);
+            Assert.IsFalse(first.WasReplay);
+            Assert.IsTrue(duplicate.WasReplay);
             Assert.Greater(first.Events.Count, 0);
             Assert.IsEmpty(duplicate.Events);
             Assert.AreEqual(ErrorCode.None, duplicate.Code);

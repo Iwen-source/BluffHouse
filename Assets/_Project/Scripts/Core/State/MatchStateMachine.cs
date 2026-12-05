@@ -151,7 +151,7 @@ namespace BluffHouse.Core
         /// <summary>提交出牌命令并推进状态机（同一回合重复提交相同命令按 R07 幂等返回上次结果）。</summary>
         public CommandResult Submit(PlayCardsCommand cmd)
         {
-            if (TryGetIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Play, cmd.CardIds, out CommandResult cached))
+            if (FindIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Play, cmd.CardIds) is CommandResult cached)
             {
                 return cached;
             }
@@ -200,7 +200,7 @@ namespace BluffHouse.Core
         /// <summary>提交质疑命令，翻开上一手牌并执行俄罗斯轮盘结算（支持 R07 幂等）。</summary>
         public CommandResult Submit(ChallengeCommand cmd)
         {
-            if (TryGetIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Challenge, null, out CommandResult cached))
+            if (FindIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Challenge, null) is CommandResult cached)
             {
                 return cached;
             }
@@ -251,7 +251,7 @@ namespace BluffHouse.Core
         /// <summary>提交过牌命令（仅当手牌为空且当前轮到该玩家时合法，支持 R07 幂等）。</summary>
         public CommandResult Submit(PassCommand cmd)
         {
-            if (TryGetIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Pass, null, out CommandResult cached))
+            if (FindIdempotentResult(cmd.TurnSeq, cmd.Seat, CommandKind.Pass, null) is CommandResult cached)
             {
                 return cached;
             }
@@ -331,12 +331,11 @@ namespace BluffHouse.Core
             _lastPlaySeat = -1;
         }
 
-        private bool TryGetIdempotentResult(
+        private CommandResult? FindIdempotentResult(
             int turnSeq,
             int seat,
             CommandKind kind,
-            int[]? cardIds,
-            out CommandResult result)
+            int[]? cardIds)
         {
             if (_lastCommittedTurnSeq >= 0 &&
                 turnSeq == _lastCommittedTurnSeq &&
@@ -344,12 +343,10 @@ namespace BluffHouse.Core
                 kind == _lastCommittedKind &&
                 AreSameIds(_lastCommittedCardIds, cardIds))
             {
-                result = CommandResult.AcceptedWithoutReplay();
-                return true;
+                return CommandResult.AcceptedWithoutReplay();
             }
 
-            result = default(CommandResult);
-            return false;
+            return null;
         }
 
         private void RecordCommitted(int turnSeq, int seat, CommandKind kind, int[]? cardIds)
