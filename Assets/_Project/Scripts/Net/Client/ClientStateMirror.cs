@@ -44,6 +44,8 @@ namespace BluffHouse.Net.Client
 
         /// <summary>是否已通过服务端握手。</summary>
         public bool IsJoined { get; private set; }
+        /// <summary>最近一次握手失败的原因码，握手成功时清除。</summary>
+        public string? LastHelloRejectionReason { get; private set; }
         /// <summary>当前所属座位号（-1 表示未入座）。</summary>
         public int MySeat { get; private set; } = -1;
         /// <summary>服务端签发的重连令牌。</summary>
@@ -119,6 +121,7 @@ namespace BluffHouse.Net.Client
             {
                 case HelloAckMsg ack:
                     IsJoined = ack.Ok;
+                    LastHelloRejectionReason = ack.Ok ? null : ack.Reason;
                     if (ack.Ok)
                     {
                         MySeat = ack.Seat;

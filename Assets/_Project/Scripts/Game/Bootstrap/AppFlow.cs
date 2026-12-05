@@ -90,6 +90,9 @@ namespace BluffHouse.Game.Bootstrap
         /// <summary>当前客户端控制器。</summary>
         public MatchClient? Client => _client;
 
+        /// <summary>当前断线会话是否具有可用于重连的令牌。</summary>
+        public bool CanReconnect => _client is { IsConnected: false } client && !string.IsNullOrEmpty(client.State.ReconnectToken);
+
         /// <summary>界面切换通知事件。</summary>
         public event Action<AppScreenState>? OnScreenChanged;
 
@@ -205,8 +208,11 @@ namespace BluffHouse.Game.Bootstrap
         /// <summary>尝试使用当前保存的令牌重连最近房间。</summary>
         public bool TryReconnect()
         {
-            if (_client == null || string.IsNullOrEmpty(_client.State.ReconnectToken)) return false;
-            return _client.Reconnect(_lastHostAddress, _lastPort);
+            if (_client == null || !CanReconnect) return false;
+            if (_client.Reconnect(_lastHostAddress, _lastPort)) return true;
+            LeaveToMenu();
+            NotifyNoticeKey("ui.error.room_not_found");
+            return false;
         }
 
         /// <summary>离开当前房间返回主菜单。</summary>
@@ -235,6 +241,20 @@ namespace BluffHouse.Game.Bootstrap
         {
             _server?.Poll(nowMs);
             _client?.Poll(nowMs);
+            if (_client?.State.LastHelloRejectionReason is string reason)
+            {
+                string noticeKey = reason switch
+                {
+                    "protocol_mismatch" => "ui.error.protocol_mismatch",
+                    "match_in_progress" => "ui.error.match_in_progress",
+                    "invalid_token" => "ui.error.invalid_token",
+                    "reconnect_token_expired" => "ui.error.reconnect_token_expired",
+                    "room_not_found" => "ui.error.room_not_found",
+                    _ => "ui.error.join_failed"
+                };
+                LeaveToMenu();
+                NotifyNoticeKey(noticeKey);
+            }
         }
 
         /// <summary>释放全部网络资源。</summary>
@@ -276,8 +296,8 @@ namespace BluffHouse.Game.Bootstrap
 
         private void HandleClientDisconnected(string reason)
         {
-            OnNoticeKey?.Invoke("ui.notice.disconnected");
             SetScreen(AppScreenState.MainMenu);
+            OnNoticeKey?.Invoke("ui.notice.disconnected");
         }
 
         private void ShutdownSessions()

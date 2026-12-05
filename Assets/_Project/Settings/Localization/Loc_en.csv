@@ -4,6 +4,7 @@ ui.subtitle,First-Person 4-Player Liars' Bar Table
 ui.menu.host,Host Room
 ui.menu.host_ai,Solo Practice (vs 3 AI)
 ui.menu.join,Join Room
+ui.menu.reconnect,Reconnect
 ui.menu.settings,Settings
 ui.menu.achievements,Achievements & Stats
 ui.menu.open_logs,Open Logs Folder
@@ -123,6 +124,11 @@ ui.privacy.close,Understood
 ui.notice.disconnected,Disconnected from host
 ui.error.host_failed,Failed to host room (port may be in use)
 ui.error.join_failed,Failed to join host
+ui.error.protocol_mismatch,Your game version differs from the host. Update and try joining again.
+ui.error.match_in_progress,The match has started. Try joining when the host returns to the lobby.
+ui.error.invalid_token,Your reconnect token is invalid. Please join the room again.
+ui.error.reconnect_token_expired,Your reconnect token expired. Your seat is no longer reserved. You can join the room again.
+ui.error.room_not_found,The room no longer exists or has closed. Check whether the host is still hosting.
 ui.steam.room_full,Room is full (max 4 players)
 ui.steam.match_in_progress,Match already in progress
 ui.steam.host_left,Host left the room

@@ -6,6 +6,7 @@ using BluffHouse.Game.Localization;
 using BluffHouse.Game.Meta;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace BluffHouse.UI.Screens
 {
@@ -32,7 +33,12 @@ namespace BluffHouse.UI.Screens
         private TextMeshProUGUI? _privacyBtnLabel;
         private TextMeshProUGUI? _quitBtnLabel;
         private TextMeshProUGUI? _statusLabel;
+        private Button? _reconnectButton;
+        private TextMeshProUGUI? _reconnectLabel;
         private string _lastNoticeKey = "ui.mode.direct_ip";
+
+        /// <summary>主菜单状态标签正在显示的本地化文本。</summary>
+        public string CurrentNoticeText => _statusLabel?.text ?? string.Empty;
 
         /// <summary>绑定流程控制器与弹窗回调并构建主菜单控件。</summary>
         public void Initialize(AppFlow flow, Action? onOpenSettings = null, Action? onOpenAchievements = null, Action? onOpenPrivacy = null)
@@ -66,7 +72,9 @@ namespace BluffHouse.UI.Screens
             _privacyBtnLabel = GreyboxUiFactory.CreateButton(card, "PrivacyBtn", string.Empty, new Vector2(0f, -204f), new Vector2(136f, 38f), new Color(0.22f, 0.20f, 0.20f, 1f), () => _onOpenPrivacy?.Invoke()).GetComponentInChildren<TextMeshProUGUI>();
             _quitBtnLabel = GreyboxUiFactory.CreateButton(card, "QuitBtn", string.Empty, new Vector2(140f, -204f), new Vector2(132f, 38f), new Color(0.50f, 0.16f, 0.16f, 1f), Application.Quit).GetComponentInChildren<TextMeshProUGUI>();
 
-            _statusLabel = GreyboxUiFactory.CreateLabel(card, "Status", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -276f), new Vector2(460f, 36f));
+            _reconnectButton = GreyboxUiFactory.CreateButton(card, "ReconnectBtn", string.Empty, new Vector2(0f, -244f), new Vector2(416f, 32f), new Color(0.24f, 0.34f, 0.50f, 1f), OnClickReconnect);
+            _reconnectLabel = _reconnectButton.GetComponentInChildren<TextMeshProUGUI>();
+            _statusLabel = GreyboxUiFactory.CreateLabel(card, "Status", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -290f), new Vector2(460f, 54f));
 
             TextMeshProUGUI versionLabel = GreyboxUiFactory.CreateLabel(root, "VersionStamp", string.Format("v{0} ({1}) | {2}", Application.version, BuildInfo.CommitShortHash, BuildInfo.ProcessStartTimeText), 12f, TextAlignmentOptions.BottomRight, Vector2.zero, new Vector2(320f, 22f));
             RectTransform vRt = versionLabel.rectTransform;
@@ -87,11 +95,14 @@ namespace BluffHouse.UI.Screens
 
         private void HandleLanguageChanged(string _) => RefreshTexts();
 
+        private void OnEnable() => RefreshReconnectButton();
+
         /// <summary>更新状态提示键文本。</summary>
         public void ShowNotice(string key)
         {
             _lastNoticeKey = key;
             if (_statusLabel != null) _statusLabel.text = GreyboxUiFactory.TextOf(key);
+            RefreshReconnectButton();
         }
 
         /// <summary>按当前语言刷新全部主菜单静态文本。</summary>
@@ -109,7 +120,20 @@ namespace BluffHouse.UI.Screens
             if (_logsBtnLabel != null) _logsBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.open_logs");
             if (_privacyBtnLabel != null) _privacyBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.privacy");
             if (_quitBtnLabel != null) _quitBtnLabel.text = GreyboxUiFactory.TextOf("ui.menu.quit");
+            if (_reconnectLabel != null) _reconnectLabel.text = GreyboxUiFactory.TextOf("ui.menu.reconnect");
             if (_statusLabel != null) _statusLabel.text = GreyboxUiFactory.TextOf(_lastNoticeKey);
+            RefreshReconnectButton();
+        }
+
+        private void RefreshReconnectButton()
+        {
+            if (_reconnectButton != null) _reconnectButton.gameObject.SetActive(_flow?.CanReconnect == true);
+        }
+
+        private void OnClickReconnect()
+        {
+            _flow?.TryReconnect();
+            RefreshReconnectButton();
         }
 
         private void OnClickHost()

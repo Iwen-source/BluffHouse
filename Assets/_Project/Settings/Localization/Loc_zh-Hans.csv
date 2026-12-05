@@ -4,6 +4,7 @@ ui.subtitle,第一人称四人心理博弈牌桌
 ui.menu.host,创建房间
 ui.menu.host_ai,单人试玩（vs 3 AI）
 ui.menu.join,加入房间
+ui.menu.reconnect,重新连接
 ui.menu.settings,设置
 ui.menu.achievements,成就与统计
 ui.menu.open_logs,打开日志目录
@@ -123,6 +124,11 @@ ui.privacy.close,我已了解
 ui.notice.disconnected,已与主机断开连接
 ui.error.host_failed,建房失败（端口可能被占用）
 ui.error.join_failed,连接主机失败
+ui.error.protocol_mismatch,游戏版本与房主不一致，请更新后再加入。
+ui.error.match_in_progress,这局已开始，请等房主回到大厅后再加入。
+ui.error.invalid_token,重连凭证无效，请重新加入房间。
+ui.error.reconnect_token_expired,重连凭证已过期，座位保留已结束。你可以重新加入房间。
+ui.error.room_not_found,房间不存在或已关闭，请确认房主是否仍在开房。
 ui.steam.room_full,房间已满（最多 4 人）
 ui.steam.match_in_progress,对局已开始，无法中途加入
 ui.steam.host_left,房主已离开，房间解散
