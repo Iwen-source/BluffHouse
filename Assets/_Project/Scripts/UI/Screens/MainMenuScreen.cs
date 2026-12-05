@@ -68,6 +68,14 @@ namespace BluffHouse.UI.Screens
 
             _statusLabel = GreyboxUiFactory.CreateLabel(card, "Status", string.Empty, 15f, TextAlignmentOptions.Center, new Vector2(0f, -276f), new Vector2(460f, 36f));
 
+            TextMeshProUGUI versionLabel = GreyboxUiFactory.CreateLabel(root, "VersionStamp", string.Format("v{0} (c6-wrap)", Application.version), 12f, TextAlignmentOptions.BottomRight, Vector2.zero, new Vector2(260f, 22f));
+            RectTransform vRt = versionLabel.rectTransform;
+            vRt.anchorMin = new Vector2(1f, 0f);
+            vRt.anchorMax = new Vector2(1f, 0f);
+            vRt.pivot = new Vector2(1f, 0f);
+            vRt.anchoredPosition = new Vector2(-16f, 12f);
+            versionLabel.color = new Color(0.55f, 0.52f, 0.50f, 0.72f);
+
             Localizer.OnLanguageChanged += HandleLanguageChanged;
             RefreshTexts();
         }

@@ -15,17 +15,34 @@ using UnityEngine.UI;
 
 namespace BluffHouse.UI.Screens
 {
-    /// <summary>C6 Release 真机验收驱动器：仅在命令行显式传入 -c6-verify=&lt;dir&gt; 时激活，正常游玩零介入。</summary>
-    public sealed class ReleaseVerifyRunner : MonoBehaviour
+    /// <summary>Release 真机验收驱动器：仅在命令行显式传入 -c6-verify= 或 -d1-verify= 时激活，正常游玩零介入。</summary>
+    public sealed partial class ReleaseVerifyRunner : MonoBehaviour
     {
         private string _outDir = string.Empty;
+        private string _d1Mode = string.Empty;
         private Canvas? _overlayCanvas;
         private TextMeshProUGUI? _fpsText;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void TryBootstrapVerifier()
         {
-            string? outDir = ParseVerifyArg();
+            string? d1Arg = ParseArg("-d1-verify=");
+            if (!string.IsNullOrEmpty(d1Arg))
+            {
+                string[] parts = d1Arg!.Split('|');
+                if (parts.Length >= 2)
+                {
+                    GameObject goD1 = new GameObject("D1PersistenceVerifyRunner");
+                    DontDestroyOnLoad(goD1);
+                    ReleaseVerifyRunner r = goD1.AddComponent<ReleaseVerifyRunner>();
+                    r._d1Mode = parts[0].Trim();
+                    r._outDir = parts[1].Trim().Trim('"');
+                }
+
+                return;
+            }
+
+            string? outDir = ParseArg("-c6-verify=");
             if (string.IsNullOrEmpty(outDir)) return;
 
             GameObject go = new GameObject("C6ReleaseVerifyRunner");
@@ -34,14 +51,14 @@ namespace BluffHouse.UI.Screens
             runner._outDir = outDir!;
         }
 
-        private static string? ParseVerifyArg()
+        private static string? ParseArg(string prefix)
         {
             string[] args = Environment.GetCommandLineArgs();
             for (int i = 0; i < args.Length; i++)
             {
-                if (args[i].StartsWith("-c6-verify=", StringComparison.OrdinalIgnoreCase))
+                if (args[i].StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
                 {
-                    return args[i].Substring("-c6-verify=".Length).Trim('"');
+                    return args[i].Substring(prefix.Length).Trim('"');
                 }
             }
 
@@ -51,7 +68,14 @@ namespace BluffHouse.UI.Screens
         private void Start()
         {
             Directory.CreateDirectory(_outDir);
-            StartCoroutine(CoRunVerification());
+            if (!string.IsNullOrEmpty(_d1Mode))
+            {
+                StartCoroutine(CoRunD1Step(_d1Mode));
+            }
+            else
+            {
+                StartCoroutine(CoRunVerification());
+            }
         }
 
         private IEnumerator CoRunVerification()
