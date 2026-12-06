@@ -5,7 +5,9 @@ using System.Globalization;
 using BluffHouse.Game.Audio;
 using BluffHouse.Game.Bootstrap;
 using BluffHouse.Game.Meta;
+using BluffHouse.Game.Table;
 using BluffHouse.Net.Client;
+using BluffHouse.Net.Protocol;
 using BluffHouse.Net.Session;
 using UnityEngine;
 
@@ -21,6 +23,9 @@ namespace BluffHouse.Platform.Steam
         private readonly SteamLobbyService _lobby;
         private readonly SteamInviteHandler _invites;
         private SteamVoiceService? _voiceService;
+        private SteamVoicePlayback? _voicePlayback;
+        private SteamVoiceRelay? _voiceRelay;
+        private ClientStateMirror? _voiceMirror;
         private SteamTransport? _sharedTransport;
         private GameObject? _transportHost;
         private string _pendingHostNick = "Player";
@@ -69,7 +74,9 @@ namespace BluffHouse.Platform.Steam
 
             _lobby.OnLobbyJoined += HandleLobbyJoined;
             _lobby.OnHostLeft += HandleHostLeft;
+            _lobby.OnLobbyLeft += ReleaseVoicePipeline;
             _invites.OnJoinLobbyRequested += HandleJoinLobbyRequested;
+            _flow.OnScreenChanged += HandleVoiceScreenChanged;
 
             _flow.LocalAccountId = _service.LocalSteamId;
             _flow.DefaultNickname = _service.LocalPersonaName;
@@ -77,17 +84,16 @@ namespace BluffHouse.Platform.Steam
             _flow.ClientSessionFactory = CreateSteamSession;
             _flow.PlatformHostInterceptor = HandlePlatformHost;
             _flow.PlatformInviteHandler = () => _lobby.OpenInviteOverlay();
-            _flow.PlatformLeaveHandler = () => _lobby.LeaveLobby();
-            _flow.PlatformMatchStateHandler = playing =>
-            {
-                _lobby.SetMatchState(playing);
-                if (playing) SyncVoiceSeatBindings();
-            };
+            _flow.PlatformLeaveHandler = _lobby.LeaveLobby;
+            _flow.PlatformMatchStateHandler = HandlePlatformMatchState;
             _flow.PlatformReadyHandler = ready => _lobby.SetReady(ready);
             _flow.SetPlatformMode(true, "ui.mode.steam");
 
             AchievementService.Instance.SteamUnlockSync = apiName => SteamAchievementSync.TrySyncUnlock(apiName);
             _voiceService = new SteamVoiceService { IsFreeMic = AudioSettingsStore.Load().voiceFreeMic };
+            CreateVoicePipeline();
+            _voiceService.OnTicked += PollVoice;
+            _voiceService.OnTableActiveChanged += HandleVoiceTableActiveChanged;
             NullVoiceService.Active = _voiceService;
 
             if (_invites.TryConsumePendingLobby(out ulong pendingLobbyId))
@@ -105,11 +111,18 @@ namespace BluffHouse.Platform.Steam
             _disposed = true;
             _lobby.OnLobbyJoined -= HandleLobbyJoined;
             _lobby.OnHostLeft -= HandleHostLeft;
+            _lobby.OnLobbyLeft -= ReleaseVoicePipeline;
             _invites.OnJoinLobbyRequested -= HandleJoinLobbyRequested;
+            _flow.OnScreenChanged -= HandleVoiceScreenChanged;
+            if (_flow.PlatformLeaveHandler == _lobby.LeaveLobby) _flow.PlatformLeaveHandler = null;
+            if (_flow.PlatformMatchStateHandler == HandlePlatformMatchState) _flow.PlatformMatchStateHandler = null;
+            ReleaseVoicePipeline();
             _invites.Dispose();
             _lobby.Dispose();
             if (_voiceService != null)
             {
+                _voiceService.OnTicked -= PollVoice;
+                _voiceService.OnTableActiveChanged -= HandleVoiceTableActiveChanged;
                 _voiceService.Dispose();
                 if (ReferenceEquals(NullVoiceService.Active, _voiceService))
                 {
@@ -188,17 +201,106 @@ namespace BluffHouse.Platform.Steam
             _flow.NotifyNoticeKey("ui.steam.host_left");
         }
 
+        private void HandlePlatformMatchState(bool playing)
+        {
+            _lobby.SetMatchState(playing);
+            if (playing) PrepareTableVoice();
+            else ReleaseVoicePipeline();
+        }
+
+        private void HandleVoiceScreenChanged(AppScreenState screen)
+        {
+            if (screen != AppScreenState.Table)
+            {
+                ReleaseVoicePipeline();
+                return;
+            }
+
+            PrepareTableVoice();
+            if (TableController.Active != null) _voiceService?.SetTableActive(true);
+        }
+
+        private void PrepareTableVoice()
+        {
+            if (_voiceService == null || !_lobby.IsInLobby) return;
+            CreateVoicePipeline();
+            ClientStateMirror? current = _flow.Client?.State;
+            if (_voiceMirror == current) return;
+            if (_voiceMirror != null) _voiceMirror.OnStateChanged -= HandleVoiceMirrorMessage;
+            _voiceMirror = current;
+            if (_voiceMirror != null) _voiceMirror.OnStateChanged += HandleVoiceMirrorMessage;
+            SyncVoiceSeatBindings();
+        }
+
+        private void CreateVoicePipeline()
+        {
+            if (_voiceService == null || _voiceRelay != null) return;
+            _voicePlayback = new SteamVoicePlayback();
+            _voiceRelay = new SteamVoiceRelay(_voiceService, _voicePlayback, new SteamNetworkingVoiceTransport(IsVoicePeerAllowed));
+            _voiceRelay.SetLocalSteamId(_service.LocalSteamId);
+        }
+
+        private bool IsVoicePeerAllowed(ulong steamId)
+        {
+            if (!_lobby.IsInLobby || _voiceRelay?.IsBoundRemotePeer(steamId) != true) return false;
+            foreach (SteamLobbyMember member in _lobby.Members)
+            {
+                if (member.SteamId == steamId) return true;
+            }
+
+            return false;
+        }
+
+        private void HandleVoiceMirrorMessage(INetMessage message)
+        {
+            if (message is LobbyStateMsg) SyncVoiceSeatBindings();
+        }
+
+        private void PollVoice() => _voiceRelay?.PollAndDispatch();
+
+        private void HandleVoiceTableActiveChanged(bool active)
+        {
+            if (!active)
+            {
+                _voicePlayback?.StopAll();
+                return;
+            }
+
+            if (_flow.CurrentScreen == AppScreenState.Table) SyncVoiceSeatBindings();
+            else _voiceService?.SetTableActive(false);
+        }
+
         private void SyncVoiceSeatBindings()
         {
-            if (_voiceService == null || _flow.Client == null) return;
-            ClientStateMirror state = _flow.Client.State;
-            for (int seat = 0; seat < 4; seat++)
+            if (_voiceService == null || _voiceRelay == null) return;
+            _voiceService.ClearSeatBindings();
+            _voiceRelay.ClearSeats();
+
+            TableController? table = TableController.Active;
+            Vector3[]? positions = table != null ? table.GetSeatPositions() : null;
+            for (int seat = 0; seat < SteamVoicePlayback.SeatCount; seat++)
             {
-                if (state.TryGetSeatIdentity(seat, out SeatIdentity id) && !id.IsBot && id.AccountId != 0UL)
+                if (_voiceMirror != null && _voiceMirror.TryGetSeatIdentity(seat, out SeatIdentity id) &&
+                    !id.IsBot && id.AccountId != 0UL)
                 {
                     _voiceService.BindSeatSteamId(seat, id.AccountId);
+                    _voiceRelay.BindSeat(seat, id.AccountId);
                 }
+
+                if (positions != null) _voicePlayback?.SetSeatPosition(seat, positions[seat]);
             }
+        }
+
+        private void ReleaseVoicePipeline()
+        {
+            if (_voiceMirror != null) _voiceMirror.OnStateChanged -= HandleVoiceMirrorMessage;
+            _voiceMirror = null;
+            _voiceService?.SetTableActive(false);
+            _voiceService?.ClearSeatBindings();
+            _voiceRelay?.Dispose();
+            _voiceRelay = null;
+            _voicePlayback?.Dispose();
+            _voicePlayback = null;
         }
     }
 }

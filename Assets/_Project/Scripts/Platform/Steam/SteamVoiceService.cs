@@ -39,13 +39,29 @@ namespace BluffHouse.Platform.Steam
         /// <summary>本机采集到压缩语音帧时触发（供外层房间广播或回环监测）。</summary>
         public event Action<byte[], int>? OnLocalVoicePacket;
 
+        /// <summary>牌桌语音完成一帧轮询时触发。</summary>
+        public event Action? OnTicked;
+
+        /// <summary>牌桌语音启用或关闭时触发。</summary>
+        public event Action<bool>? OnTableActiveChanged;
+
         /// <summary>绑定座位与 SteamID 映射（用于静音/屏蔽过滤）。</summary>
         public void BindSeatSteamId(int seat, ulong steamId) => _seatSteamIds[seat] = steamId;
+
+        /// <summary>清空座位身份和对应的远端发声状态。</summary>
+        public void ClearSeatBindings()
+        {
+            _seatSteamIds.Clear();
+            _seatSpeakExpireTime.Clear();
+        }
+
+        /// <summary>仅供测试，通过采集事件注入压缩语音包以验证发送链路。</summary>
+        public void EmitLocalVoicePacketForTest(byte[] packet, int length) => OnLocalVoicePacket?.Invoke(packet, length);
 
         /// <summary>仅在牌桌阶段启用语音采集，回主菜单自动关闭。</summary>
         public void SetTableActive(bool active)
         {
-            if (IsTableActive == active) return;
+            if (IsTableActive == active || (active && _disposed)) return;
             IsTableActive = active;
             if (!active)
             {
@@ -53,6 +69,8 @@ namespace BluffHouse.Platform.Steam
                 IsLocalSpeaking = false;
                 _seatSpeakExpireTime.Clear();
             }
+
+            OnTableActiveChanged?.Invoke(active);
         }
 
         /// <summary>设置指定座位收听音量（0..1）。</summary>
@@ -77,7 +95,8 @@ namespace BluffHouse.Platform.Steam
         {
             pcmSamples = Array.Empty<float>();
             sampleRate = 24000;
-            if (!IsTableActive || !IsAvailable || compressed == null || length <= 0) return false;
+            if (!IsTableActive || !IsAvailable || compressed == null || length <= 0 ||
+                length > CompressedBufferSize || length > compressed.Length) return false;
             if (_seatSteamIds.TryGetValue(senderSeat, out ulong steamId) && ModerationService.Instance.IsMuted(steamId))
             {
                 return false;
@@ -135,6 +154,12 @@ namespace BluffHouse.Platform.Steam
                 return;
             }
 
+            TickCapture();
+            if (IsTableActive) OnTicked?.Invoke();
+        }
+
+        private void TickCapture()
+        {
             bool wantTalk = !Application.isBatchMode && (IsFreeMic || Input.GetKey(KeyCode.V));
             if (!IsAvailable)
             {
@@ -174,6 +199,7 @@ namespace BluffHouse.Platform.Steam
             if (_disposed) return;
             _disposed = true;
             SetTableActive(false);
+            ClearSeatBindings();
         }
 
         private void StartRecordingSafe()
