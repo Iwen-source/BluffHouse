@@ -55,7 +55,7 @@ namespace BluffHouse.Core
         {
             if (phase != MatchPhase.AwaitingPlay)
             {
-                return ErrorCode.MatchEnded;
+                return phase == MatchPhase.Ended ? ErrorCode.MatchEnded : ErrorCode.InvalidPhase;
             }
 
             if (cmd.TurnSeq != turn.TurnSeq)
@@ -97,7 +97,7 @@ namespace BluffHouse.Core
         {
             if (phase != MatchPhase.AwaitingPlay)
             {
-                return ErrorCode.MatchEnded;
+                return phase == MatchPhase.Ended ? ErrorCode.MatchEnded : ErrorCode.InvalidPhase;
             }
 
             if (cmd.TurnSeq != turn.TurnSeq)
@@ -131,7 +131,7 @@ namespace BluffHouse.Core
         {
             if (phase != MatchPhase.AwaitingPlay)
             {
-                return ErrorCode.MatchEnded;
+                return phase == MatchPhase.Ended ? ErrorCode.MatchEnded : ErrorCode.InvalidPhase;
             }
 
             if (cmd.TurnSeq != turn.TurnSeq)

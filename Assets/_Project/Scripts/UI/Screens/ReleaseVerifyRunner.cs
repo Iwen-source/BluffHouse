@@ -1,3 +1,4 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 #nullable enable
 
 using System;
@@ -389,3 +390,4 @@ namespace BluffHouse.UI.Screens
         }
     }
 }
+#endif

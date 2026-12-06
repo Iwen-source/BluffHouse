@@ -29,10 +29,13 @@ namespace BluffHouse.Core
         /// <summary>当前桌上没有上一手牌可供质疑。</summary>
         NoPreviousPlay = 7,
 
-        /// <summary>对局已结束或尚未开始。</summary>
+        /// <summary>对局已结束。</summary>
         MatchEnded = 8,
 
         /// <summary>内部状态错误。</summary>
-        Internal = 9
+        Internal = 9,
+
+        /// <summary>当前对局阶段不允许执行该操作。</summary>
+        InvalidPhase = 10
     }
 }
