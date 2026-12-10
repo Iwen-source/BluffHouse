@@ -1,9 +1,9 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 #nullable enable
 
 using System;
 using System.Collections;
 using System.IO;
-using BluffHouse.UI.Screens;
 using UnityEngine;
 
 namespace BluffHouse.UI.Screens
@@ -11,8 +11,7 @@ namespace BluffHouse.UI.Screens
     /// <summary>Release 构建自动化校验钩子：仅当命令行传入 -c5-verify-release-ach &lt;png&gt; 时截取成就页并断言无作弊节点。</summary>
     public sealed class ReleaseAchCaptureHook : MonoBehaviour
     {
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void AttachIfRequested()
+        internal static void AttachIfRequested(AchievementsPanel? achievements, Canvas canvas, Camera? camera)
         {
             string[] args = Environment.GetCommandLineArgs();
             for (int i = 0; i < args.Length - 1; i++)
@@ -22,20 +21,17 @@ namespace BluffHouse.UI.Screens
                     GameObject go = new GameObject("ReleaseAchCaptureHook");
                     DontDestroyOnLoad(go);
                     ReleaseAchCaptureHook hook = go.AddComponent<ReleaseAchCaptureHook>();
-                    hook.StartCoroutine(hook.CoCaptureAndQuit(args[i + 1]));
+                    hook.StartCoroutine(hook.CoCaptureAndQuit(args[i + 1], achievements, canvas, camera));
                     return;
                 }
             }
         }
 
-        private IEnumerator CoCaptureAndQuit(string outputPng)
+        private IEnumerator CoCaptureAndQuit(string outputPng, AchievementsPanel? ach, Canvas canvas, Camera? cam)
         {
             yield return null;
             yield return null;
 
-            AchievementsPanel? ach = FindFirstObjectByType<AchievementsPanel>(FindObjectsInactive.Include);
-            Canvas? canvas = FindFirstObjectByType<Canvas>();
-            Camera? cam = Camera.main ?? FindFirstObjectByType<Camera>();
             if (ach == null || canvas == null || cam == null)
             {
                 Debug.LogError("[C5-RELEASE] Missing AchievementsPanel/Canvas/Camera");
@@ -100,3 +96,4 @@ namespace BluffHouse.UI.Screens
         }
     }
 }
+#endif

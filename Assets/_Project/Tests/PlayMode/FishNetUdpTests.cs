@@ -16,6 +16,16 @@ namespace BluffHouse.Tests.PlayMode
     /// <summary>真实 FishNet Tugboat UDP 127.0.0.1 端到端集成测试，验证真机 Play 路径无断联与瞬间超时。</summary>
     public sealed class FishNetUdpTests
     {
+        private IDisposable? _settingsScope;
+
+        /// <summary>隔离此用例的设置与帧率限制。</summary>
+        [SetUp]
+        public void SetUp() => _settingsScope = PlayModeSettingsIsolation.BeginUncappedTest();
+
+        /// <summary>恢复进入用例前的设置路径、帧率和垂直同步。</summary>
+        [TearDown]
+        public void TearDown() => _settingsScope?.Dispose();
+
         [UnityTest]
         public IEnumerator FishNetUdp_HostSoloVs3Ai_CompletesFullMatch()
         {

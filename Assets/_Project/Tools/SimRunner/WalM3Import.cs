@@ -66,7 +66,19 @@ namespace BluffHouse.Tools
             importer.mipMapsPreserveCoverage = cutout;
             importer.alphaTestReferenceValue = 0.45f;
             importer.wrapMode = TextureWrapMode.Clamp;
-            importer.maxTextureSize = set == "HeadHand" ? 4096 : set == "BodyOutfit" ? 2048 : 1024;
+            importer.maxTextureSize = set switch
+            {
+                "HeadHand" => 4096,
+                "BodyOutfit" => 2048,
+                "Eye" => 512,
+                _ => 1024
+            };
+            if (set == "Eye")
+            {
+                TextureImporterPlatformSettings standalone = importer.GetPlatformTextureSettings("Standalone");
+                standalone.maxTextureSize = 512;
+                importer.SetPlatformTextureSettings(standalone);
+            }
             importer.textureCompression = kind == "Mask"
                 ? TextureImporterCompression.Uncompressed : TextureImporterCompression.CompressedHQ;
             importer.SaveAndReimport();
@@ -97,7 +109,7 @@ namespace BluffHouse.Tools
             material.SetColor("_BaseColor", Color.white);
             material.SetFloat("_WorkflowMode", eye ? 0f : 1f);
             material.SetFloat("_Metallic", set == "BodyOutfit" ? 1f : 0f);
-            material.SetFloat("_Smoothness", eye ? .95f : 1f);
+            material.SetFloat("_Smoothness", eye ? .95f : cutout ? .3f : 1f);
             material.SetFloat("_SmoothnessTextureChannel", 0f);
             material.SetFloat("_OcclusionStrength", 1f);
             material.SetFloat("_BumpScale", 1f);
@@ -138,15 +150,14 @@ namespace BluffHouse.Tools
         {
             var importer = AssetImporter.GetAtPath(Fbx) as ModelImporter
                 ?? throw new InvalidOperationException("缺少 CH01 FBX");
-            // Generic 保留贴椅坐姿所需的关节平移与尺度曲线。
-            importer.animationType = ModelImporterAnimationType.Generic;
+            importer.animationType = ModelImporterAnimationType.Human;
             importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
             importer.globalScale = 1f;
             importer.useFileScale = true;
             importer.bakeAxisConversion = true;
             importer.optimizeGameObjects = false;
             importer.importAnimation = true;
-            importer.animationCompression = ModelImporterAnimationCompression.Off;
+            importer.animationCompression = ModelImporterAnimationCompression.Optimal;
             importer.importBlendShapes = true;
             importer.importNormals = ModelImporterNormals.Import;
             importer.importTangents = ModelImporterTangents.Import;
@@ -176,33 +187,26 @@ namespace BluffHouse.Tools
         {
             AnimationClip imported = AssetDatabase.LoadAllAssetsAtPath(Fbx).OfType<AnimationClip>()
                 .Single(clip => clip.name == name);
+            if (!imported.humanMotion)
+                throw new InvalidOperationException("导入片段缺少 Humanoid 动作 " + name);
+
             AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+            string assetName = Path.GetFileNameWithoutExtension(path);
             if (clip == null)
             {
-                clip = new AnimationClip { name = Path.GetFileNameWithoutExtension(path) };
+                clip = UnityEngine.Object.Instantiate(imported);
+                clip.name = assetName;
                 AssetDatabase.CreateAsset(clip, path);
             }
-            clip.ClearCurves();
-            clip.frameRate = imported.frameRate;
-            EditorCurveBinding[] bindings = AnimationUtility.GetCurveBindings(imported)
-                .Where(b => b.type == typeof(Transform) && b.path.Contains("/JNT_")).ToArray();
-            if (bindings.Length == 0) throw new InvalidOperationException("导入片段没有 JNT_ 关键帧 " + name);
-            var curves = bindings.Select(b => CompactCurve(AnimationUtility.GetEditorCurve(imported, b))).ToArray();
-            AnimationUtility.SetEditorCurves(clip, bindings, curves);
-            AnimationUtility.SetAnimationClipSettings(clip, AnimationUtility.GetAnimationClipSettings(imported));
-            clip.EnsureQuaternionContinuity();
-            EditorUtility.SetDirty(clip);
-            return clip;
-        }
+            else
+            {
+                // 复制压缩后的 Humanoid 动作，保留现有独立 Clip 的 GUID 和控制器引用。
+                EditorUtility.CopySerialized(imported, clip);
+                clip.name = assetName;
+                EditorUtility.SetDirty(clip);
+            }
 
-        private static AnimationCurve CompactCurve(AnimationCurve source)
-        {
-            if (source.length < 3) return source;
-            Keyframe first = source[0];
-            Keyframe last = source[source.length - 1];
-            return source.keys.All(key => Mathf.Abs(key.value - first.value) < .000001f)
-                ? AnimationCurve.Linear(first.time, first.value, last.time, first.value)
-                : source;
+            return clip;
         }
 
         private static AnimatorController WriteController(AnimationClip idle, AnimationClip turn)
@@ -240,8 +244,8 @@ namespace BluffHouse.Tools
                 GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(
                     AssetDatabase.LoadAssetAtPath<GameObject>(Fbx), wrapper.transform);
                 Animator animator = model.GetComponent<Animator>();
-                if (animator == null || animator.avatar == null || !animator.avatar.isValid)
-                    throw new InvalidOperationException("缺少有效 Generic Avatar");
+                if (animator == null || animator.avatar == null || !animator.avatar.isValid || !animator.avatar.isHuman)
+                    throw new InvalidOperationException("缺少有效 Humanoid Avatar");
                 Transform TransformOf(string name) => model.GetComponentsInChildren<Transform>(true)
                     .Single(t => t.name == name);
                 Vector3 eyes = (TransformOf("JNT_Eye_L").position + TransformOf("JNT_Eye_R").position) * .5f;

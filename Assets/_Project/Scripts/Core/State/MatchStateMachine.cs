@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 namespace BluffHouse.Core
 {
     /// <summary>吹牛牌局（Liars' Deck）权威对局状态机。纯 C# 实现，不依赖引擎与网络。</summary>
-    public sealed class MatchStateMachine
+    public sealed partial class MatchStateMachine
     {
         private enum CommandKind { None = 0, Play = 1, Challenge = 2, Pass = 3 }
 
@@ -109,43 +109,6 @@ namespace BluffHouse.Core
             }
 
             _players[seat].SetConnected(isConnected);
-        }
-
-        /// <summary>启动对局：洗牌、发起始手牌、抽取目标点数与首轮起始座位。</summary>
-        public void Start()
-        {
-            if (Phase != MatchPhase.Lobby)
-            {
-                throw new InvalidOperationException("对局只能从 Lobby 阶段启动。");
-            }
-
-            List<DomainEvent> batch = new List<DomainEvent>(12);
-            Phase = MatchPhase.Dealing;
-            _deck = new Deck(_next);
-            Emit(new MatchStarted(Seed, _players.Count), batch);
-
-            for (int i = 0; i < _players.Count; i++)
-            {
-                PlayerState player = _players[i];
-                for (int c = 0; c < _config.StartingHand; c++)
-                {
-                    player.AddCard(_deck.Draw());
-                }
-
-                Emit(new CardsDealt(player.Seat, new List<Card>(player.Hand)), batch);
-            }
-
-            Rank targetRank = _roundResolver.DrawNextTargetRank(null);
-            int startSeat = _next(_players.Count);
-            _playsInRound = 0;
-            _lastPlaySeat = -1;
-            _lastPlayCards.Clear();
-            _tableCards.Clear();
-            _lastCommittedTurnSeq = -1;
-
-            Phase = MatchPhase.AwaitingPlay;
-            CurrentTurn = new TurnContext(1, startSeat, targetRank, ComputeDeadline(), 1);
-            Emit(new TurnStarted(CurrentTurn, targetRank), batch);
         }
 
         /// <summary>提交出牌命令并推进状态机（同一回合重复提交相同命令按 R07 幂等返回上次结果）。</summary>
@@ -299,38 +262,6 @@ namespace BluffHouse.Core
             Submit(new PlayCardsCommand(CurrentTurn.TurnSeq, player.Seat, new[] { chosenCardId }));
         }
 
-        private void ResetRound(int lastActorSeat, List<DomainEvent> batch)
-        {
-            Phase = MatchPhase.RoundReset;
-            RecycleTableCards();
-            _playsInRound = 0;
-            if (_deck == null)
-            {
-                throw new InvalidOperationException("牌堆尚未初始化。");
-            }
-
-            _roundResolver.RefillAliveHands(_players, _deck, e => Emit(e, batch));
-            Rank nextRank = _roundResolver.DrawNextTargetRank(CurrentTurn.TargetRank);
-            int startSeat = _roundResolver.FindNextAliveSeat(_players, lastActorSeat);
-            Emit(new RoundReset(nextRank, startSeat), batch);
-
-            Phase = MatchPhase.AwaitingPlay;
-            CurrentTurn = new TurnContext(CurrentTurn.TurnSeq + 1, startSeat, nextRank, ComputeDeadline(), 1);
-            Emit(new TurnStarted(CurrentTurn, nextRank), batch);
-        }
-
-        private void RecycleTableCards()
-        {
-            if (_tableCards.Count > 0 && _deck != null)
-            {
-                _deck.Discard(_tableCards);
-                _tableCards.Clear();
-            }
-
-            _lastPlayCards.Clear();
-            _lastPlaySeat = -1;
-        }
-
         private CommandResult? FindIdempotentResult(
             int turnSeq,
             int seat,
@@ -380,15 +311,5 @@ namespace BluffHouse.Core
             return true;
         }
 
-        private long ComputeDeadline()
-        {
-            return _nowUnixMs + (_config.TurnSeconds * 1000L);
-        }
-
-        private void Emit(DomainEvent domainEvent, List<DomainEvent> batch)
-        {
-            batch.Add(domainEvent);
-            _sink.Publish(domainEvent);
-        }
     }
 }

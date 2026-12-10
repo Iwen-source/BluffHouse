@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using BluffHouse.Core;
+using BluffHouse.Game.Audio;
 using BluffHouse.Game.Presentation;
 using BluffHouse.Net.Client;
 using BluffHouse.Net.Protocol;
@@ -21,6 +22,38 @@ namespace BluffHouse.Tests.PlayMode
     /// <summary>A3(P0-05) 服务端权威节奏门控、超时起算、局部慢放曲线与客户端积压快进验证测试。</summary>
     public sealed class PacingAndFastForwardTests
     {
+        private IDisposable? _settingsScope;
+
+        /// <summary>隔离此用例的设置与帧率限制。</summary>
+        [SetUp]
+        public void SetUp() => _settingsScope = PlayModeSettingsIsolation.BeginUncappedTest();
+
+        /// <summary>恢复进入用例前的设置路径、帧率和垂直同步。</summary>
+        [TearDown]
+        public void TearDown() => _settingsScope?.Dispose();
+
+        [Test]
+        public void Should_IsolateAndRestoreFrameRate_When_PreviousSettingsUse60Fps()
+        {
+            string previousPath = AudioSettingsStore.DefaultPath;
+            AudioSettingsData settings = AudioSettingsData.CreateDefault();
+            settings.targetFrameRate = 60;
+            Assert.That(AudioSettingsStore.Save(settings), Is.True);
+            Assert.That(AudioSettingsStore.Load().targetFrameRate, Is.EqualTo(60));
+            Application.targetFrameRate = 60;
+
+            using (PlayModeSettingsIsolation.BeginUncappedTest())
+            {
+                Assert.That(AudioSettingsStore.DefaultPath, Is.Not.EqualTo(previousPath));
+                Assert.That(AudioSettingsStore.Load().targetFrameRate, Is.EqualTo(120));
+                Assert.That(Application.targetFrameRate, Is.EqualTo(-1));
+            }
+
+            Assert.That(AudioSettingsStore.DefaultPath, Is.EqualTo(previousPath));
+            Assert.That(AudioSettingsStore.Load().targetFrameRate, Is.EqualTo(60));
+            Assert.That(Application.targetFrameRate, Is.EqualTo(60));
+        }
+
         [Test]
         public void Should_RespectPresentationLowerBound_When_LoopbackPacesMatchStartAndAiTurns()
         {

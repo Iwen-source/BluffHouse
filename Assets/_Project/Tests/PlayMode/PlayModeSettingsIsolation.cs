@@ -61,6 +61,32 @@ namespace BluffHouse.Tests.PlayMode
             _runSettingsPath = null;
         }
 
+        internal static IDisposable BeginUncappedTest() => new UncappedTestScope();
+
+        private sealed class UncappedTestScope : IDisposable
+        {
+            private readonly string? _previousPath = AudioSettingsStore.SettingsPathOverrideForTests;
+            private readonly int _previousFps = Application.targetFrameRate;
+            private readonly int _previousVsync = QualitySettings.vSyncCount;
+            private readonly string _settingsPath = CreateTemporarySettingsPath();
+
+            internal UncappedTestScope()
+            {
+                AudioSettingsStore.SettingsPathOverrideForTests = _settingsPath;
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = -1;
+            }
+
+            /// <summary>恢复用例外的设置路径、帧率及垂直同步。</summary>
+            public void Dispose()
+            {
+                AudioSettingsStore.SettingsPathOverrideForTests = _previousPath;
+                Application.targetFrameRate = _previousFps;
+                QualitySettings.vSyncCount = _previousVsync;
+                File.Delete(_settingsPath);
+            }
+        }
+
         private static string CreateTemporarySettingsPath() =>
             Path.Combine(Directory.GetCurrentDirectory(), "Temp", $"BluffHouse.PlayMode.{Guid.NewGuid():N}.json");
     }
