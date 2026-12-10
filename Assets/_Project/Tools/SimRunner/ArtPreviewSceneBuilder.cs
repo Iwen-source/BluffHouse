@@ -41,7 +41,7 @@ namespace BluffHouse.Tools
             GameObject soloPlinth = MakeChild(studioRoot, "Solo Plinth");
             BuildPlinth(soloPlinth.transform, Vector3.zero, 2.04f, plinth, rim);
 
-            IReadOnlyList<CharacterPreset> presets = CharacterCatalog.Presets;
+            IReadOnlyList<CharacterPreset> presets = ProceduralCharacterCatalog.Presets;
             GameObject cast = MakeChild(studioRoot, "Character Lineup");
             GameObject[] avatars = new GameObject[presets.Count];
             for (int i = 0; i < presets.Count; i++)

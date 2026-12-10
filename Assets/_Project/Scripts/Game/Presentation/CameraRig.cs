@@ -32,6 +32,7 @@ namespace BluffHouse.Game.Presentation
 
         [SerializeField] private Camera? _camera;
         [SerializeField] private float _baseFov = 58f;
+        [SerializeField] private float _basePitch = BasePitchDegrees;
         [SerializeField] private float _lookSmoothing = 14f;
         [SerializeField] private AnimationCurve _easeOutCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
@@ -110,8 +111,8 @@ namespace BluffHouse.Game.Presentation
         {
             _currentYaw = 0f;
             _targetYaw = 0f;
-            _currentPitch = BasePitchDegrees;
-            _targetPitch = BasePitchDegrees;
+            _currentPitch = _basePitch;
+            _targetPitch = _basePitch;
             _parallaxYaw = 0f;
             _parallaxPitch = 0f;
             _wasFreeLooking = false;
@@ -195,14 +196,14 @@ namespace BluffHouse.Game.Presentation
                         float t = Mathf.Clamp01(_returnElapsed / ReturnDurationSeconds);
                         float k = _easeOutCurve.Evaluate(t);
                         _currentYaw = Mathf.Lerp(_returnStartYaw, 0f, k);
-                        _currentPitch = Mathf.Lerp(_returnStartPitch, BasePitchDegrees, k);
+                        _currentPitch = Mathf.Lerp(_returnStartPitch, _basePitch, k);
                         _targetYaw = _currentYaw;
                         _targetPitch = _currentPitch;
                         if (t >= 1f)
                         {
                             _returningToCenter = false;
                             _currentYaw = 0f;
-                            _currentPitch = BasePitchDegrees;
+                            _currentPitch = _basePitch;
                         }
 
                         ApplyTransform();
@@ -220,7 +221,7 @@ namespace BluffHouse.Game.Presentation
                     }
 
                     _targetYaw = _parallaxYaw;
-                    _targetPitch = Mathf.Clamp(BasePitchDegrees + _parallaxPitch, BasePitchDegrees - ParallaxMaxPitchDegrees, BasePitchDegrees + ParallaxMaxPitchDegrees);
+                    _targetPitch = Mathf.Clamp(_basePitch + _parallaxPitch, _basePitch - ParallaxMaxPitchDegrees, _basePitch + ParallaxMaxPitchDegrees);
                 }
             }
 

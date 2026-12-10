@@ -42,7 +42,7 @@ namespace BluffHouse.Game.Art
         public void ApplyLoadout(CharacterLoadout loadout)
         {
             ValidateLoadout(loadout);
-            if (string.IsNullOrEmpty(_preset.Id) && !CharacterCatalog.TryGetPreset(_presetId, out _preset))
+            if (string.IsNullOrEmpty(_preset.Id) && !ProceduralCharacterCatalog.TryGetPreset(_presetId, out _preset))
                 throw new InvalidOperationException("应用换装前需要先应用角色预设。");
 
             if (_factory != null)
@@ -62,9 +62,9 @@ namespace BluffHouse.Game.Art
 
         private void OnEnable()
         {
-            if (string.IsNullOrEmpty(_preset.Id) && !CharacterCatalog.TryGetPreset(_presetId, out _preset)) return;
+            if (string.IsNullOrEmpty(_preset.Id) && !ProceduralCharacterCatalog.TryGetPreset(_presetId, out _preset)) return;
             CharacterLoadout loadout = new CharacterLoadout(_hat, _wing, _eye, _top);
-            if (!CharacterCatalog.IsValidLoadout(loadout))
+            if (!ProceduralCharacterCatalog.IsValidLoadout(loadout))
             {
                 loadout = _preset.DefaultLoadout;
                 RememberLoadout(loadout);
@@ -133,7 +133,7 @@ namespace BluffHouse.Game.Art
 
         private static void ValidateLoadout(CharacterLoadout loadout)
         {
-            if (!CharacterCatalog.IsValidLoadout(loadout))
+            if (!ProceduralCharacterCatalog.IsValidLoadout(loadout))
                 throw new ArgumentOutOfRangeException(nameof(loadout), "换装组合包含未声明的槽位样式。");
         }
     }

@@ -138,6 +138,13 @@ char.bartender,Bartender
 char.gambler,Gambler
 char.lady,Lady
 char.elder,Elder
+char.wal,Walrus
+char.hip,Hippopotamus
+char.gry,Greyhound
+char.rav,Raven
+char.stg,Stag
+char.bdg,Badger
+char.lnx,Lynx
 rank.Ace,A
 rank.Two,2
 rank.Three,3

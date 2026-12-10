@@ -284,18 +284,17 @@ namespace BluffHouse.Tools
             if (rigGo != null)
             {
                 CameraRig rig = rigGo.GetComponent<CameraRig>();
+                SerializedObject rso = new SerializedObject(rig);
+                rso.FindProperty("_baseFov").floatValue = 52f;
+                // 相机与手牌锚点共用 CameraRig，回正时一起调整俯角。
+                rso.FindProperty("_basePitch").floatValue = 6f;
+                rso.ApplyModifiedPropertiesWithoutUndo();
                 Camera? cam = rigGo.GetComponentInChildren<Camera>();
                 if (cam != null)
                 {
                     rig.Configure(cam, new Vector3(0f, CameraRig.SeatedEyeHeight, -SeatRadius), new Vector3(0f, 0.76f, 0f));
-                    cam.fieldOfView = 52f;
                     cam.transform.localRotation = Quaternion.Euler(3f, 0f, 0f);
                 }
-
-                SerializedObject rso = new SerializedObject(rig);
-                SerializedProperty fovProp = rso.FindProperty("_baseFov");
-                if (fovProp != null) fovProp.floatValue = 52f;
-                rso.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(rig);
             }
 
@@ -324,10 +323,8 @@ namespace BluffHouse.Tools
             {
                 SerializedObject tso = new SerializedObject(tc);
                 tso.FindProperty("_revolverView").objectReferenceValue = revolver;
-                SerializedProperty seatsProp = tso.FindProperty("_seatViews");
-                seatsProp.arraySize = seats.Length;
-                for (int i = 0; i < seats.Length; i++) seatsProp.GetArrayElementAtIndex(i).objectReferenceValue = seats[i];
                 tso.ApplyModifiedPropertiesWithoutUndo();
+                TableCharacterBuilder.BindWal(tc, seats);
                 EditorUtility.SetDirty(tc);
             }
         }

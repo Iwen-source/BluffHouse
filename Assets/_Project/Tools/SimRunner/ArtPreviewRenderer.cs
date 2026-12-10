@@ -83,10 +83,10 @@ namespace BluffHouse.Tools
 
                 studio.SampleEnvironment();
                 int count = 0;
-                for (int i = 0; i < CharacterCatalog.Presets.Count; i++)
+                for (int i = 0; i < ProceduralCharacterCatalog.Presets.Count; i++)
                 {
                     string index = (i + 1).ToString("00", CultureInfo.InvariantCulture);
-                    string id = CharacterCatalog.Presets[i].Id;
+                    string id = ProceduralCharacterCatalog.Presets[i].Id;
                     foreach ((string name, float yaw) in Angles)
                     {
                         studio.ArrangeSolo(i, yaw);

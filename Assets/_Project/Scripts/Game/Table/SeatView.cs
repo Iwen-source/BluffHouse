@@ -1,7 +1,10 @@
 #nullable enable
 
 using System.Collections;
+using BluffHouse.Core;
+using BluffHouse.Game.Art;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace BluffHouse.Game.Table
 {
@@ -11,6 +14,7 @@ namespace BluffHouse.Game.Table
         private enum IdlePattern { Breathe = 0, PeekCards = 1, LookAround = 2 }
 
         [SerializeField] private int _seatIndex;
+        [SerializeField] private string _characterId = "";
         [SerializeField] private string _characterLocKey = "char.bartender";
         [SerializeField] private Transform? _torsoPivot;
         [SerializeField] private Transform? _headPivot;
@@ -25,9 +29,15 @@ namespace BluffHouse.Game.Table
         private bool _isAlive = true;
         private bool _isWinner;
         private bool _poseCaptured;
+        private bool _isVisible = true;
+        private CharacterExpressionDriver? _expression;
+        private (Renderer Renderer, bool Enabled, ShadowCastingMode Shadow)[]? _rendererStates;
 
         /// <summary>该视图绑定的逻辑座位号（0..3）。</summary>
         public int SeatIndex => _seatIndex;
+
+        /// <summary>该席位配置的正式角色标识。旧占位席位为空。</summary>
+        public string CharacterId => _characterId;
 
         /// <summary>该席位角色名称本地化键。</summary>
         public string CharacterLocKey => _characterLocKey;
@@ -35,10 +45,12 @@ namespace BluffHouse.Game.Table
         /// <summary>该席位出牌起飞的世界坐标。</summary>
         public Vector3 PlayOriginWorldPos => _playOrigin != null ? _playOrigin.position : transform.position + (Vector3.up * 0.9f);
 
-        /// <summary>显式配置骨骼节点与角色键（由场景构建器调用）。</summary>
-        public void Configure(int seatIndex, string characterLocKey, Transform torsoPivot, Transform headPivot, Transform playOrigin)
+        /// <summary>配置席位锚点、出牌点与可选的注册角色标识。</summary>
+        public void Configure(int seatIndex, string characterLocKey, Transform? torsoPivot, Transform? headPivot,
+            Transform playOrigin, string characterId = "")
         {
             _seatIndex = seatIndex;
+            _characterId = characterId;
             _characterLocKey = characterLocKey;
             _torsoPivot = torsoPivot;
             _headPivot = headPivot;
@@ -46,17 +58,55 @@ namespace BluffHouse.Game.Table
             CaptureBasePose();
         }
 
-        /// <summary>设置该席位角色模型是否对本机可见（隐藏本机模型时同步关闭阴影投射，避免地面残留隐形人黑影）。</summary>
+        internal void MountCharacter(CharacterRegistry? registry)
+        {
+            if (!CharacterCatalog.TryGetPreset(_characterId, out CharacterDefinition definition)) return;
+            GameObject? prefab = registry?.GetPrefab(definition.Id);
+            if (prefab == null) return;
+
+            GameObject model = Instantiate(prefab, transform, false);
+            _characterLocKey = definition.DisplayKey;
+
+            // 旧占位 Prefab 自带席位组件，只复用其模型和姿态节点。
+            SeatView? placeholder = model.GetComponent<SeatView>();
+            if (placeholder != null) placeholder.enabled = false;
+            _torsoPivot = placeholder?._torsoPivot ?? model.transform;
+            _headPivot = placeholder?._headPivot;
+            _poseCaptured = false;
+            CaptureBasePose();
+
+            uint rimLayer = RenderingLayerMask.GetMask("Tavern Seat Rim");
+            foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
+            {
+                renderer.renderingLayerMask |= rimLayer;
+            }
+
+            _expression = model.GetComponentInChildren<CharacterExpressionDriver>(true);
+        }
+
+        /// <summary>隐藏本机席位的全部渲染器及阴影，恢复时使用各渲染器的原始设置。</summary>
         public void SetLocalPlayerVisible(bool visible)
         {
-            MeshRenderer[] renderers = GetComponentsInChildren<MeshRenderer>(true);
-            for (int i = 0; i < renderers.Length; i++)
+            if (_isVisible == visible) return;
+            if (_rendererStates == null)
             {
-                renderers[i].enabled = visible;
-                renderers[i].shadowCastingMode = visible
-                    ? UnityEngine.Rendering.ShadowCastingMode.On
-                    : UnityEngine.Rendering.ShadowCastingMode.Off;
+                Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+                _rendererStates = new (Renderer, bool, ShadowCastingMode)[renderers.Length];
+                for (int i = 0; i < renderers.Length; i++)
+                {
+                    Renderer renderer = renderers[i];
+                    _rendererStates[i] = (renderer, renderer.enabled, renderer.shadowCastingMode);
+                }
             }
+
+            foreach (var (renderer, enabled, shadow) in _rendererStates)
+            {
+                renderer.enabled = visible && enabled;
+                renderer.shadowCastingMode = visible ? shadow : ShadowCastingMode.Off;
+            }
+
+            _isVisible = visible;
+            _expression?.SetAutomaticBlink(visible && _isAlive);
         }
 
         /// <summary>设置角色存活状态（从存活变为出局时自动触发出局动画）。</summary>
@@ -64,6 +114,7 @@ namespace BluffHouse.Game.Table
         {
             if (_isAlive == alive) return;
             _isAlive = alive;
+            _expression?.SetAutomaticBlink(alive && _isVisible);
             if (!alive)
             {
                 StartCoroutine(CoEliminateFall());
@@ -80,6 +131,7 @@ namespace BluffHouse.Game.Table
             StopAllCoroutines();
             _isAlive = true;
             _isWinner = false;
+            _expression?.SetAutomaticBlink(_isVisible);
             RestoreStandingPose();
         }
 
@@ -183,10 +235,10 @@ namespace BluffHouse.Game.Table
 
         private IEnumerator CoSettlementPose(bool isWinner)
         {
-            if (_torsoPivot == null || _headPivot == null) yield break;
+            if (_torsoPivot == null) yield break;
             Vector3 startPos = _torsoPivot.localPosition;
             Vector3 targetPos = isWinner ? _baseTorsoLocalPos + (Vector3.up * 0.22f) : _baseTorsoLocalPos;
-            Quaternion startHead = _headPivot.localRotation;
+            Quaternion startHead = _headPivot != null ? _headPivot.localRotation : _baseHeadLocalRot;
             Quaternion targetHead = isWinner ? _baseHeadLocalRot * Quaternion.Euler(-8f, 0f, 0f) : _baseHeadLocalRot * Quaternion.Euler(22f, 0f, 0f);
             float elapsed = 0f;
             const float dur = 0.6f;
@@ -195,7 +247,7 @@ namespace BluffHouse.Game.Table
                 elapsed += Time.deltaTime;
                 float k = Mathf.SmoothStep(0f, 1f, elapsed / dur);
                 _torsoPivot.localPosition = Vector3.Lerp(startPos, targetPos, k);
-                _headPivot.localRotation = Quaternion.Slerp(startHead, targetHead, k);
+                if (_headPivot != null) _headPivot.localRotation = Quaternion.Slerp(startHead, targetHead, k);
                 yield return null;
             }
         }

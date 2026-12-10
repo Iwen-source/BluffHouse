@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using BluffHouse.Game.Art;
 using BluffHouse.Game.Audio;
 using BluffHouse.Game.Bootstrap;
 using BluffHouse.Game.Localization;
@@ -16,6 +17,7 @@ namespace BluffHouse.Game.Table
     /// <summary>Table.unity 唯一场景总控入口：桥接 ClientStateMirror 下行事件到 3D 表现队列、音频、语音与成就统计，不写游戏规则。</summary>
     public sealed class TableController : MonoBehaviour
     {
+        [SerializeField] private CharacterRegistry? _characterRegistry = null;
         [SerializeField] private TextAsset? _localizationCsv;
         [SerializeField] private CameraRig? _cameraRig;
         [SerializeField] private HandView? _handView;
@@ -170,6 +172,8 @@ namespace BluffHouse.Game.Table
             }
 
             WireSubsystems();
+            foreach (SeatView seat in _seatViews)
+                if (seat != null) seat.MountCharacter(_characterRegistry);
             ApplyLocalSeatPerspective(0);
         }
 

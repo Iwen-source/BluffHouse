@@ -178,6 +178,9 @@ namespace BluffHouse.Tools
                 anim.lockRootRotation = true;
                 anim.lockRootHeightY = true;
                 anim.lockRootPositionXZ = true;
+                // 保留 Blender 中已经贴合桌椅的原始朝向与水平位置。
+                anim.keepOriginalOrientation = true;
+                anim.keepOriginalPositionXZ = true;
             }
             importer.clipAnimations = clips;
             importer.SaveAndReimport();
