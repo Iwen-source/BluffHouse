@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "blender": "5.3.0",
+  "file": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\M1.blend",
+  "role_codes": [
+    "CH01"
+  ],
+  "scene": "WAL_M1_Clay_Blockout",
+  "frame": 1,
+  "scenes": {
+    "WAL_M1_Clay_Blockout": 5
+  },
+  "units": {
+    "system": "METRIC",
+    "length": "METERS",
+    "meters_per_unit": 1.0
+  },
+  "object_count": 5,
+  "object_types": {
+    "CAMERA": 1,
+    "LIGHT": 3,
+    "MESH": 1
+  },
+  "objects": [
+    {
+      "name": "CAM_WAL_M1_Front_50mm",
+      "type": "CAMERA",
+      "in_active_scene": true,
+      "collections": [
+        "WAL_M1_相机和灯光"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        -4.0,
+        1.0
+      ],
+      "rotation_euler_world_degrees": [
+        90.0000093,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Back_Rim",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "WAL_M1_相机和灯光"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.55,
+        2.7,
+        3.75
+      ],
+      "rotation_euler_world_degrees": [
+        46.3344153,
+        4.3e-06,
+        168.4861639
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Fill_Cool",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "WAL_M1_相机和灯光"
+      ],
+      "parent": null,
+      "origin_m": [
+        2.6500001,
+        -2.05,
+        2.45
+      ],
+      "rotation_euler_world_degrees": [
+        65.5971163,
+        3.8e-06,
+        52.2750065
+      ],
+      "scale_world": [
+        0.9999999,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Key_Warm_45",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "WAL_M1_相机和灯光"
+      ],
+      "parent": null,
+      "origin_m": [
+        -2.5,
+        -2.5,
+        4.5355339
+      ],
+      "rotation_euler_world_degrees": [
+        45.0000047,
+        2e-07,
+        -45.0000081
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_M1_Sculpt",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "WAL_M1_体块"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    }
+  ],
+  "mesh_parts": {
+    "WAL_M1_Sculpt": {
+      "part": "WAL_M1_Sculpt",
+      "mesh_data": "WAL_M1_Sculpt",
+      "vertices_base": 186320,
+      "vertices_evaluated": 186320,
+      "triangles_base": 372644,
+      "triangles_evaluated": 372644,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "WAL_M1_Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.832777,
+        -0.4656467,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.8327772,
+        0.3689887,
+        1.8175732
+      ],
+      "bbox_size_m": [
+        1.6655543,
+        0.8346354,
+        1.8175732
+      ]
+    }
+  },
+  "active_scene_triangles_base": 372644,
+  "active_scene_triangles_evaluated": 372644,
+  "active_scene_mesh_bbox_m": {
+    "min": [
+      -0.832777,
+      -0.4656467,
+      0.0
+    ],
+    "max": [
+      0.8327772,
+      0.3689887,
+      1.8175732
+    ],
+    "size": [
+      1.6655542,
+      0.8346354,
+      1.8175732
+    ]
+  },
+  "character_objects": [
+    "WAL_M1_Sculpt"
+  ],
+  "armature_count": 0,
+  "armatures": [],
+  "shape_key_count_excluding_basis": 0,
+  "material_count": 1,
+  "materials": [
+    {
+      "name": "WAL_M1_Clay_0.5",
+      "on_objects": [
+        "WAL_M1_Sculpt"
+      ],
+      "shared_between_parts": false,
+      "node_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "node_paths": [
+        "Principled BSDF",
+        "Material Output"
+      ]
+    }
+  ],
+  "texture_count": 0,
+  "images": [
+    {
+      "name": "Render Result",
+      "source": "VIEWER",
+      "size_px": [
+        0,
+        0
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "",
+      "path": null,
+      "external_exists": null,
+      "referenced_by": [],
+      "placeholder": true
+    }
+  ],
+  "character_measurements": {
+    "bbox_min_m": [
+      -0.832777,
+      -0.4656467,
+      0.0
+    ],
+    "bbox_max_m": [
+      0.8327772,
+      0.3689887,
+      1.8175732
+    ],
+    "bbox_size_m": [
+      1.6655543,
+      0.8346354,
+      1.8175732
+    ],
+    "root_or_body_origin_object": "WAL_M1_Sculpt",
+    "root_or_body_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_center_m": [
+      0.0,
+      -0.0654844,
+      0.0
+    ],
+    "origin_minus_foot_center_m": [
+      -0.0,
+      0.0654844,
+      0.0
+    ],
+    "origin_within_2cm_of_foot_center": false,
+    "ground_within_2cm_of_zero": true,
+    "expected_front_axis": "-Y",
+    "front_axis_evidence": {
+      "inferred_axis": null
+    },
+    "root_local_axes_world": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "triangles_evaluated": 372644,
+    "key_region_intersections": {
+      "threshold_m": 0.001,
+      "abdomen_shirt_hem": {
+        "status": "not_applicable",
+        "penetrating_vertex_count": null,
+        "reason": "未识别到独立的候选表面"
+      },
+      "shoulder_mantle": {
+        "status": "not_applicable",
+        "penetrating_vertex_count": null,
+        "reason": "未识别到独立的候选表面"
+      },
+      "eyelid_eyeball": {
+        "status": "not_applicable",
+        "penetrating_vertex_count": null,
+        "reason": "无可用的闭合眼球与脸面组合",
+        "open_eye_targets": []
+      },
+      "finger_palm": {
+        "status": "self_intersection_screen",
+        "penetrating_vertex_count": null,
+        "intersection_candidate_vertex_count": 0,
+        "intersecting_nonadjacent_triangle_pairs": 0,
+        "candidate_vertex_count": 17438,
+        "reason": "手指和手掌共用连续拓扑，无法定义两个独立体积；列交叠三角形关联顶点，供复核"
+      }
+    }
+  }
+}

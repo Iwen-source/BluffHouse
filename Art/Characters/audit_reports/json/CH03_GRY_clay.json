@@ -1,0 +1,1335 @@
+{
+  "schema_version": 1,
+  "blender": "5.3.0",
+  "file": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH03_GRY_clay.blend",
+  "role_codes": [
+    "CH03"
+  ],
+  "scene": "CH03_GRY_Clay",
+  "frame": 1,
+  "scenes": {
+    "CH03_GRY_Clay": 16
+  },
+  "units": {
+    "system": "METRIC",
+    "length": "METERS",
+    "meters_per_unit": 1.0
+  },
+  "object_count": 16,
+  "object_types": {
+    "CAMERA": 1,
+    "MESH": 12,
+    "LIGHT": 3
+  },
+  "objects": [
+    {
+      "name": "CAM_Clay_50mm",
+      "type": "CAMERA",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        -4.1799998,
+        0.933
+      ],
+      "rotation_euler_world_degrees": [
+        90.0000093,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Bowtie_Knot",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Bowtie_Pleat_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Bowtie_Pleat_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Continuous_Body",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Body"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Ear_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Ear_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Eye_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Eye_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Folded_Lapel_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Outfit"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Folded_Lapel_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Outfit"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Head_Sculpt",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "GRY_Swallowtail_Coat",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Outfit"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Back_Rim",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.55,
+        2.7,
+        3.75
+      ],
+      "rotation_euler_world_degrees": [
+        46.3344153,
+        4.3e-06,
+        168.4861639
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Fill_Cool",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        2.6500001,
+        -2.05,
+        2.45
+      ],
+      "rotation_euler_world_degrees": [
+        65.5971163,
+        3.8e-06,
+        52.2750065
+      ],
+      "scale_world": [
+        0.9999999,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Key_Warm_45",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        -2.5,
+        -2.5,
+        4.5355339
+      ],
+      "rotation_euler_world_degrees": [
+        45.0000047,
+        2e-07,
+        -45.0000081
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    }
+  ],
+  "mesh_parts": {
+    "GRY_Continuous_Body": {
+      "part": "GRY_Continuous_Body",
+      "mesh_data": "GRY_Continuous_Body",
+      "vertices_base": 6098,
+      "vertices_evaluated": 6098,
+      "triangles_base": 12192,
+      "triangles_evaluated": 12192,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.5233544,
+        -0.2100502,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.5233544,
+        0.2510626,
+        1.4295454
+      ],
+      "bbox_size_m": [
+        1.0467087,
+        0.4611129,
+        1.4295454
+      ]
+    },
+    "GRY_Head_Sculpt": {
+      "part": "GRY_Head_Sculpt",
+      "mesh_data": "GRY_Head_Sculpt",
+      "vertices_base": 1730,
+      "vertices_evaluated": 1730,
+      "triangles_base": 3456,
+      "triangles_evaluated": 3456,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1774318,
+        -0.5024043,
+        1.4295454
+      ],
+      "bbox_max_m": [
+        0.1774318,
+        0.2053047,
+        1.8499999
+      ],
+      "bbox_size_m": [
+        0.3548636,
+        0.707709,
+        0.4204545
+      ]
+    },
+    "GRY_Eye_L": {
+      "part": "GRY_Eye_L",
+      "mesh_data": "GRY_Eye_L",
+      "vertices_base": 314,
+      "vertices_evaluated": 314,
+      "triangles_base": 624,
+      "triangles_evaluated": 624,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0622273,
+        -0.2714185,
+        1.6840625
+      ],
+      "bbox_max_m": [
+        0.1622955,
+        -0.0987123,
+        1.7317103
+      ],
+      "bbox_size_m": [
+        0.1000682,
+        0.1727062,
+        0.0476478
+      ]
+    },
+    "GRY_Eye_R": {
+      "part": "GRY_Eye_R",
+      "mesh_data": "GRY_Eye_R",
+      "vertices_base": 314,
+      "vertices_evaluated": 314,
+      "triangles_base": 624,
+      "triangles_evaluated": 624,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1622955,
+        -0.2744125,
+        1.6840625
+      ],
+      "bbox_max_m": [
+        -0.0622273,
+        -0.0993355,
+        1.7317103
+      ],
+      "bbox_size_m": [
+        0.1000682,
+        0.1750769,
+        0.0476478
+      ]
+    },
+    "GRY_Ear_L": {
+      "part": "GRY_Ear_L",
+      "mesh_data": "GRY_Ear_L",
+      "vertices_base": 352,
+      "vertices_evaluated": 352,
+      "triangles_base": 700,
+      "triangles_evaluated": 700,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1562087,
+        0.0842213,
+        1.6067909
+      ],
+      "bbox_max_m": [
+        0.2511635,
+        0.2141554,
+        1.7852782
+      ],
+      "bbox_size_m": [
+        0.0949548,
+        0.1299341,
+        0.1784873
+      ]
+    },
+    "GRY_Ear_R": {
+      "part": "GRY_Ear_R",
+      "mesh_data": "GRY_Ear_R",
+      "vertices_base": 352,
+      "vertices_evaluated": 352,
+      "triangles_base": 700,
+      "triangles_evaluated": 700,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2512211,
+        0.0842213,
+        1.6067909
+      ],
+      "bbox_max_m": [
+        -0.1562663,
+        0.2141554,
+        1.7852782
+      ],
+      "bbox_size_m": [
+        0.0949548,
+        0.1299341,
+        0.1784873
+      ]
+    },
+    "GRY_Swallowtail_Coat": {
+      "part": "GRY_Swallowtail_Coat",
+      "mesh_data": "GRY_Swallowtail_Coat",
+      "vertices_base": 666,
+      "vertices_evaluated": 666,
+      "triangles_base": 1328,
+      "triangles_evaluated": 1328,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.3518229,
+        -0.2710595,
+        0.5387322
+      ],
+      "bbox_max_m": [
+        0.3518029,
+        0.3087932,
+        1.209
+      ],
+      "bbox_size_m": [
+        0.7036258,
+        0.5798528,
+        0.6702678
+      ]
+    },
+    "GRY_Folded_Lapel_L": {
+      "part": "GRY_Folded_Lapel_L",
+      "mesh_data": "GRY_Folded_Lapel_L",
+      "vertices_base": 226,
+      "vertices_evaluated": 226,
+      "triangles_base": 448,
+      "triangles_evaluated": 448,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.021,
+        -0.3092315,
+        0.943
+      ],
+      "bbox_max_m": [
+        0.169,
+        -0.1722286,
+        1.2410001
+      ],
+      "bbox_size_m": [
+        0.148,
+        0.1370029,
+        0.298
+      ]
+    },
+    "GRY_Folded_Lapel_R": {
+      "part": "GRY_Folded_Lapel_R",
+      "mesh_data": "GRY_Folded_Lapel_R",
+      "vertices_base": 226,
+      "vertices_evaluated": 226,
+      "triangles_base": 448,
+      "triangles_evaluated": 448,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.169,
+        -0.3091665,
+        0.943
+      ],
+      "bbox_max_m": [
+        -0.021,
+        -0.1717959,
+        1.2410001
+      ],
+      "bbox_size_m": [
+        0.148,
+        0.1373706,
+        0.298
+      ]
+    },
+    "GRY_Bowtie_Knot": {
+      "part": "GRY_Bowtie_Knot",
+      "mesh_data": "GRY_Bowtie_Knot",
+      "vertices_base": 130,
+      "vertices_evaluated": 130,
+      "triangles_base": 256,
+      "triangles_evaluated": 256,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.023,
+        -0.1588146,
+        1.2762592
+      ],
+      "bbox_max_m": [
+        0.023,
+        -0.1108146,
+        1.3337407
+      ],
+      "bbox_size_m": [
+        0.046,
+        0.048,
+        0.0574815
+      ]
+    },
+    "GRY_Bowtie_Pleat_L": {
+      "part": "GRY_Bowtie_Pleat_L",
+      "mesh_data": "GRY_Bowtie_Pleat_L",
+      "vertices_base": 194,
+      "vertices_evaluated": 194,
+      "triangles_base": 384,
+      "triangles_evaluated": 384,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0216185,
+        -0.1415164,
+        1.2573659
+      ],
+      "bbox_max_m": [
+        0.1409778,
+        -0.0963014,
+        1.3602586
+      ],
+      "bbox_size_m": [
+        0.1193593,
+        0.045215,
+        0.1028926
+      ]
+    },
+    "GRY_Bowtie_Pleat_R": {
+      "part": "GRY_Bowtie_Pleat_R",
+      "mesh_data": "GRY_Bowtie_Pleat_R",
+      "vertices_base": 194,
+      "vertices_evaluated": 194,
+      "triangles_base": 384,
+      "triangles_evaluated": 384,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 0,
+      "uv_layers": [],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "Clay_0.5"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1409778,
+        -0.1415164,
+        1.2573659
+      ],
+      "bbox_max_m": [
+        -0.0216185,
+        -0.0963014,
+        1.3602586
+      ],
+      "bbox_size_m": [
+        0.1193593,
+        0.045215,
+        0.1028926
+      ]
+    }
+  },
+  "active_scene_triangles_base": 21544,
+  "active_scene_triangles_evaluated": 21544,
+  "active_scene_mesh_bbox_m": {
+    "min": [
+      -0.5233544,
+      -0.5024043,
+      0.0
+    ],
+    "max": [
+      0.5233544,
+      0.3087932,
+      1.8499999
+    ],
+    "size": [
+      1.0467088,
+      0.8111975,
+      1.8499999
+    ]
+  },
+  "character_objects": [
+    "GRY_Continuous_Body",
+    "GRY_Head_Sculpt",
+    "GRY_Eye_L",
+    "GRY_Eye_R",
+    "GRY_Ear_L",
+    "GRY_Ear_R",
+    "GRY_Swallowtail_Coat",
+    "GRY_Folded_Lapel_L",
+    "GRY_Folded_Lapel_R",
+    "GRY_Bowtie_Knot",
+    "GRY_Bowtie_Pleat_L",
+    "GRY_Bowtie_Pleat_R"
+  ],
+  "armature_count": 0,
+  "armatures": [],
+  "shape_key_count_excluding_basis": 0,
+  "material_count": 1,
+  "materials": [
+    {
+      "name": "Clay_0.5",
+      "on_objects": [
+        "GRY_Bowtie_Knot",
+        "GRY_Bowtie_Pleat_L",
+        "GRY_Bowtie_Pleat_R",
+        "GRY_Continuous_Body",
+        "GRY_Ear_L",
+        "GRY_Ear_R",
+        "GRY_Eye_L",
+        "GRY_Eye_R",
+        "GRY_Folded_Lapel_L",
+        "GRY_Folded_Lapel_R",
+        "GRY_Head_Sculpt",
+        "GRY_Swallowtail_Coat"
+      ],
+      "shared_between_parts": true,
+      "node_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "node_paths": [
+        "Principled BSDF",
+        "Material Output"
+      ]
+    }
+  ],
+  "texture_count": 0,
+  "images": [],
+  "character_measurements": {
+    "bbox_min_m": [
+      -0.5233544,
+      -0.5024043,
+      0.0
+    ],
+    "bbox_max_m": [
+      0.5233544,
+      0.3087932,
+      1.8499999
+    ],
+    "bbox_size_m": [
+      1.0467087,
+      0.8111975,
+      1.8499999
+    ],
+    "root_or_body_origin_object": "GRY_Continuous_Body",
+    "root_or_body_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_center_m": [
+      0.0,
+      -0.0384074,
+      0.0
+    ],
+    "origin_minus_foot_center_m": [
+      0.0,
+      0.0384074,
+      0.0
+    ],
+    "origin_within_2cm_of_foot_center": false,
+    "ground_within_2cm_of_zero": true,
+    "expected_front_axis": "-Y",
+    "front_axis_evidence": {
+      "eye_minus_skull_center_y_m": -0.038013,
+      "inferred_axis": "-Y"
+    },
+    "root_local_axes_world": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "triangles_evaluated": 21544,
+    "key_region_intersections": {
+      "threshold_m": 0.001,
+      "abdomen_shirt_hem": {
+        "status": "estimated",
+        "penetrating_vertex_count": 0,
+        "candidate_vertex_count": 256,
+        "by_pair": [
+          {
+            "source": "GRY_Continuous_Body",
+            "target": "GRY_Swallowtail_Coat",
+            "count": 0
+          }
+        ],
+        "method": "front_projection_lower_20_percent"
+      },
+      "shoulder_mantle": {
+        "status": "not_applicable",
+        "penetrating_vertex_count": null,
+        "reason": "未识别到独立的候选表面"
+      },
+      "eyelid_eyeball": {
+        "status": "estimated",
+        "penetrating_vertex_count": 0,
+        "candidate_vertex_count": 38,
+        "open_eye_targets": [],
+        "by_pair": [
+          {
+            "source": "GRY_Head_Sculpt",
+            "target": "GRY_Eye_L",
+            "explicit_lid_group": false,
+            "count": 0
+          },
+          {
+            "source": "GRY_Head_Sculpt",
+            "target": "GRY_Eye_R",
+            "explicit_lid_group": false,
+            "count": 0
+          }
+        ],
+        "method": "closed_eye_ray_parity; eye_aabb limits fallback facial vertices"
+      },
+      "finger_palm": {
+        "status": "self_intersection_screen",
+        "penetrating_vertex_count": null,
+        "intersection_candidate_vertex_count": 0,
+        "intersecting_nonadjacent_triangle_pairs": 0,
+        "candidate_vertex_count": 1652,
+        "reason": "手指和手掌共用连续拓扑，无法定义两个独立体积；列交叠三角形关联顶点，供复核"
+      }
+    }
+  }
+}

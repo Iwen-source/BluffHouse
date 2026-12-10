@@ -1,0 +1,4436 @@
+{
+  "schema_version": 1,
+  "blender": "5.3.0",
+  "file": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH06_BDG_textured.blend",
+  "role_codes": [
+    "CH06"
+  ],
+  "scene": "CH06_BDG_Textured",
+  "frame": 1,
+  "scenes": {
+    "CH06_BDG_Textured": 43
+  },
+  "units": {
+    "system": "METRIC",
+    "length": "METERS",
+    "meters_per_unit": 1.0
+  },
+  "object_count": 43,
+  "object_types": {
+    "MESH": 39,
+    "CAMERA": 1,
+    "LIGHT": 3
+  },
+  "objects": [
+    {
+      "name": "BDG_Continuous_Body",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Body"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Ear_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Ear_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Empty_Holster_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Empty_Holster_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Eye_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Eye_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Harness_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Harness_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Head_Sculpt",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Heavy_Bracer_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Heavy_Bracer_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Holster_Flap_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Holster_Flap_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_0_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_0_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_1_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_1_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_2_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_2_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_3_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_3_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_4_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_4_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_5_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_L_5_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_0_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_0_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_1_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_1_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_2_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_2_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_3_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_3_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_4_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_4_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_5_-1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Stitch_R_5_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "BDG_Work_Shirt",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Outfit"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "CAM_Clay_50mm",
+      "type": "CAMERA",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        -4.1799998,
+        0.788
+      ],
+      "rotation_euler_world_degrees": [
+        90.0000093,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Back_Rim",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.55,
+        2.7,
+        3.75
+      ],
+      "rotation_euler_world_degrees": [
+        46.3344153,
+        4.3e-06,
+        168.4861639
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Fill_Cool",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        2.6500001,
+        -2.05,
+        2.45
+      ],
+      "rotation_euler_world_degrees": [
+        65.5971163,
+        3.8e-06,
+        52.2750065
+      ],
+      "scale_world": [
+        0.9999999,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Key_Warm_45",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        -2.5,
+        -2.5,
+        4.5355339
+      ],
+      "rotation_euler_world_degrees": [
+        45.0000047,
+        2e-07,
+        -45.0000081
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    }
+  ],
+  "mesh_parts": {
+    "BDG_Continuous_Body": {
+      "part": "BDG_Continuous_Body",
+      "mesh_data": "BDG_Continuous_Body",
+      "vertices_base": 6098,
+      "vertices_evaluated": 6098,
+      "triangles_base": 12192,
+      "triangles_evaluated": 12192,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 355,
+          "texel_density": {
+            "mapped_pixel_area": 629802.8678,
+            "mapped_surface_m2": 3.5127384,
+            "total_surface_m2": 3.5127384,
+            "px_per_m2": 179291.14,
+            "linear_px_per_m": 423.43,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_HeadHand",
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0,
+        1
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.7873554,
+        -0.3121033,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.7873554,
+        0.3376359,
+        1.1142857
+      ],
+      "bbox_size_m": [
+        1.5747108,
+        0.6497392,
+        1.1142857
+      ]
+    },
+    "BDG_Head_Sculpt": {
+      "part": "BDG_Head_Sculpt",
+      "mesh_data": "BDG_Head_Sculpt",
+      "vertices_base": 1730,
+      "vertices_evaluated": 1730,
+      "triangles_base": 3456,
+      "triangles_evaluated": 3456,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 61,
+          "texel_density": {
+            "mapped_pixel_area": 305683.4862,
+            "mapped_surface_m2": 0.8575931,
+            "total_surface_m2": 0.8575931,
+            "px_per_m2": 356443.49,
+            "linear_px_per_m": 597.03,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2268686,
+        -0.395925,
+        1.1142857
+      ],
+      "bbox_max_m": [
+        0.2268686,
+        0.2306509,
+        1.5600001
+      ],
+      "bbox_size_m": [
+        0.4537371,
+        0.6265759,
+        0.4457144
+      ]
+    },
+    "BDG_Eye_L": {
+      "part": "BDG_Eye_L",
+      "mesh_data": "BDG_Eye_L",
+      "vertices_base": 314,
+      "vertices_evaluated": 314,
+      "triangles_base": 624,
+      "triangles_evaluated": 624,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 29,
+          "texel_density": {
+            "mapped_pixel_area": 5738.373,
+            "mapped_surface_m2": 0.0161177,
+            "total_surface_m2": 0.0161177,
+            "px_per_m2": 356028.38,
+            "linear_px_per_m": 596.68,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0909257,
+        -0.2341476,
+        1.3733963
+      ],
+      "bbox_max_m": [
+        0.1970057,
+        -0.1149794,
+        1.4239066
+      ],
+      "bbox_size_m": [
+        0.10608,
+        0.1191682,
+        0.0505103
+      ]
+    },
+    "BDG_Eye_R": {
+      "part": "BDG_Eye_R",
+      "mesh_data": "BDG_Eye_R",
+      "vertices_base": 314,
+      "vertices_evaluated": 314,
+      "triangles_base": 624,
+      "triangles_evaluated": 624,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 43,
+          "texel_density": {
+            "mapped_pixel_area": 5715.2468,
+            "mapped_surface_m2": 0.0160974,
+            "total_surface_m2": 0.0160974,
+            "px_per_m2": 355041.1,
+            "linear_px_per_m": 595.85,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1970057,
+        -0.2349912,
+        1.3733963
+      ],
+      "bbox_max_m": [
+        -0.0909257,
+        -0.1149887,
+        1.4239066
+      ],
+      "bbox_size_m": [
+        0.10608,
+        0.1200025,
+        0.0505103
+      ]
+    },
+    "BDG_Ear_L": {
+      "part": "BDG_Ear_L",
+      "mesh_data": "BDG_Ear_L",
+      "vertices_base": 292,
+      "vertices_evaluated": 292,
+      "triangles_base": 580,
+      "triangles_evaluated": 580,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 11,
+          "texel_density": {
+            "mapped_pixel_area": 3425.5971,
+            "mapped_surface_m2": 0.0096063,
+            "total_surface_m2": 0.0096063,
+            "px_per_m2": 356598.74,
+            "linear_px_per_m": 597.16,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1812402,
+        0.0611686,
+        1.4645593
+      ],
+      "bbox_max_m": [
+        0.2419687,
+        0.0928724,
+        1.5550748
+      ],
+      "bbox_size_m": [
+        0.0607284,
+        0.0317038,
+        0.0905155
+      ]
+    },
+    "BDG_Ear_R": {
+      "part": "BDG_Ear_R",
+      "mesh_data": "BDG_Ear_R",
+      "vertices_base": 292,
+      "vertices_evaluated": 292,
+      "triangles_base": 580,
+      "triangles_evaluated": 580,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 11,
+          "texel_density": {
+            "mapped_pixel_area": 3425.5966,
+            "mapped_surface_m2": 0.0096063,
+            "total_surface_m2": 0.0096063,
+            "px_per_m2": 356597.35,
+            "linear_px_per_m": 597.16,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2420309,
+        0.0611686,
+        1.4645593
+      ],
+      "bbox_max_m": [
+        -0.1813025,
+        0.0928724,
+        1.5550748
+      ],
+      "bbox_size_m": [
+        0.0607284,
+        0.0317038,
+        0.0905155
+      ]
+    },
+    "BDG_Work_Shirt": {
+      "part": "BDG_Work_Shirt",
+      "mesh_data": "BDG_Work_Shirt",
+      "vertices_base": 666,
+      "vertices_evaluated": 666,
+      "triangles_base": 1328,
+      "triangles_evaluated": 1328,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 37,
+          "texel_density": {
+            "mapped_pixel_area": 339612.5965,
+            "mapped_surface_m2": 2.2032983,
+            "total_surface_m2": 2.2032983,
+            "px_per_m2": 154138.27,
+            "linear_px_per_m": 392.6,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.5143626,
+        -0.3809798,
+        0.505
+      ],
+      "bbox_max_m": [
+        0.5143846,
+        0.3777763,
+        0.987
+      ],
+      "bbox_size_m": [
+        1.0287471,
+        0.7587561,
+        0.482
+      ]
+    },
+    "BDG_Harness_L": {
+      "part": "BDG_Harness_L",
+      "mesh_data": "BDG_Harness_L",
+      "vertices_base": 274,
+      "vertices_evaluated": 274,
+      "triangles_base": 544,
+      "triangles_evaluated": 544,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 11,
+          "texel_density": {
+            "mapped_pixel_area": 14550.0058,
+            "mapped_surface_m2": 0.0943028,
+            "total_surface_m2": 0.0943028,
+            "px_per_m2": 154290.36,
+            "linear_px_per_m": 392.8,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.117,
+        -0.401526,
+        0.529
+      ],
+      "bbox_max_m": [
+        0.297,
+        -0.1679941,
+        1.013
+      ],
+      "bbox_size_m": [
+        0.18,
+        0.2335319,
+        0.484
+      ]
+    },
+    "BDG_Stitch_L_0_-1": {
+      "part": "BDG_Stitch_L_0_-1",
+      "mesh_data": "BDG_Stitch_L_0_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6487,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154349.69,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1393463,
+        -0.403524,
+        0.5640536
+      ],
+      "bbox_max_m": [
+        0.1453464,
+        -0.399724,
+        0.5759464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_0_1": {
+      "part": "BDG_Stitch_L_0_1",
+      "mesh_data": "BDG_Stitch_L_0_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6492,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154353.86,
+            "linear_px_per_m": 392.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1833463,
+        -0.3920643,
+        0.5640536
+      ],
+      "bbox_max_m": [
+        0.1893464,
+        -0.3882643,
+        0.5759464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_1_-1": {
+      "part": "BDG_Stitch_L_1_-1",
+      "mesh_data": "BDG_Stitch_L_1_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6481,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154344.05,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1496927,
+        -0.4116864,
+        0.6412536
+      ],
+      "bbox_max_m": [
+        0.1556927,
+        -0.4078864,
+        0.6531464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_1_1": {
+      "part": "BDG_Stitch_L_1_1",
+      "mesh_data": "BDG_Stitch_L_1_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6481,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154343.63,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1936927,
+        -0.4018837,
+        0.6412536
+      ],
+      "bbox_max_m": [
+        0.1996927,
+        -0.3980837,
+        0.6531464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_2_-1": {
+      "part": "BDG_Stitch_L_2_-1",
+      "mesh_data": "BDG_Stitch_L_2_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6493,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154355.3,
+            "linear_px_per_m": 392.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1745796,
+        -0.4048053,
+        0.7184536
+      ],
+      "bbox_max_m": [
+        0.1805796,
+        -0.4010053,
+        0.7303464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_2_1": {
+      "part": "BDG_Stitch_L_2_1",
+      "mesh_data": "BDG_Stitch_L_2_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6487,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154349.4,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2185796,
+        -0.395095,
+        0.7184536
+      ],
+      "bbox_max_m": [
+        0.2245796,
+        -0.391295,
+        0.7303464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_3_-1": {
+      "part": "BDG_Stitch_L_3_-1",
+      "mesh_data": "BDG_Stitch_L_3_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6488,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154351.02,
+            "linear_px_per_m": 392.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2166777,
+        -0.3679186,
+        0.7956536
+      ],
+      "bbox_max_m": [
+        0.2226777,
+        -0.3641186,
+        0.8075464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_3_1": {
+      "part": "BDG_Stitch_L_3_1",
+      "mesh_data": "BDG_Stitch_L_3_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6488,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154350.49,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2606777,
+        -0.3505003,
+        0.7956536
+      ],
+      "bbox_max_m": [
+        0.2666777,
+        -0.3467003,
+        0.8075464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_4_-1": {
+      "part": "BDG_Stitch_L_4_-1",
+      "mesh_data": "BDG_Stitch_L_4_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6489,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154351.31,
+            "linear_px_per_m": 392.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2330392,
+        -0.3393298,
+        0.8728536
+      ],
+      "bbox_max_m": [
+        0.2390392,
+        -0.3355298,
+        0.8847464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_4_1": {
+      "part": "BDG_Stitch_L_4_1",
+      "mesh_data": "BDG_Stitch_L_4_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6487,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154349.57,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2770392,
+        -0.2927887,
+        0.8728536
+      ],
+      "bbox_max_m": [
+        0.2830392,
+        -0.2889887,
+        0.8847464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_5_-1": {
+      "part": "BDG_Stitch_L_5_-1",
+      "mesh_data": "BDG_Stitch_L_5_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6489,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154351.36,
+            "linear_px_per_m": 392.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2166253,
+        -0.2668156,
+        0.9500536
+      ],
+      "bbox_max_m": [
+        0.2226253,
+        -0.2630157,
+        0.9619464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_L_5_1": {
+      "part": "BDG_Stitch_L_5_1",
+      "mesh_data": "BDG_Stitch_L_5_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6491,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154352.89,
+            "linear_px_per_m": 392.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2606253,
+        -0.2404646,
+        0.9500536
+      ],
+      "bbox_max_m": [
+        0.2666253,
+        -0.2366645,
+        0.9619464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Empty_Holster_L": {
+      "part": "BDG_Empty_Holster_L",
+      "mesh_data": "BDG_Empty_Holster_L",
+      "vertices_base": 146,
+      "vertices_evaluated": 146,
+      "triangles_base": 288,
+      "triangles_evaluated": 288,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 5612.4743,
+            "mapped_surface_m2": 0.0363621,
+            "total_surface_m2": 0.0363621,
+            "px_per_m2": 154349.49,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2571759,
+        -0.4239391,
+        0.4966524
+      ],
+      "bbox_max_m": [
+        0.3668242,
+        -0.3632409,
+        0.6413476
+      ],
+      "bbox_size_m": [
+        0.1096483,
+        0.0606982,
+        0.1446952
+      ]
+    },
+    "BDG_Holster_Flap_L": {
+      "part": "BDG_Holster_Flap_L",
+      "mesh_data": "BDG_Holster_Flap_L",
+      "vertices_base": 114,
+      "vertices_evaluated": 114,
+      "triangles_base": 224,
+      "triangles_evaluated": 224,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 12,
+          "texel_density": {
+            "mapped_pixel_area": 1737.0132,
+            "mapped_surface_m2": 0.0112538,
+            "total_surface_m2": 0.0112538,
+            "px_per_m2": 154349.54,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2563789,
+        -0.4550978,
+        0.5892234
+      ],
+      "bbox_max_m": [
+        0.3676211,
+        -0.4320822,
+        0.6387766
+      ],
+      "bbox_size_m": [
+        0.1112422,
+        0.0230156,
+        0.0495532
+      ]
+    },
+    "BDG_Harness_R": {
+      "part": "BDG_Harness_R",
+      "mesh_data": "BDG_Harness_R",
+      "vertices_base": 274,
+      "vertices_evaluated": 274,
+      "triangles_base": 544,
+      "triangles_evaluated": 544,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 11,
+          "texel_density": {
+            "mapped_pixel_area": 14551.6541,
+            "mapped_surface_m2": 0.0943124,
+            "total_surface_m2": 0.0943124,
+            "px_per_m2": 154292.08,
+            "linear_px_per_m": 392.8,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.297,
+        -0.4014869,
+        0.529
+      ],
+      "bbox_max_m": [
+        -0.117,
+        -0.1677738,
+        1.013
+      ],
+      "bbox_size_m": [
+        0.18,
+        0.2337131,
+        0.484
+      ]
+    },
+    "BDG_Stitch_R_0_-1": {
+      "part": "BDG_Stitch_R_0_-1",
+      "mesh_data": "BDG_Stitch_R_0_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6483,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154345.7,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1893464,
+        -0.3920424,
+        0.5640536
+      ],
+      "bbox_max_m": [
+        -0.1833463,
+        -0.3882424,
+        0.5759464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_0_1": {
+      "part": "BDG_Stitch_R_0_1",
+      "mesh_data": "BDG_Stitch_R_0_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6488,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154350.28,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1453464,
+        -0.4037742,
+        0.5640536
+      ],
+      "bbox_max_m": [
+        -0.1393463,
+        -0.3999743,
+        0.5759464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_1_-1": {
+      "part": "BDG_Stitch_R_1_-1",
+      "mesh_data": "BDG_Stitch_R_1_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6471,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154334.56,
+            "linear_px_per_m": 392.85,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1996927,
+        -0.4017986,
+        0.6412536
+      ],
+      "bbox_max_m": [
+        -0.1936927,
+        -0.3979986,
+        0.6531464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_1_1": {
+      "part": "BDG_Stitch_R_1_1",
+      "mesh_data": "BDG_Stitch_R_1_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6489,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154351.85,
+            "linear_px_per_m": 392.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1556927,
+        -0.4116354,
+        0.6412536
+      ],
+      "bbox_max_m": [
+        -0.1496927,
+        -0.4078354,
+        0.6531464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_2_-1": {
+      "part": "BDG_Stitch_R_2_-1",
+      "mesh_data": "BDG_Stitch_R_2_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6483,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154346.23,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2245796,
+        -0.3949802,
+        0.7184536
+      ],
+      "bbox_max_m": [
+        -0.2185796,
+        -0.3911802,
+        0.7303464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_2_1": {
+      "part": "BDG_Stitch_R_2_1",
+      "mesh_data": "BDG_Stitch_R_2_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6483,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154345.74,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1805796,
+        -0.4047141,
+        0.7184536
+      ],
+      "bbox_max_m": [
+        -0.1745796,
+        -0.4009141,
+        0.7303464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_3_-1": {
+      "part": "BDG_Stitch_R_3_-1",
+      "mesh_data": "BDG_Stitch_R_3_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6484,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154347.24,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2666777,
+        -0.3517279,
+        0.7956536
+      ],
+      "bbox_max_m": [
+        -0.2606777,
+        -0.347928,
+        0.8075464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_3_1": {
+      "part": "BDG_Stitch_R_3_1",
+      "mesh_data": "BDG_Stitch_R_3_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.648,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154343.57,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2226777,
+        -0.3685304,
+        0.7956536
+      ],
+      "bbox_max_m": [
+        -0.2166777,
+        -0.3647304,
+        0.8075464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_4_-1": {
+      "part": "BDG_Stitch_R_4_-1",
+      "mesh_data": "BDG_Stitch_R_4_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6487,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154349.36,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2830392,
+        -0.2919732,
+        0.8728536
+      ],
+      "bbox_max_m": [
+        -0.2770392,
+        -0.2881732,
+        0.8847464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_4_1": {
+      "part": "BDG_Stitch_R_4_1",
+      "mesh_data": "BDG_Stitch_R_4_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6488,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154350.82,
+            "linear_px_per_m": 392.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2390392,
+        -0.3395759,
+        0.8728536
+      ],
+      "bbox_max_m": [
+        -0.2330392,
+        -0.3357759,
+        0.8847464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_5_-1": {
+      "part": "BDG_Stitch_R_5_-1",
+      "mesh_data": "BDG_Stitch_R_5_-1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6485,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154347.86,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2666253,
+        -0.2398829,
+        0.9500536
+      ],
+      "bbox_max_m": [
+        -0.2606253,
+        -0.2360829,
+        0.9619464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Stitch_R_5_1": {
+      "part": "BDG_Stitch_R_5_1",
+      "mesh_data": "BDG_Stitch_R_5_1",
+      "vertices_base": 26,
+      "vertices_evaluated": 26,
+      "triangles_base": 48,
+      "triangles_evaluated": 48,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 16.6485,
+            "mapped_surface_m2": 0.0001079,
+            "total_surface_m2": 0.0001079,
+            "px_per_m2": 154347.36,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2226253,
+        -0.2656605,
+        0.9500536
+      ],
+      "bbox_max_m": [
+        -0.2166253,
+        -0.2618605,
+        0.9619464
+      ],
+      "bbox_size_m": [
+        0.006,
+        0.0038,
+        0.0118928
+      ]
+    },
+    "BDG_Empty_Holster_R": {
+      "part": "BDG_Empty_Holster_R",
+      "mesh_data": "BDG_Empty_Holster_R",
+      "vertices_base": 146,
+      "vertices_evaluated": 146,
+      "triangles_base": 288,
+      "triangles_evaluated": 288,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 5612.4764,
+            "mapped_surface_m2": 0.0363621,
+            "total_surface_m2": 0.0363621,
+            "px_per_m2": 154349.55,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.3668242,
+        -0.4212054,
+        0.4966524
+      ],
+      "bbox_max_m": [
+        -0.2571759,
+        -0.3605072,
+        0.6413476
+      ],
+      "bbox_size_m": [
+        0.1096483,
+        0.0606982,
+        0.1446952
+      ]
+    },
+    "BDG_Holster_Flap_R": {
+      "part": "BDG_Holster_Flap_R",
+      "mesh_data": "BDG_Holster_Flap_R",
+      "vertices_base": 114,
+      "vertices_evaluated": 114,
+      "triangles_base": 224,
+      "triangles_evaluated": 224,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 12,
+          "texel_density": {
+            "mapped_pixel_area": 1737.0126,
+            "mapped_surface_m2": 0.0112538,
+            "total_surface_m2": 0.0112538,
+            "px_per_m2": 154349.48,
+            "linear_px_per_m": 392.87,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.3676211,
+        -0.4523641,
+        0.5892234
+      ],
+      "bbox_max_m": [
+        -0.2563789,
+        -0.4293485,
+        0.6387766
+      ],
+      "bbox_size_m": [
+        0.1112422,
+        0.0230156,
+        0.0495532
+      ]
+    },
+    "BDG_Heavy_Bracer_L": {
+      "part": "BDG_Heavy_Bracer_L",
+      "mesh_data": "BDG_Heavy_Bracer_L",
+      "vertices_base": 308,
+      "vertices_evaluated": 308,
+      "triangles_base": 616,
+      "triangles_evaluated": 616,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 21,
+          "texel_density": {
+            "mapped_pixel_area": 18564.5241,
+            "mapped_surface_m2": 0.1202855,
+            "total_surface_m2": 0.1202855,
+            "px_per_m2": 154337.14,
+            "linear_px_per_m": 392.86,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.5279105,
+        -0.1074648,
+        0.76575
+      ],
+      "bbox_max_m": [
+        0.817369,
+        0.1608247,
+        0.83425
+      ],
+      "bbox_size_m": [
+        0.2894585,
+        0.2682894,
+        0.0685
+      ]
+    },
+    "BDG_Heavy_Bracer_R": {
+      "part": "BDG_Heavy_Bracer_R",
+      "mesh_data": "BDG_Heavy_Bracer_R",
+      "vertices_base": 308,
+      "vertices_evaluated": 308,
+      "triangles_base": 616,
+      "triangles_evaluated": 616,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 27,
+          "texel_density": {
+            "mapped_pixel_area": 18565.3851,
+            "mapped_surface_m2": 0.1202911,
+            "total_surface_m2": 0.1202911,
+            "px_per_m2": 154337.09,
+            "linear_px_per_m": 392.86,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.8173718,
+        -0.1075085,
+        0.76575
+      ],
+      "bbox_max_m": [
+        -0.5280665,
+        0.1608425,
+        0.83425
+      ],
+      "bbox_size_m": [
+        0.2893053,
+        0.268351,
+        0.0685
+      ]
+    }
+  },
+  "active_scene_triangles_base": 23880,
+  "active_scene_triangles_evaluated": 23880,
+  "active_scene_mesh_bbox_m": {
+    "min": [
+      -0.8173718,
+      -0.4550978,
+      0.0
+    ],
+    "max": [
+      0.817369,
+      0.3777763,
+      1.5600001
+    ],
+    "size": [
+      1.6347408,
+      0.8328741,
+      1.5600001
+    ]
+  },
+  "character_objects": [
+    "BDG_Continuous_Body",
+    "BDG_Head_Sculpt",
+    "BDG_Eye_L",
+    "BDG_Eye_R",
+    "BDG_Ear_L",
+    "BDG_Ear_R",
+    "BDG_Work_Shirt",
+    "BDG_Harness_L",
+    "BDG_Stitch_L_0_-1",
+    "BDG_Stitch_L_0_1",
+    "BDG_Stitch_L_1_-1",
+    "BDG_Stitch_L_1_1",
+    "BDG_Stitch_L_2_-1",
+    "BDG_Stitch_L_2_1",
+    "BDG_Stitch_L_3_-1",
+    "BDG_Stitch_L_3_1",
+    "BDG_Stitch_L_4_-1",
+    "BDG_Stitch_L_4_1",
+    "BDG_Stitch_L_5_-1",
+    "BDG_Stitch_L_5_1",
+    "BDG_Empty_Holster_L",
+    "BDG_Holster_Flap_L",
+    "BDG_Harness_R",
+    "BDG_Stitch_R_0_-1",
+    "BDG_Stitch_R_0_1",
+    "BDG_Stitch_R_1_-1",
+    "BDG_Stitch_R_1_1",
+    "BDG_Stitch_R_2_-1",
+    "BDG_Stitch_R_2_1",
+    "BDG_Stitch_R_3_-1",
+    "BDG_Stitch_R_3_1",
+    "BDG_Stitch_R_4_-1",
+    "BDG_Stitch_R_4_1",
+    "BDG_Stitch_R_5_-1",
+    "BDG_Stitch_R_5_1",
+    "BDG_Empty_Holster_R",
+    "BDG_Holster_Flap_R",
+    "BDG_Heavy_Bracer_L",
+    "BDG_Heavy_Bracer_R"
+  ],
+  "armature_count": 0,
+  "armatures": [],
+  "shape_key_count_excluding_basis": 0,
+  "material_count": 2,
+  "materials": [
+    {
+      "name": "MAT_CHR_BDG_BodyOutfit",
+      "on_objects": [
+        "BDG_Continuous_Body",
+        "BDG_Empty_Holster_L",
+        "BDG_Empty_Holster_R",
+        "BDG_Harness_L",
+        "BDG_Harness_R",
+        "BDG_Heavy_Bracer_L",
+        "BDG_Heavy_Bracer_R",
+        "BDG_Holster_Flap_L",
+        "BDG_Holster_Flap_R",
+        "BDG_Stitch_L_0_-1",
+        "BDG_Stitch_L_0_1",
+        "BDG_Stitch_L_1_-1",
+        "BDG_Stitch_L_1_1",
+        "BDG_Stitch_L_2_-1",
+        "BDG_Stitch_L_2_1",
+        "BDG_Stitch_L_3_-1",
+        "BDG_Stitch_L_3_1",
+        "BDG_Stitch_L_4_-1",
+        "BDG_Stitch_L_4_1",
+        "BDG_Stitch_L_5_-1",
+        "BDG_Stitch_L_5_1",
+        "BDG_Stitch_R_0_-1",
+        "BDG_Stitch_R_0_1",
+        "BDG_Stitch_R_1_-1",
+        "BDG_Stitch_R_1_1",
+        "BDG_Stitch_R_2_-1",
+        "BDG_Stitch_R_2_1",
+        "BDG_Stitch_R_3_-1",
+        "BDG_Stitch_R_3_1",
+        "BDG_Stitch_R_4_-1",
+        "BDG_Stitch_R_4_1",
+        "BDG_Stitch_R_5_-1",
+        "BDG_Stitch_R_5_1",
+        "BDG_Work_Shirt"
+      ],
+      "shared_between_parts": true,
+      "node_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 3,
+        "SEPARATE_COLOR": 1,
+        "MATH": 1,
+        "NORMAL_MAP": 1
+      },
+      "node_paths": [
+        "Principled BSDF",
+        "Material Output",
+        "Image Texture",
+        "Image Texture.001",
+        "Image Texture.002",
+        "Separate Color",
+        "Math",
+        "Normal Map"
+      ]
+    },
+    {
+      "name": "MAT_CHR_BDG_HeadHand",
+      "on_objects": [
+        "BDG_Continuous_Body",
+        "BDG_Ear_L",
+        "BDG_Ear_R",
+        "BDG_Eye_L",
+        "BDG_Eye_R",
+        "BDG_Head_Sculpt"
+      ],
+      "shared_between_parts": true,
+      "node_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 3,
+        "SEPARATE_COLOR": 1,
+        "MATH": 1,
+        "NORMAL_MAP": 1
+      },
+      "node_paths": [
+        "Principled BSDF",
+        "Material Output",
+        "Image Texture",
+        "Image Texture.001",
+        "Image Texture.002",
+        "Separate Color",
+        "Math",
+        "Normal Map"
+      ]
+    }
+  ],
+  "texture_count": 6,
+  "images": [
+    {
+      "name": "T_CHR_BDG_BodyOutfit_BaseColor.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "sRGB",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\BDG\\T_CHR_BDG_BodyOutfit_BaseColor.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_BDG_BodyOutfit_Mask.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\BDG\\T_CHR_BDG_BodyOutfit_Mask.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_BDG_BodyOutfit_Normal.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\BDG\\T_CHR_BDG_BodyOutfit_Normal.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_BDG_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_BDG_HeadHand_BaseColor.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "sRGB",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\BDG\\T_CHR_BDG_HeadHand_BaseColor.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_BDG_HeadHand"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_BDG_HeadHand_Mask.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\BDG\\T_CHR_BDG_HeadHand_Mask.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_BDG_HeadHand"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_BDG_HeadHand_Normal.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\BDG\\T_CHR_BDG_HeadHand_Normal.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_BDG_HeadHand"
+      ],
+      "placeholder": false
+    }
+  ],
+  "character_measurements": {
+    "bbox_min_m": [
+      -0.8173718,
+      -0.4550978,
+      0.0
+    ],
+    "bbox_max_m": [
+      0.817369,
+      0.3777763,
+      1.5600001
+    ],
+    "bbox_size_m": [
+      1.6347408,
+      0.8328741,
+      1.5600001
+    ],
+    "root_or_body_origin_object": "BDG_Continuous_Body",
+    "root_or_body_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_center_m": [
+      0.0,
+      -0.0516545,
+      0.0
+    ],
+    "origin_minus_foot_center_m": [
+      0.0,
+      0.0516545,
+      0.0
+    ],
+    "origin_within_2cm_of_foot_center": false,
+    "ground_within_2cm_of_zero": true,
+    "expected_front_axis": "-Y",
+    "front_axis_evidence": {
+      "eye_minus_skull_center_y_m": -0.092348,
+      "inferred_axis": "-Y"
+    },
+    "root_local_axes_world": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "triangles_evaluated": 23880,
+    "key_region_intersections": {
+      "threshold_m": 0.001,
+      "abdomen_shirt_hem": {
+        "status": "estimated",
+        "penetrating_vertex_count": 4,
+        "candidate_vertex_count": 364,
+        "by_pair": [
+          {
+            "source": "BDG_Continuous_Body",
+            "target": "BDG_Work_Shirt",
+            "count": 4
+          }
+        ],
+        "method": "front_projection_lower_20_percent"
+      },
+      "shoulder_mantle": {
+        "status": "not_applicable",
+        "penetrating_vertex_count": null,
+        "reason": "未识别到独立的候选表面"
+      },
+      "eyelid_eyeball": {
+        "status": "estimated",
+        "penetrating_vertex_count": 0,
+        "candidate_vertex_count": 32,
+        "open_eye_targets": [],
+        "by_pair": [
+          {
+            "source": "BDG_Head_Sculpt",
+            "target": "BDG_Eye_L",
+            "explicit_lid_group": false,
+            "count": 0
+          },
+          {
+            "source": "BDG_Head_Sculpt",
+            "target": "BDG_Eye_R",
+            "explicit_lid_group": false,
+            "count": 0
+          }
+        ],
+        "method": "closed_eye_ray_parity; eye_aabb limits fallback facial vertices"
+      },
+      "finger_palm": {
+        "status": "self_intersection_screen",
+        "penetrating_vertex_count": null,
+        "intersection_candidate_vertex_count": 0,
+        "intersecting_nonadjacent_triangle_pairs": 0,
+        "candidate_vertex_count": 1652,
+        "reason": "手指和手掌共用连续拓扑，无法定义两个独立体积；列交叠三角形关联顶点，供复核"
+      }
+    }
+  }
+}

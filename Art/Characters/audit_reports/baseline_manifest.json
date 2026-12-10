@@ -1,0 +1,146 @@
+[
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH02_HIP_clay.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH02_HIP_clay_baseline.blend",
+    "sha256": "5DDD71E5C306AE08AC984B44D8AABAB8EB9BA202C9D95B3F2BF9E159C736B2C0",
+    "size_bytes": 385362,
+    "modified": "2026-12-07T22:45:00.9804634+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH02_HIP_textured.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH02_HIP_textured_baseline.blend",
+    "sha256": "3943ACB50711A95482DA8565F0B24E648B22BCC91671BC02354CE98038C45B1C",
+    "size_bytes": 564421,
+    "modified": "2026-12-07T23:45:41.3787519+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH03_GRY_clay.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH03_GRY_clay_baseline.blend",
+    "sha256": "7D0DBFF62ACDEA2D8F5C1E9ACAD466D6C067618C7177072C32A45BCC1D16DB7D",
+    "size_bytes": 358091,
+    "modified": "2026-12-07T22:43:19.1554404+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH03_GRY_textured.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH03_GRY_textured_baseline.blend",
+    "sha256": "0E095FB9BD6939004ED7085FAAB0FFF5EA0825E9EBBF2325725C4EA4E7C397AE",
+    "size_bytes": 520264,
+    "modified": "2026-12-07T23:46:48.0843130+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH04_RAV_clay.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH04_RAV_clay_baseline.blend",
+    "sha256": "70F75D5621583BF00C5E5297DE03D6195BC39ED4B2A25F8F853782415F99365E",
+    "size_bytes": 368236,
+    "modified": "2026-12-07T22:43:31.9500163+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH04_RAV_textured.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH04_RAV_textured_baseline.blend",
+    "sha256": "51C83EBF56FA661991C9D3DBE64957DC215B3C2EEC930D842ABE953F7D413CBA",
+    "size_bytes": 541217,
+    "modified": "2026-12-07T23:47:53.1318188+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH05_STG_clay.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH05_STG_clay_baseline.blend",
+    "sha256": "B509365F2C0015DFE655C70E5CA114BB2552CB1BB5706BA3B0C65961A58483D2",
+    "size_bytes": 374488,
+    "modified": "2026-12-07T22:43:45.2084189+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH05_STG_textured.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH05_STG_textured_baseline.blend",
+    "sha256": "BC88CAF0CC57CAC2FE3E995C383EDCDB3313B9D5FA0422F1396C54CDB6EB53F2",
+    "size_bytes": 548425,
+    "modified": "2026-12-07T23:45:24.9244820+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH06_BDG_clay.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH06_BDG_clay_baseline.blend",
+    "sha256": "1C45D240A4312246F221EAC24414142B96C7182CFA3FB6C8C23FBB66059FCDAD",
+    "size_bytes": 374777,
+    "modified": "2026-12-07T22:43:58.7481744+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH06_BDG_textured.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH06_BDG_textured_baseline.blend",
+    "sha256": "040E3AEA3D89556C5B63766AD1F0A4C6380EEDB0DAC5E1FDCF66F7609F5416E0",
+    "size_bytes": 564268,
+    "modified": "2026-12-07T23:46:18.3197030+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH07_LNX_clay.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH07_LNX_clay_baseline.blend",
+    "sha256": "86B34DD3C07557375BDB1507AF17B24377006B92E5AC7EA1D522B6C236628931",
+    "size_bytes": 374623,
+    "modified": "2026-12-07T22:45:41.9769808+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH07_LNX_textured.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH07_LNX_textured_baseline.blend",
+    "sha256": "D3ABAAD1AC259D65980F77630BEE6D50A543669DDDB3DEE9B6204E06333F6047",
+    "size_bytes": 557299,
+    "modified": "2026-12-07T23:47:27.0528108+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\BluffHouse_Characters.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\BluffHouse_Characters_baseline.blend",
+    "sha256": "140C96CE21D5FBAEB9BA6173622BFDF3D575B80AAE3F0E374B95A44656A2E7A5",
+    "size_bytes": 711645,
+    "modified": "2026-12-07T18:02:50.4517914+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\CH01_WAL_ref_v2.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH01_WAL_ref_v2_baseline.blend",
+    "sha256": "C009B5CAEC2710635958FC94E632211416E10100582B13DAC4D2B4D15F61BF60",
+    "size_bytes": 499811,
+    "modified": "2026-12-07T20:49:22.4901578+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\CH01_WAL_v2_rigged.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH01_WAL_v2_rigged_baseline.blend",
+    "sha256": "8494118F6F5E0775A0F39236DD4FBB4E3E1A0E2AC3548A994C29120E2AC12D3A",
+    "size_bytes": 951134,
+    "modified": "2026-12-07T21:46:36.8265839+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\CH01_WAL_v2_textured.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\CH01_WAL_v2_textured_baseline.blend",
+    "sha256": "7971375F1882C10416417C3A848C17BC2E57D66D27A07A6FB1FC262614FD0A82",
+    "size_bytes": 937990,
+    "modified": "2026-12-07T21:14:56.8043527+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\M1.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\M1_baseline.blend",
+    "sha256": "5B44C140B965748EDFB368E42A00F8AD5007D32EACA621BAA13873732CF644DD",
+    "size_bytes": 6911348,
+    "modified": "2026-12-07T18:58:57.7330595+08:00",
+    "read_only": true
+  },
+  {
+    "source": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\M2a.blend",
+    "baseline": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\baseline_audit\\M2a_baseline.blend",
+    "sha256": "B4855332278F6AEFD595F77589BB411D42F28D64A31B9147A81E019E78F4BBD7",
+    "size_bytes": 322433,
+    "modified": "2026-12-07T19:56:59.3564765+08:00",
+    "read_only": true
+  }
+]

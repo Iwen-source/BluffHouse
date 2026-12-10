@@ -1,0 +1,2520 @@
+{
+  "schema_version": 1,
+  "blender": "5.3.0",
+  "file": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\CH01_WAL_v2_textured.blend",
+  "role_codes": [
+    "CH01"
+  ],
+  "scene": "CH01_WAL_Original_Port_Tavern_PBR",
+  "frame": 1,
+  "scenes": {
+    "CH01_WAL_Original_Port_Tavern_PBR": 25
+  },
+  "units": {
+    "system": "METRIC",
+    "length": "METERS",
+    "meters_per_unit": 1.0
+  },
+  "object_count": 25,
+  "object_types": {
+    "CAMERA": 1,
+    "LIGHT": 3,
+    "MESH": 20,
+    "EMPTY": 1
+  },
+  "objects": [
+    {
+      "name": "CAM_WAL_V2_50mm",
+      "type": "CAMERA",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        -4.0,
+        1.0
+      ],
+      "rotation_euler_world_degrees": [
+        90.0000093,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Back_Rim",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.55,
+        2.7,
+        3.75
+      ],
+      "rotation_euler_world_degrees": [
+        46.3344153,
+        4.3e-06,
+        168.4861639
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Fill_Cool",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        2.6500001,
+        -2.05,
+        2.45
+      ],
+      "rotation_euler_world_degrees": [
+        65.5971163,
+        3.8e-06,
+        52.2750065
+      ],
+      "scale_world": [
+        0.9999999,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Key_Warm_45",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        -2.5,
+        -2.5,
+        4.5355339
+      ],
+      "rotation_euler_world_degrees": [
+        45.0000047,
+        2e-07,
+        -45.0000081
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Anchor_Relief",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc_BeltAnchor"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Belt_Tankard_Hanger",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc_BeltAnchor"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Body_Hands",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Body"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Bracer_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc_Bracers"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Bracer_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc_Bracers"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Buckle_Plate",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc_BeltAnchor"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Eye_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head_Mustache_Tusks"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Eye_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head_Mustache_Tusks"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Fur_Asymmetric_Mantle",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc_FurShoulder"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Head_Sculpt",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head_Mustache_Tusks"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Mustache_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head_Mustache_Tusks"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Mustache_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head_Mustache_Tusks"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Sailor_Cap",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc_Hat"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Tankard_Detachable",
+      "type": "EMPTY",
+      "in_active_scene": true,
+      "collections": [
+        "Prop_Tankard"
+      ],
+      "parent": null,
+      "origin_m": [
+        -0.522,
+        0.372,
+        0.545
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Tankard_Handle",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Prop_Tankard"
+      ],
+      "parent": "WAL_Tankard_Detachable",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Tankard_Iron_Lower",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Prop_Tankard"
+      ],
+      "parent": "WAL_Tankard_Detachable",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Tankard_Iron_Upper",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Prop_Tankard"
+      ],
+      "parent": "WAL_Tankard_Detachable",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Tankard_Staves",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Prop_Tankard"
+      ],
+      "parent": "WAL_Tankard_Detachable",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Tusk_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head_Mustache_Tusks"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Tusk_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head_Mustache_Tusks"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "WAL_Wide_Belt",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc_BeltAnchor"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    }
+  ],
+  "mesh_parts": {
+    "WAL_Body_Hands": {
+      "part": "WAL_Body_Hands",
+      "mesh_data": "WAL_Body_Hands",
+      "vertices_base": 7010,
+      "vertices_evaluated": 7010,
+      "triangles_base": 14016,
+      "triangles_evaluated": 14016,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 240,
+          "texel_density": {
+            "mapped_pixel_area": 1263128.2245,
+            "mapped_surface_m2": 5.5629671,
+            "total_surface_m2": 5.5629671,
+            "px_per_m2": 227060.17,
+            "linear_px_per_m": 476.51,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_HeadHand",
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0,
+        1
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.8166158,
+        -0.4591646,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.8166158,
+        0.4328665,
+        1.4265941
+      ],
+      "bbox_size_m": [
+        1.6332316,
+        0.8920311,
+        1.4265941
+      ]
+    },
+    "WAL_Head_Sculpt": {
+      "part": "WAL_Head_Sculpt",
+      "mesh_data": "WAL_Head_Sculpt",
+      "vertices_base": 3338,
+      "vertices_evaluated": 3338,
+      "triangles_base": 6672,
+      "triangles_evaluated": 6672,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 39,
+          "texel_density": {
+            "mapped_pixel_area": 1383493.9402,
+            "mapped_surface_m2": 1.1256067,
+            "total_surface_m2": 1.1256067,
+            "px_per_m2": 1229109.56,
+            "linear_px_per_m": 1108.65,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.29,
+        -0.4524239,
+        1.328246
+      ],
+      "bbox_max_m": [
+        0.29,
+        0.2385515,
+        1.8199999
+      ],
+      "bbox_size_m": [
+        0.58,
+        0.6909754,
+        0.4917539
+      ]
+    },
+    "WAL_Eye_L": {
+      "part": "WAL_Eye_L",
+      "mesh_data": "WAL_Eye_L",
+      "vertices_base": 338,
+      "vertices_evaluated": 338,
+      "triangles_base": 672,
+      "triangles_evaluated": 672,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 36,
+          "texel_density": {
+            "mapped_pixel_area": 21654.5183,
+            "mapped_surface_m2": 0.0176443,
+            "total_surface_m2": 0.0176443,
+            "px_per_m2": 1227284.18,
+            "linear_px_per_m": 1107.83,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.072,
+        -0.272862,
+        1.6229049
+      ],
+      "bbox_max_m": [
+        0.18,
+        -0.1820624,
+        1.6748351
+      ],
+      "bbox_size_m": [
+        0.108,
+        0.0907996,
+        0.0519302
+      ]
+    },
+    "WAL_Mustache_L": {
+      "part": "WAL_Mustache_L",
+      "mesh_data": "WAL_Mustache_L",
+      "vertices_base": 478,
+      "vertices_evaluated": 478,
+      "triangles_base": 952,
+      "triangles_evaluated": 952,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 40,
+          "texel_density": {
+            "mapped_pixel_area": 85911.1034,
+            "mapped_surface_m2": 0.0702477,
+            "total_surface_m2": 0.0702477,
+            "px_per_m2": 1222974.43,
+            "linear_px_per_m": 1105.88,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.008,
+        -0.5051932,
+        1.4051872
+      ],
+      "bbox_max_m": [
+        0.2570001,
+        -0.3521764,
+        1.5625565
+      ],
+      "bbox_size_m": [
+        0.2490001,
+        0.1530168,
+        0.1573693
+      ]
+    },
+    "WAL_Tusk_L": {
+      "part": "WAL_Tusk_L",
+      "mesh_data": "WAL_Tusk_L",
+      "vertices_base": 332,
+      "vertices_evaluated": 332,
+      "triangles_base": 660,
+      "triangles_evaluated": 660,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 47994.2405,
+            "mapped_surface_m2": 0.039018,
+            "total_surface_m2": 0.039018,
+            "px_per_m2": 1230054.59,
+            "linear_px_per_m": 1109.08,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.116,
+        -0.53,
+        1.2346432
+      ],
+      "bbox_max_m": [
+        0.191,
+        -0.418,
+        1.4569045
+      ],
+      "bbox_size_m": [
+        0.075,
+        0.112,
+        0.2222613
+      ]
+    },
+    "WAL_Eye_R": {
+      "part": "WAL_Eye_R",
+      "mesh_data": "WAL_Eye_R",
+      "vertices_base": 338,
+      "vertices_evaluated": 338,
+      "triangles_base": 672,
+      "triangles_evaluated": 672,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 47,
+          "texel_density": {
+            "mapped_pixel_area": 21665.1271,
+            "mapped_surface_m2": 0.0176675,
+            "total_surface_m2": 0.0176675,
+            "px_per_m2": 1226273.44,
+            "linear_px_per_m": 1107.37,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.18,
+        -0.2743534,
+        1.6229049
+      ],
+      "bbox_max_m": [
+        -0.072,
+        -0.1824138,
+        1.6748351
+      ],
+      "bbox_size_m": [
+        0.108,
+        0.0919396,
+        0.0519302
+      ]
+    },
+    "WAL_Mustache_R": {
+      "part": "WAL_Mustache_R",
+      "mesh_data": "WAL_Mustache_R",
+      "vertices_base": 478,
+      "vertices_evaluated": 478,
+      "triangles_base": 952,
+      "triangles_evaluated": 952,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 37,
+          "texel_density": {
+            "mapped_pixel_area": 85823.3932,
+            "mapped_surface_m2": 0.0701487,
+            "total_surface_m2": 0.0701487,
+            "px_per_m2": 1223448.69,
+            "linear_px_per_m": 1106.1,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2570001,
+        -0.5062556,
+        1.4051872
+      ],
+      "bbox_max_m": [
+        -0.008,
+        -0.351563,
+        1.5625565
+      ],
+      "bbox_size_m": [
+        0.2490001,
+        0.1546926,
+        0.1573693
+      ]
+    },
+    "WAL_Tusk_R": {
+      "part": "WAL_Tusk_R",
+      "mesh_data": "WAL_Tusk_R",
+      "vertices_base": 332,
+      "vertices_evaluated": 332,
+      "triangles_base": 660,
+      "triangles_evaluated": 660,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 47994.2425,
+            "mapped_surface_m2": 0.039018,
+            "total_surface_m2": 0.039018,
+            "px_per_m2": 1230054.64,
+            "linear_px_per_m": 1109.08,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.191,
+        -0.53,
+        1.2346432
+      ],
+      "bbox_max_m": [
+        -0.116,
+        -0.418,
+        1.4569045
+      ],
+      "bbox_size_m": [
+        0.075,
+        0.112,
+        0.2222613
+      ]
+    },
+    "WAL_Fur_Asymmetric_Mantle": {
+      "part": "WAL_Fur_Asymmetric_Mantle",
+      "mesh_data": "WAL_Fur_Asymmetric_Mantle",
+      "vertices_base": 1704,
+      "vertices_evaluated": 1704,
+      "triangles_base": 3404,
+      "triangles_evaluated": 3404,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 114,
+          "texel_density": {
+            "mapped_pixel_area": 94911.4766,
+            "mapped_surface_m2": 0.915965,
+            "total_surface_m2": 0.915965,
+            "px_per_m2": 103619.11,
+            "linear_px_per_m": 321.9,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.3478395,
+        -0.260198,
+        1.1401848
+      ],
+      "bbox_max_m": [
+        0.7986847,
+        0.5506846,
+        1.3430001
+      ],
+      "bbox_size_m": [
+        1.1465242,
+        0.8108826,
+        0.2028153
+      ]
+    },
+    "WAL_Wide_Belt": {
+      "part": "WAL_Wide_Belt",
+      "mesh_data": "WAL_Wide_Belt",
+      "vertices_base": 1080,
+      "vertices_evaluated": 1080,
+      "triangles_base": 2160,
+      "triangles_evaluated": 2160,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 25,
+          "texel_density": {
+            "mapped_pixel_area": 59838.0512,
+            "mapped_surface_m2": 0.5756703,
+            "total_surface_m2": 0.5756703,
+            "px_per_m2": 103945.01,
+            "linear_px_per_m": 322.41,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.4992935,
+        -0.4813832,
+        0.56914
+      ],
+      "bbox_max_m": [
+        0.4992898,
+        0.2921415,
+        0.69486
+      ],
+      "bbox_size_m": [
+        0.9985833,
+        0.7735247,
+        0.12572
+      ]
+    },
+    "WAL_Buckle_Plate": {
+      "part": "WAL_Buckle_Plate",
+      "mesh_data": "WAL_Buckle_Plate",
+      "vertices_base": 322,
+      "vertices_evaluated": 322,
+      "triangles_base": 640,
+      "triangles_evaluated": 640,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 13,
+          "texel_density": {
+            "mapped_pixel_area": 5451.599,
+            "mapped_surface_m2": 0.0524718,
+            "total_surface_m2": 0.0524718,
+            "px_per_m2": 103895.74,
+            "linear_px_per_m": 322.33,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1,
+        -0.5236596,
+        0.556
+      ],
+      "bbox_max_m": [
+        0.1,
+        -0.482,
+        0.67
+      ],
+      "bbox_size_m": [
+        0.2,
+        0.0416597,
+        0.114
+      ]
+    },
+    "WAL_Anchor_Relief": {
+      "part": "WAL_Anchor_Relief",
+      "mesh_data": "WAL_Anchor_Relief",
+      "vertices_base": 87,
+      "vertices_evaluated": 87,
+      "triangles_base": 170,
+      "triangles_evaluated": 170,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 28,
+          "texel_density": {
+            "mapped_pixel_area": 1866.1037,
+            "mapped_surface_m2": 0.0179526,
+            "total_surface_m2": 0.0179526,
+            "px_per_m2": 103946.31,
+            "linear_px_per_m": 322.41,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.063,
+        -0.540729,
+        0.566
+      ],
+      "bbox_max_m": [
+        0.063,
+        -0.52,
+        0.656
+      ],
+      "bbox_size_m": [
+        0.126,
+        0.020729,
+        0.09
+      ]
+    },
+    "WAL_Belt_Tankard_Hanger": {
+      "part": "WAL_Belt_Tankard_Hanger",
+      "mesh_data": "WAL_Belt_Tankard_Hanger",
+      "vertices_base": 384,
+      "vertices_evaluated": 384,
+      "triangles_base": 768,
+      "triangles_evaluated": 768,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 14,
+          "texel_density": {
+            "mapped_pixel_area": 777.5088,
+            "mapped_surface_m2": 0.007482,
+            "total_surface_m2": 0.007482,
+            "px_per_m2": 103917.84,
+            "linear_px_per_m": 322.36,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.439,
+        0.255,
+        0.644
+      ],
+      "bbox_max_m": [
+        -0.383,
+        0.311,
+        0.722
+      ],
+      "bbox_size_m": [
+        0.056,
+        0.056,
+        0.078
+      ]
+    },
+    "WAL_Bracer_L": {
+      "part": "WAL_Bracer_L",
+      "mesh_data": "WAL_Bracer_L",
+      "vertices_base": 448,
+      "vertices_evaluated": 448,
+      "triangles_base": 896,
+      "triangles_evaluated": 896,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 18,
+          "texel_density": {
+            "mapped_pixel_area": 17577.1235,
+            "mapped_surface_m2": 0.1691061,
+            "total_surface_m2": 0.1691061,
+            "px_per_m2": 103941.4,
+            "linear_px_per_m": 322.4,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.5161795,
+        -0.0976659,
+        0.929
+      ],
+      "bbox_max_m": [
+        0.8073803,
+        0.1675036,
+        1.051
+      ],
+      "bbox_size_m": [
+        0.2912008,
+        0.2651694,
+        0.122
+      ]
+    },
+    "WAL_Bracer_R": {
+      "part": "WAL_Bracer_R",
+      "mesh_data": "WAL_Bracer_R",
+      "vertices_base": 448,
+      "vertices_evaluated": 448,
+      "triangles_base": 896,
+      "triangles_evaluated": 896,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 20,
+          "texel_density": {
+            "mapped_pixel_area": 17572.4325,
+            "mapped_surface_m2": 0.1690602,
+            "total_surface_m2": 0.1690602,
+            "px_per_m2": 103941.89,
+            "linear_px_per_m": 322.4,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.8075355,
+        -0.0977875,
+        0.929
+      ],
+      "bbox_max_m": [
+        -0.5162708,
+        0.1675153,
+        1.051
+      ],
+      "bbox_size_m": [
+        0.2912647,
+        0.2653028,
+        0.122
+      ]
+    },
+    "WAL_Sailor_Cap": {
+      "part": "WAL_Sailor_Cap",
+      "mesh_data": "WAL_Sailor_Cap",
+      "vertices_base": 1794,
+      "vertices_evaluated": 1794,
+      "triangles_base": 3584,
+      "triangles_evaluated": 3584,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 31,
+          "texel_density": {
+            "mapped_pixel_area": 42655.347,
+            "mapped_surface_m2": 0.4103679,
+            "total_surface_m2": 0.4103679,
+            "px_per_m2": 103944.16,
+            "linear_px_per_m": 322.4,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2158881,
+        -0.2290058,
+        1.6840557
+      ],
+      "bbox_max_m": [
+        0.2247023,
+        0.1596917,
+        1.8852286
+      ],
+      "bbox_size_m": [
+        0.4405903,
+        0.3886975,
+        0.2011729
+      ]
+    },
+    "WAL_Tankard_Staves": {
+      "part": "WAL_Tankard_Staves",
+      "mesh_data": "WAL_Tankard_Staves",
+      "vertices_base": 2018,
+      "vertices_evaluated": 2018,
+      "triangles_base": 4032,
+      "triangles_evaluated": 4032,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 23,
+          "texel_density": {
+            "mapped_pixel_area": 37305.1676,
+            "mapped_surface_m2": 0.3588895,
+            "total_surface_m2": 0.3588895,
+            "px_per_m2": 103946.11,
+            "linear_px_per_m": 322.41,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.6377125,
+        0.2562876,
+        0.422
+      ],
+      "bbox_max_m": [
+        -0.4062876,
+        0.4877124,
+        0.68
+      ],
+      "bbox_size_m": [
+        0.2314249,
+        0.2314249,
+        0.258
+      ]
+    },
+    "WAL_Tankard_Iron_Lower": {
+      "part": "WAL_Tankard_Iron_Lower",
+      "mesh_data": "WAL_Tankard_Iron_Lower",
+      "vertices_base": 384,
+      "vertices_evaluated": 384,
+      "triangles_base": 768,
+      "triangles_evaluated": 768,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 14,
+          "texel_density": {
+            "mapped_pixel_area": 5112.3395,
+            "mapped_surface_m2": 0.0491823,
+            "total_surface_m2": 0.0491823,
+            "px_per_m2": 103946.7,
+            "linear_px_per_m": 322.41,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.648,
+        0.246,
+        0.4515
+      ],
+      "bbox_max_m": [
+        -0.396,
+        0.498,
+        0.4785
+      ],
+      "bbox_size_m": [
+        0.252,
+        0.252,
+        0.027
+      ]
+    },
+    "WAL_Tankard_Iron_Upper": {
+      "part": "WAL_Tankard_Iron_Upper",
+      "mesh_data": "WAL_Tankard_Iron_Upper",
+      "vertices_base": 384,
+      "vertices_evaluated": 384,
+      "triangles_base": 768,
+      "triangles_evaluated": 768,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 14,
+          "texel_density": {
+            "mapped_pixel_area": 4943.8277,
+            "mapped_surface_m2": 0.0475611,
+            "total_surface_m2": 0.0475611,
+            "px_per_m2": 103946.78,
+            "linear_px_per_m": 322.41,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.644,
+        0.25,
+        0.6195
+      ],
+      "bbox_max_m": [
+        -0.4,
+        0.494,
+        0.6465
+      ],
+      "bbox_size_m": [
+        0.244,
+        0.244,
+        0.027
+      ]
+    },
+    "WAL_Tankard_Handle": {
+      "part": "WAL_Tankard_Handle",
+      "mesh_data": "WAL_Tankard_Handle",
+      "vertices_base": 296,
+      "vertices_evaluated": 296,
+      "triangles_base": 588,
+      "triangles_evaluated": 588,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 12,
+          "texel_density": {
+            "mapped_pixel_area": 2207.9293,
+            "mapped_surface_m2": 0.0212409,
+            "total_surface_m2": 0.0212409,
+            "px_per_m2": 103946.84,
+            "linear_px_per_m": 322.41,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.7368442,
+        0.367,
+        0.4450668
+      ],
+      "bbox_max_m": [
+        -0.6616339,
+        0.395,
+        0.6449332
+      ],
+      "bbox_size_m": [
+        0.0752103,
+        0.028,
+        0.1998664
+      ]
+    }
+  },
+  "active_scene_triangles_base": 43930,
+  "active_scene_triangles_evaluated": 43930,
+  "active_scene_mesh_bbox_m": {
+    "min": [
+      -0.8166158,
+      -0.540729,
+      0.0
+    ],
+    "max": [
+      0.8166158,
+      0.5506846,
+      1.8852286
+    ],
+    "size": [
+      1.6332316,
+      1.0914136,
+      1.8852286
+    ]
+  },
+  "character_objects": [
+    "WAL_Body_Hands",
+    "WAL_Head_Sculpt",
+    "WAL_Eye_L",
+    "WAL_Mustache_L",
+    "WAL_Tusk_L",
+    "WAL_Eye_R",
+    "WAL_Mustache_R",
+    "WAL_Tusk_R",
+    "WAL_Fur_Asymmetric_Mantle",
+    "WAL_Wide_Belt",
+    "WAL_Buckle_Plate",
+    "WAL_Anchor_Relief",
+    "WAL_Belt_Tankard_Hanger",
+    "WAL_Bracer_L",
+    "WAL_Bracer_R",
+    "WAL_Sailor_Cap",
+    "WAL_Tankard_Staves",
+    "WAL_Tankard_Iron_Lower",
+    "WAL_Tankard_Iron_Upper",
+    "WAL_Tankard_Handle"
+  ],
+  "armature_count": 0,
+  "armatures": [],
+  "shape_key_count_excluding_basis": 0,
+  "material_count": 2,
+  "materials": [
+    {
+      "name": "MAT_CHR_WAL_BodyOutfit",
+      "on_objects": [
+        "WAL_Anchor_Relief",
+        "WAL_Belt_Tankard_Hanger",
+        "WAL_Body_Hands",
+        "WAL_Bracer_L",
+        "WAL_Bracer_R",
+        "WAL_Buckle_Plate",
+        "WAL_Fur_Asymmetric_Mantle",
+        "WAL_Sailor_Cap",
+        "WAL_Tankard_Handle",
+        "WAL_Tankard_Iron_Lower",
+        "WAL_Tankard_Iron_Upper",
+        "WAL_Tankard_Staves",
+        "WAL_Wide_Belt"
+      ],
+      "shared_between_parts": true,
+      "node_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 3,
+        "SEPARATE_COLOR": 1,
+        "MATH": 1,
+        "NORMAL_MAP": 1
+      },
+      "node_paths": [
+        "Principled BSDF",
+        "Material Output",
+        "Image Texture",
+        "Image Texture.001",
+        "Image Texture.002",
+        "Separate Color",
+        "Math",
+        "Normal Map"
+      ]
+    },
+    {
+      "name": "MAT_CHR_WAL_HeadHand",
+      "on_objects": [
+        "WAL_Body_Hands",
+        "WAL_Eye_L",
+        "WAL_Eye_R",
+        "WAL_Head_Sculpt",
+        "WAL_Mustache_L",
+        "WAL_Mustache_R",
+        "WAL_Tusk_L",
+        "WAL_Tusk_R"
+      ],
+      "shared_between_parts": true,
+      "node_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 3,
+        "SEPARATE_COLOR": 1,
+        "MATH": 1,
+        "NORMAL_MAP": 1
+      },
+      "node_paths": [
+        "Principled BSDF",
+        "Material Output",
+        "Image Texture",
+        "Image Texture.001",
+        "Image Texture.002",
+        "Separate Color",
+        "Math",
+        "Normal Map"
+      ]
+    }
+  ],
+  "texture_count": 6,
+  "images": [
+    {
+      "name": "Render Result",
+      "source": "VIEWER",
+      "size_px": [
+        0,
+        0
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "",
+      "path": null,
+      "external_exists": null,
+      "referenced_by": [],
+      "placeholder": true
+    },
+    {
+      "name": "T_CHR_WAL_BodyOutfit_BaseColor.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "sRGB",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_BodyOutfit_BaseColor.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_WAL_BodyOutfit_Mask.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_BodyOutfit_Mask.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_WAL_BodyOutfit_Normal.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_BodyOutfit_Normal.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_WAL_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_WAL_HeadHand_BaseColor.png",
+      "source": "FILE",
+      "size_px": [
+        4096,
+        4096
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "sRGB",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_HeadHand_BaseColor.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_WAL_HeadHand_Mask.png",
+      "source": "FILE",
+      "size_px": [
+        4096,
+        4096
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_HeadHand_Mask.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_WAL_HeadHand_Normal.png",
+      "source": "FILE",
+      "size_px": [
+        4096,
+        4096
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_HeadHand_Normal.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_WAL_HeadHand"
+      ],
+      "placeholder": false
+    }
+  ],
+  "character_measurements": {
+    "bbox_min_m": [
+      -0.8166158,
+      -0.540729,
+      0.0
+    ],
+    "bbox_max_m": [
+      0.8166158,
+      0.5506846,
+      1.8852286
+    ],
+    "bbox_size_m": [
+      1.6332316,
+      1.0914136,
+      1.8852286
+    ],
+    "root_or_body_origin_object": "WAL_Body_Hands",
+    "root_or_body_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_center_m": [
+      0.0,
+      -0.0662238,
+      0.0
+    ],
+    "origin_minus_foot_center_m": [
+      0.0,
+      0.0662238,
+      0.0
+    ],
+    "origin_within_2cm_of_foot_center": false,
+    "ground_within_2cm_of_zero": true,
+    "expected_front_axis": "-Y",
+    "front_axis_evidence": {
+      "eye_minus_skull_center_y_m": -0.121272,
+      "inferred_axis": "-Y"
+    },
+    "root_local_axes_world": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "triangles_evaluated": 37774,
+    "key_region_intersections": {
+      "threshold_m": 0.001,
+      "abdomen_shirt_hem": {
+        "status": "not_applicable",
+        "penetrating_vertex_count": null,
+        "reason": "未识别到独立的候选表面"
+      },
+      "shoulder_mantle": {
+        "status": "estimated",
+        "penetrating_vertex_count": 66,
+        "candidate_vertex_count": 482,
+        "by_pair": [
+          {
+            "source": "WAL_Body_Hands",
+            "target": "WAL_Fur_Asymmetric_Mantle",
+            "count": 66
+          }
+        ],
+        "method": "nearest_outward_upper_70_percent"
+      },
+      "eyelid_eyeball": {
+        "status": "estimated",
+        "penetrating_vertex_count": 0,
+        "candidate_vertex_count": 32,
+        "open_eye_targets": [],
+        "by_pair": [
+          {
+            "source": "WAL_Head_Sculpt",
+            "target": "WAL_Eye_L",
+            "explicit_lid_group": false,
+            "count": 0
+          },
+          {
+            "source": "WAL_Head_Sculpt",
+            "target": "WAL_Eye_R",
+            "explicit_lid_group": false,
+            "count": 0
+          }
+        ],
+        "method": "closed_eye_ray_parity; eye_aabb limits fallback facial vertices"
+      },
+      "finger_palm": {
+        "status": "self_intersection_screen",
+        "penetrating_vertex_count": null,
+        "intersection_candidate_vertex_count": 0,
+        "intersecting_nonadjacent_triangle_pairs": 0,
+        "candidate_vertex_count": 1652,
+        "reason": "手指和手掌共用连续拓扑，无法定义两个独立体积；列交叠三角形关联顶点，供复核"
+      }
+    }
+  }
+}

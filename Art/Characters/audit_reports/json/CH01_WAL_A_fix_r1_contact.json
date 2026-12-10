@@ -1,0 +1,80 @@
+{
+  "protected_source_and_baseline_pairs": 18,
+  "garment_contact_at_saved_pose": {
+    "WAL_Wide_Belt": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    },
+    "WAL_Fur_Asymmetric_Mantle": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    }
+  },
+  "blink_samples": {
+    "0": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 309,
+        "R": 310
+      }
+    },
+    "0.25": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 233,
+        "R": 235
+      }
+    },
+    "0.5": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 164,
+        "R": 165
+      }
+    },
+    "0.75": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 89,
+        "R": 89
+      }
+    },
+    "1": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 16,
+        "R": 15
+      }
+    }
+  },
+  "shoe_sole": {
+    "L": {
+      "min_z_m": 7.450580596923828e-09,
+      "sole_max_thickness_m": 0.030000003054738045
+    },
+    "R": {
+      "min_z_m": 1.4901161193847656e-08,
+      "sole_max_thickness_m": 0.029999999329447746
+    }
+  },
+  "existing_images": {
+    "T_CHR_WAL_BodyOutfit_BaseColor.png": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_BodyOutfit_BaseColor.png",
+    "T_CHR_WAL_BodyOutfit_Mask.png": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_BodyOutfit_Mask.png",
+    "T_CHR_WAL_BodyOutfit_Normal.png": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_BodyOutfit_Normal.png",
+    "T_CHR_WAL_HeadHand_BaseColor.png": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_HeadHand_BaseColor.png",
+    "T_CHR_WAL_HeadHand_Mask.png": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_HeadHand_Mask.png",
+    "T_CHR_WAL_HeadHand_Normal.png": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\exports\\wal_v2\\textures\\T_CHR_WAL_HeadHand_Normal.png"
+  }
+}

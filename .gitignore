@@ -36,3 +36,11 @@ steam_appid.txt
 # Unity Test Framework temporary PlayMode scenes
 Assets/InitTestScene*.unity
 Assets/InitTestScene*.unity.meta
+
+# Blender 工作目录和本地运行数据
+Art/**/__pycache__/
+Art/**/renders/rejected_*/
+Art/**/work/
+Art/Characters/_thirdparty/blender_human_base_meshes/*.zip
+.codex-runs/
+.memsearch/

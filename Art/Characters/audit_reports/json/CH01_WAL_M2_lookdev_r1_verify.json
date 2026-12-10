@@ -1,0 +1,204 @@
+{
+  "geometry": {
+    "character_triangles": 21838,
+    "scene_triangles": 23852,
+    "bones": 62,
+    "shape_keys": 8,
+    "unweighted": 0,
+    "nonmanifold": 0,
+    "flipped_winding": 0,
+    "degenerate_faces": 0
+  },
+  "external_textures": {
+    "T_CHR_WAL_BodyOutfit_BaseColor.png": {
+      "bytes": 539273,
+      "pixels": [
+        2048,
+        2048
+      ]
+    },
+    "T_CHR_WAL_BodyOutfit_Mask.png": {
+      "bytes": 419752,
+      "pixels": [
+        2048,
+        2048
+      ]
+    },
+    "T_CHR_WAL_BodyOutfit_Normal.png": {
+      "bytes": 1553168,
+      "pixels": [
+        2048,
+        2048
+      ]
+    },
+    "T_CHR_WAL_Eye_BaseColor.png": {
+      "bytes": 139691,
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    "T_CHR_WAL_Eye_Mask.png": {
+      "bytes": 12637,
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    "T_CHR_WAL_Eye_Normal.png": {
+      "bytes": 4544,
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    "T_CHR_WAL_FurCard_BaseColor.png": {
+      "bytes": 260732,
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    "T_CHR_WAL_FurCard_Mask.png": {
+      "bytes": 44323,
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    "T_CHR_WAL_FurCard_Normal.png": {
+      "bytes": 148391,
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    "T_CHR_WAL_HeadHand_BaseColor.png": {
+      "bytes": 1139113,
+      "pixels": [
+        4096,
+        4096
+      ]
+    },
+    "T_CHR_WAL_HeadHand_Mask.png": {
+      "bytes": 695025,
+      "pixels": [
+        4096,
+        4096
+      ]
+    },
+    "T_CHR_WAL_HeadHand_Normal.png": {
+      "bytes": 606321,
+      "pixels": [
+        4096,
+        4096
+      ]
+    }
+  },
+  "baseline_pairs": 18,
+  "references": {
+    "approved_sha256": "f59fcf0a3aeeade40a597bcb8140ce883d7479fff90a63f1dd30708426cf5c84"
+  },
+  "mantle_to_body": {
+    "WAL_Mustache_FurCard_L": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    },
+    "WAL_Mustache_FurCard_R": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    },
+    "WAL_Fur_Asymmetric_Mantle": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    },
+    "WAL_Mantle_Fur_Tier_1": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    },
+    "WAL_Mantle_Fur_Tier_2": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    },
+    "WAL_Mantle_Fur_Tier_3": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    },
+    "WAL_Mantle_FurCard": {
+      "intersecting_triangle_pairs": 0,
+      "body_vertices_inside_garment": 0,
+      "garment_vertices_inside_body": 0
+    }
+  },
+  "fur_layers": {
+    "WAL_Mantle_Fur_Tier_1": {
+      "tuft_width_m": 0.0515885496607352,
+      "thickness_m": 0.012
+    },
+    "WAL_Mantle_Fur_Tier_2": {
+      "tuft_width_m": 0.03930556164627444,
+      "thickness_m": 0.009
+    },
+    "WAL_Mantle_Fur_Tier_3": {
+      "tuft_width_m": 0.02947917123470583,
+      "thickness_m": 0.006
+    },
+    "WAL_Mantle_FurCard": {
+      "tuft_width_m": 0.024276964546228328,
+      "thickness_m": 0.00016
+    }
+  },
+  "blink_samples": {
+    "0": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 309,
+        "R": 310
+      }
+    },
+    "0.25": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 233,
+        "R": 235
+      }
+    },
+    "0.5": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 164,
+        "R": 165
+      }
+    },
+    "0.75": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 89,
+        "R": 89
+      }
+    },
+    "1": {
+      "intersecting_triangle_pairs": 0,
+      "lid_vertices_inside_eye": 0,
+      "socket_self_intersection_pairs": 0,
+      "visible_samples_out_of_483": {
+        "L": 16,
+        "R": 16
+      }
+    }
+  }
+}

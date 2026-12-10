@@ -1,0 +1,4642 @@
+{
+  "schema_version": 1,
+  "blender": "5.3.0",
+  "file": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\CH07_LNX_textured.blend",
+  "role_codes": [
+    "CH07"
+  ],
+  "scene": "CH07_LNX_Textured",
+  "frame": 1,
+  "scenes": {
+    "CH07_LNX_Textured": 45
+  },
+  "units": {
+    "system": "METRIC",
+    "length": "METERS",
+    "meters_per_unit": 1.0
+  },
+  "object_count": 45,
+  "object_types": {
+    "CAMERA": 1,
+    "LIGHT": 3,
+    "MESH": 41
+  },
+  "objects": [
+    {
+      "name": "CAM_Clay_50mm",
+      "type": "CAMERA",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        -4.1799998,
+        0.878
+      ],
+      "rotation_euler_world_degrees": [
+        90.0000093,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Back_Rim",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.55,
+        2.7,
+        3.75
+      ],
+      "rotation_euler_world_degrees": [
+        46.3344153,
+        4.3e-06,
+        168.4861639
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Fill_Cool",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        2.6500001,
+        -2.05,
+        2.45
+      ],
+      "rotation_euler_world_degrees": [
+        65.5971163,
+        3.8e-06,
+        52.2750065
+      ],
+      "scale_world": [
+        0.9999999,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LGT_Key_Warm_45",
+      "type": "LIGHT",
+      "in_active_scene": true,
+      "collections": [
+        "Studio"
+      ],
+      "parent": null,
+      "origin_m": [
+        -2.5,
+        -2.5,
+        4.5355339
+      ],
+      "rotation_euler_world_degrees": [
+        45.0000047,
+        2e-07,
+        -45.0000081
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_01",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_02",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_03",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_04",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_05",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_06",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_07",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_08",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_09",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_10",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_1_11",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_01",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_02",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_03",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_04",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_05",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_06",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_07",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_08",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_09",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_10",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_11",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_12",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Baroque_Pearl_2_13",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Cheek_Ruff_L_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Cheek_Ruff_L_2",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Cheek_Ruff_L_3",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Cheek_Ruff_R_1",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Cheek_Ruff_R_2",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Cheek_Ruff_R_3",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Continuous_Body",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Body"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Draped_Gown_Skirt",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Outfit"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Ear_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Ear_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Eye_L",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Eye_R",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Head_Sculpt",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Head"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_High_Waist_Bodice",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Outfit"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_High_Waist_Sash",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Outfit"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Left_Eardrop_Loop",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    },
+    {
+      "name": "LNX_Left_Eardrop_Pearl",
+      "type": "MESH",
+      "in_active_scene": true,
+      "collections": [
+        "Acc"
+      ],
+      "parent": null,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_world_degrees": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale_world": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hide_render": false
+    }
+  ],
+  "mesh_parts": {
+    "LNX_Continuous_Body": {
+      "part": "LNX_Continuous_Body",
+      "mesh_data": "LNX_Continuous_Body",
+      "vertices_base": 6098,
+      "vertices_evaluated": 6098,
+      "triangles_base": 12192,
+      "triangles_evaluated": 12192,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 282,
+          "texel_density": {
+            "mapped_pixel_area": 477630.5888,
+            "mapped_surface_m2": 2.568487,
+            "total_surface_m2": 2.568487,
+            "px_per_m2": 185957.96,
+            "linear_px_per_m": 431.23,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand",
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0,
+        1
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.6399416,
+        -0.2182207,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.6399416,
+        0.2510626,
+        1.2936097
+      ],
+      "bbox_size_m": [
+        1.2798831,
+        0.4692833,
+        1.2936097
+      ]
+    },
+    "LNX_Head_Sculpt": {
+      "part": "LNX_Head_Sculpt",
+      "mesh_data": "LNX_Head_Sculpt",
+      "vertices_base": 1250,
+      "vertices_evaluated": 1250,
+      "triangles_base": 2496,
+      "triangles_evaluated": 2496,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 36,
+          "texel_density": {
+            "mapped_pixel_area": 258919.4786,
+            "mapped_surface_m2": 0.6693393,
+            "total_surface_m2": 0.6693393,
+            "px_per_m2": 386828.45,
+            "linear_px_per_m": 621.96,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2223805,
+        -0.3277559,
+        1.2936097
+      ],
+      "bbox_max_m": [
+        0.2223805,
+        0.199745,
+        1.7180001
+      ],
+      "bbox_size_m": [
+        0.444761,
+        0.5275009,
+        0.4243903
+      ]
+    },
+    "LNX_Eye_L": {
+      "part": "LNX_Eye_L",
+      "mesh_data": "LNX_Eye_L",
+      "vertices_base": 314,
+      "vertices_evaluated": 314,
+      "triangles_base": 624,
+      "triangles_evaluated": 624,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 22,
+          "texel_density": {
+            "mapped_pixel_area": 5632.3111,
+            "mapped_surface_m2": 0.0146094,
+            "total_surface_m2": 0.0146094,
+            "px_per_m2": 385527.16,
+            "linear_px_per_m": 620.91,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0912439,
+        -0.2157046,
+        1.5360799
+      ],
+      "bbox_max_m": [
+        0.1922488,
+        -0.0745919,
+        1.5841738
+      ],
+      "bbox_size_m": [
+        0.1010049,
+        0.1411127,
+        0.0480939
+      ]
+    },
+    "LNX_Eye_R": {
+      "part": "LNX_Eye_R",
+      "mesh_data": "LNX_Eye_R",
+      "vertices_base": 314,
+      "vertices_evaluated": 314,
+      "triangles_base": 624,
+      "triangles_evaluated": 624,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 26,
+          "texel_density": {
+            "mapped_pixel_area": 5664.9543,
+            "mapped_surface_m2": 0.014724,
+            "total_surface_m2": 0.014724,
+            "px_per_m2": 384742.23,
+            "linear_px_per_m": 620.28,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1922488,
+        -0.2191689,
+        1.5360799
+      ],
+      "bbox_max_m": [
+        -0.0912439,
+        -0.0745199,
+        1.5841738
+      ],
+      "bbox_size_m": [
+        0.1010049,
+        0.144649,
+        0.0480939
+      ]
+    },
+    "LNX_Ear_L": {
+      "part": "LNX_Ear_L",
+      "mesh_data": "LNX_Ear_L",
+      "vertices_base": 194,
+      "vertices_evaluated": 194,
+      "triangles_base": 384,
+      "triangles_evaluated": 384,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 12,
+          "texel_density": {
+            "mapped_pixel_area": 9703.2939,
+            "mapped_surface_m2": 0.0250769,
+            "total_surface_m2": 0.0250769,
+            "px_per_m2": 386940.82,
+            "linear_px_per_m": 622.05,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1821416,
+        0.0456945,
+        1.5834537
+      ],
+      "bbox_max_m": [
+        0.2856337,
+        0.1018149,
+        1.7390444
+      ],
+      "bbox_size_m": [
+        0.1034922,
+        0.0561205,
+        0.1555908
+      ]
+    },
+    "LNX_Cheek_Ruff_L_1": {
+      "part": "LNX_Cheek_Ruff_L_1",
+      "mesh_data": "LNX_Cheek_Ruff_L_1",
+      "vertices_base": 92,
+      "vertices_evaluated": 92,
+      "triangles_base": 180,
+      "triangles_evaluated": 180,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 3619.9704,
+            "mapped_surface_m2": 0.0093546,
+            "total_surface_m2": 0.0093546,
+            "px_per_m2": 386971.56,
+            "linear_px_per_m": 622.07,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1399003,
+        -0.287184,
+        1.42905
+      ],
+      "bbox_max_m": [
+        0.2767409,
+        -0.2415211,
+        1.4898385
+      ],
+      "bbox_size_m": [
+        0.1368406,
+        0.045663,
+        0.0607885
+      ]
+    },
+    "LNX_Cheek_Ruff_L_2": {
+      "part": "LNX_Cheek_Ruff_L_2",
+      "mesh_data": "LNX_Cheek_Ruff_L_2",
+      "vertices_base": 92,
+      "vertices_evaluated": 92,
+      "triangles_base": 180,
+      "triangles_evaluated": 180,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 3579.3168,
+            "mapped_surface_m2": 0.0092495,
+            "total_surface_m2": 0.0092495,
+            "px_per_m2": 386972.11,
+            "linear_px_per_m": 622.07,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1319536,
+        -0.2934228,
+        1.3875487
+      ],
+      "bbox_max_m": [
+        0.2599753,
+        -0.247819,
+        1.4528607
+      ],
+      "bbox_size_m": [
+        0.1280217,
+        0.0456038,
+        0.065312
+      ]
+    },
+    "LNX_Cheek_Ruff_L_3": {
+      "part": "LNX_Cheek_Ruff_L_3",
+      "mesh_data": "LNX_Cheek_Ruff_L_3",
+      "vertices_base": 92,
+      "vertices_evaluated": 92,
+      "triangles_base": 180,
+      "triangles_evaluated": 180,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 3555.071,
+            "mapped_surface_m2": 0.0091869,
+            "total_surface_m2": 0.0091869,
+            "px_per_m2": 386972.23,
+            "linear_px_per_m": 622.07,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1239989,
+        -0.2515128,
+        1.3456738
+      ],
+      "bbox_max_m": [
+        0.2432986,
+        -0.2060401,
+        1.4158791
+      ],
+      "bbox_size_m": [
+        0.1192997,
+        0.0454726,
+        0.0702053
+      ]
+    },
+    "LNX_Ear_R": {
+      "part": "LNX_Ear_R",
+      "mesh_data": "LNX_Ear_R",
+      "vertices_base": 194,
+      "vertices_evaluated": 194,
+      "triangles_base": 384,
+      "triangles_evaluated": 384,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 13,
+          "texel_density": {
+            "mapped_pixel_area": 9703.2927,
+            "mapped_surface_m2": 0.0250775,
+            "total_surface_m2": 0.0250775,
+            "px_per_m2": 386932.15,
+            "linear_px_per_m": 622.04,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2856316,
+        0.0456945,
+        1.5834537
+      ],
+      "bbox_max_m": [
+        -0.1821394,
+        0.1018149,
+        1.7390444
+      ],
+      "bbox_size_m": [
+        0.1034922,
+        0.0561205,
+        0.1555908
+      ]
+    },
+    "LNX_Cheek_Ruff_R_1": {
+      "part": "LNX_Cheek_Ruff_R_1",
+      "mesh_data": "LNX_Cheek_Ruff_R_1",
+      "vertices_base": 92,
+      "vertices_evaluated": 92,
+      "triangles_base": 180,
+      "triangles_evaluated": 180,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 3619.9725,
+            "mapped_surface_m2": 0.0093546,
+            "total_surface_m2": 0.0093546,
+            "px_per_m2": 386971.83,
+            "linear_px_per_m": 622.07,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2767409,
+        -0.2874642,
+        1.42905
+      ],
+      "bbox_max_m": [
+        -0.1399003,
+        -0.2418012,
+        1.4898385
+      ],
+      "bbox_size_m": [
+        0.1368406,
+        0.045663,
+        0.0607885
+      ]
+    },
+    "LNX_Cheek_Ruff_R_2": {
+      "part": "LNX_Cheek_Ruff_R_2",
+      "mesh_data": "LNX_Cheek_Ruff_R_2",
+      "vertices_base": 92,
+      "vertices_evaluated": 92,
+      "triangles_base": 180,
+      "triangles_evaluated": 180,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 10,
+          "texel_density": {
+            "mapped_pixel_area": 3579.3095,
+            "mapped_surface_m2": 0.0092495,
+            "total_surface_m2": 0.0092495,
+            "px_per_m2": 386971.49,
+            "linear_px_per_m": 622.07,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2599753,
+        -0.2939515,
+        1.3875487
+      ],
+      "bbox_max_m": [
+        -0.1319536,
+        -0.2483477,
+        1.4528607
+      ],
+      "bbox_size_m": [
+        0.1280217,
+        0.0456038,
+        0.065312
+      ]
+    },
+    "LNX_Cheek_Ruff_R_3": {
+      "part": "LNX_Cheek_Ruff_R_3",
+      "mesh_data": "LNX_Cheek_Ruff_R_3",
+      "vertices_base": 92,
+      "vertices_evaluated": 92,
+      "triangles_base": 180,
+      "triangles_evaluated": 180,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 3555.0701,
+            "mapped_surface_m2": 0.0091869,
+            "total_surface_m2": 0.0091869,
+            "px_per_m2": 386972.52,
+            "linear_px_per_m": 622.07,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.2432986,
+        -0.2493311,
+        1.3456738
+      ],
+      "bbox_max_m": [
+        -0.1239989,
+        -0.2038585,
+        1.4158791
+      ],
+      "bbox_size_m": [
+        0.1192997,
+        0.0454726,
+        0.0702053
+      ]
+    },
+    "LNX_High_Waist_Bodice": {
+      "part": "LNX_High_Waist_Bodice",
+      "mesh_data": "LNX_High_Waist_Bodice",
+      "vertices_base": 666,
+      "vertices_evaluated": 666,
+      "triangles_base": 1328,
+      "triangles_evaluated": 1328,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 22,
+          "texel_density": {
+            "mapped_pixel_area": 141524.231,
+            "mapped_surface_m2": 0.8459629,
+            "total_surface_m2": 0.8459629,
+            "px_per_m2": 167293.65,
+            "linear_px_per_m": 409.02,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.3786229,
+        -0.2885008,
+        0.841
+      ],
+      "bbox_max_m": [
+        0.3776885,
+        0.2922581,
+        1.102
+      ],
+      "bbox_size_m": [
+        0.7563114,
+        0.5807589,
+        0.261
+      ]
+    },
+    "LNX_High_Waist_Sash": {
+      "part": "LNX_High_Waist_Sash",
+      "mesh_data": "LNX_High_Waist_Sash",
+      "vertices_base": 256,
+      "vertices_evaluated": 256,
+      "triangles_base": 512,
+      "triangles_evaluated": 512,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 18,
+          "texel_density": {
+            "mapped_pixel_area": 36378.6652,
+            "mapped_surface_m2": 0.2172072,
+            "total_surface_m2": 0.2172072,
+            "px_per_m2": 167483.72,
+            "linear_px_per_m": 409.25,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.3044715,
+        -0.2410483,
+        0.765
+      ],
+      "bbox_max_m": [
+        0.3044706,
+        0.200638,
+        0.829
+      ],
+      "bbox_size_m": [
+        0.6089422,
+        0.4416863,
+        0.064
+      ]
+    },
+    "LNX_Draped_Gown_Skirt": {
+      "part": "LNX_Draped_Gown_Skirt",
+      "mesh_data": "LNX_Draped_Gown_Skirt",
+      "vertices_base": 720,
+      "vertices_evaluated": 720,
+      "triangles_base": 1440,
+      "triangles_evaluated": 1440,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 23,
+          "texel_density": {
+            "mapped_pixel_area": 467584.0651,
+            "mapped_surface_m2": 2.7919581,
+            "total_surface_m2": 2.7919581,
+            "px_per_m2": 167475.32,
+            "linear_px_per_m": 409.24,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.469,
+        -0.368,
+        0.1869658
+      ],
+      "bbox_max_m": [
+        0.469,
+        0.444,
+        0.759
+      ],
+      "bbox_size_m": [
+        0.938,
+        0.812,
+        0.5720342
+      ]
+    },
+    "LNX_Baroque_Pearl_1_01": {
+      "part": "LNX_Baroque_Pearl_1_01",
+      "mesh_data": "LNX_Baroque_Pearl_1_01",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 184.6145,
+            "mapped_surface_m2": 0.0011022,
+            "total_surface_m2": 0.0011022,
+            "px_per_m2": 167491.2,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1163992,
+        -0.1312001,
+        1.2583946
+      ],
+      "bbox_max_m": [
+        -0.0996086,
+        -0.1147999,
+        1.2821602
+      ],
+      "bbox_size_m": [
+        0.0167907,
+        0.0164002,
+        0.0237656
+      ]
+    },
+    "LNX_Baroque_Pearl_1_02": {
+      "part": "LNX_Baroque_Pearl_1_02",
+      "mesh_data": "LNX_Baroque_Pearl_1_02",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 121.0048,
+            "mapped_surface_m2": 0.0007225,
+            "total_surface_m2": 0.0007225,
+            "px_per_m2": 167491.21,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1050284,
+        -0.084784,
+        1.2335768
+      ],
+      "bbox_max_m": [
+        -0.0914348,
+        -0.0715065,
+        1.2528174
+      ],
+      "bbox_size_m": [
+        0.0135936,
+        0.0132775,
+        0.0192406
+      ]
+    },
+    "LNX_Baroque_Pearl_1_03": {
+      "part": "LNX_Baroque_Pearl_1_03",
+      "mesh_data": "LNX_Baroque_Pearl_1_03",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 171.373,
+            "mapped_surface_m2": 0.0010232,
+            "total_surface_m2": 0.0010232,
+            "px_per_m2": 167490.8,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.0891125,
+        -0.102459,
+        1.2082108
+      ],
+      "bbox_max_m": [
+        -0.0729352,
+        -0.0866579,
+        1.2311083
+      ],
+      "bbox_size_m": [
+        0.0161773,
+        0.0158011,
+        0.0228975
+      ]
+    },
+    "LNX_Baroque_Pearl_1_04": {
+      "part": "LNX_Baroque_Pearl_1_04",
+      "mesh_data": "LNX_Baroque_Pearl_1_04",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 141.5543,
+            "mapped_surface_m2": 0.0008451,
+            "total_surface_m2": 0.0008451,
+            "px_per_m2": 167490.17,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.0650344,
+        -0.1081723,
+        1.1910411
+      ],
+      "bbox_max_m": [
+        -0.0503317,
+        -0.0938116,
+        1.2118515
+      ],
+      "bbox_size_m": [
+        0.0147027,
+        0.0143608,
+        0.0208104
+      ]
+    },
+    "LNX_Baroque_Pearl_1_05": {
+      "part": "LNX_Baroque_Pearl_1_05",
+      "mesh_data": "LNX_Baroque_Pearl_1_05",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 143.1511,
+            "mapped_surface_m2": 0.0008547,
+            "total_surface_m2": 0.0008547,
+            "px_per_m2": 167492.23,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.0373687,
+        -0.1149443,
+        1.1794724
+      ],
+      "bbox_max_m": [
+        -0.0225834,
+        -0.1005029,
+        1.2003996
+      ],
+      "bbox_size_m": [
+        0.0147853,
+        0.0144415,
+        0.0209272
+      ]
+    },
+    "LNX_Baroque_Pearl_1_06": {
+      "part": "LNX_Baroque_Pearl_1_06",
+      "mesh_data": "LNX_Baroque_Pearl_1_06",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 169.9621,
+            "mapped_surface_m2": 0.0010147,
+            "total_surface_m2": 0.0010147,
+            "px_per_m2": 167492.2,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.0080553,
+        -0.1178362,
+        1.1745985
+      ],
+      "bbox_max_m": [
+        0.0080553,
+        -0.1021004,
+        1.1974015
+      ],
+      "bbox_size_m": [
+        0.0161105,
+        0.0157358,
+        0.0228031
+      ]
+    },
+    "LNX_Baroque_Pearl_1_07": {
+      "part": "LNX_Baroque_Pearl_1_07",
+      "mesh_data": "LNX_Baroque_Pearl_1_07",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 121.6836,
+            "mapped_surface_m2": 0.0007265,
+            "total_surface_m2": 0.0007265,
+            "px_per_m2": 167490.8,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0231602,
+        -0.11426,
+        1.1802888
+      ],
+      "bbox_max_m": [
+        0.0367919,
+        -0.1009452,
+        1.1995833
+      ],
+      "bbox_size_m": [
+        0.0136317,
+        0.0133147,
+        0.0192945
+      ]
+    },
+    "LNX_Baroque_Pearl_1_08": {
+      "part": "LNX_Baroque_Pearl_1_08",
+      "mesh_data": "LNX_Baroque_Pearl_1_08",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 184.5691,
+            "mapped_surface_m2": 0.001102,
+            "total_surface_m2": 0.001102,
+            "px_per_m2": 167492.2,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0492888,
+        -0.109053,
+        1.1895649
+      ],
+      "bbox_max_m": [
+        0.0660773,
+        -0.0926549,
+        1.2133276
+      ],
+      "bbox_size_m": [
+        0.0167885,
+        0.0163981,
+        0.0237627
+      ]
+    },
+    "LNX_Baroque_Pearl_1_09": {
+      "part": "LNX_Baroque_Pearl_1_09",
+      "mesh_data": "LNX_Baroque_Pearl_1_09",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 120.3946,
+            "mapped_surface_m2": 0.0007188,
+            "total_surface_m2": 0.0007188,
+            "px_per_m2": 167490.79,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0742441,
+        -0.1011743,
+        1.2100636
+      ],
+      "bbox_max_m": [
+        0.0878035,
+        -0.0879303,
+        1.2292556
+      ],
+      "bbox_size_m": [
+        0.0135594,
+        0.013244,
+        0.019192
+      ]
+    },
+    "LNX_Baroque_Pearl_1_10": {
+      "part": "LNX_Baroque_Pearl_1_10",
+      "mesh_data": "LNX_Baroque_Pearl_1_10",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 172.7336,
+            "mapped_surface_m2": 0.0010313,
+            "total_surface_m2": 0.0010313,
+            "px_per_m2": 167491.42,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0901109,
+        -0.0858158,
+        1.231703
+      ],
+      "bbox_max_m": [
+        0.1063523,
+        -0.0699521,
+        1.2546911
+      ],
+      "bbox_size_m": [
+        0.0162414,
+        0.0158637,
+        0.0229881
+      ]
+    },
+    "LNX_Baroque_Pearl_1_11": {
+      "part": "LNX_Baroque_Pearl_1_11",
+      "mesh_data": "LNX_Baroque_Pearl_1_11",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 139.9862,
+            "mapped_surface_m2": 0.0008358,
+            "total_surface_m2": 0.0008358,
+            "px_per_m2": 167490.07,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1006934,
+        -0.1301405,
+        1.25993
+      ],
+      "bbox_max_m": [
+        0.1153144,
+        -0.1158595,
+        1.2806247
+      ],
+      "bbox_size_m": [
+        0.0146211,
+        0.0142811,
+        0.0206947
+      ]
+    },
+    "LNX_Baroque_Pearl_2_01": {
+      "part": "LNX_Baroque_Pearl_2_01",
+      "mesh_data": "LNX_Baroque_Pearl_2_01",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 174.4986,
+            "mapped_surface_m2": 0.0010418,
+            "total_surface_m2": 0.0010418,
+            "px_per_m2": 167491.89,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1583856,
+        -0.0807853,
+        1.2116386
+      ],
+      "bbox_max_m": [
+        -0.1420615,
+        -0.0648408,
+        1.234744
+      ],
+      "bbox_size_m": [
+        0.0163241,
+        0.0159445,
+        0.0231054
+      ]
+    },
+    "LNX_Baroque_Pearl_2_02": {
+      "part": "LNX_Baroque_Pearl_2_02",
+      "mesh_data": "LNX_Baroque_Pearl_2_02",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 128.2163,
+            "mapped_surface_m2": 0.0007655,
+            "total_surface_m2": 0.0007655,
+            "px_per_m2": 167490.31,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1466493,
+        -0.0960016,
+        1.1881211
+      ],
+      "bbox_max_m": [
+        -0.1326564,
+        -0.0823341,
+        1.2079268
+      ],
+      "bbox_size_m": [
+        0.0139929,
+        0.0136675,
+        0.0198057
+      ]
+    },
+    "LNX_Baroque_Pearl_2_03": {
+      "part": "LNX_Baroque_Pearl_2_03",
+      "mesh_data": "LNX_Baroque_Pearl_2_03",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 191.1331,
+            "mapped_surface_m2": 0.0011412,
+            "total_surface_m2": 0.0011412,
+            "px_per_m2": 167491.51,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.1302693,
+        -0.1150253,
+        1.1632398
+      ],
+      "bbox_max_m": [
+        -0.1131848,
+        -0.0983381,
+        1.1874214
+      ],
+      "bbox_size_m": [
+        0.0170845,
+        0.0166872,
+        0.0241816
+      ]
+    },
+    "LNX_Baroque_Pearl_2_04": {
+      "part": "LNX_Baroque_Pearl_2_04",
+      "mesh_data": "LNX_Baroque_Pearl_2_04",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 125.169,
+            "mapped_surface_m2": 0.0007473,
+            "total_surface_m2": 0.0007473,
+            "px_per_m2": 167490.36,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.104303,
+        -0.13374,
+        1.1465223
+      ],
+      "bbox_max_m": [
+        -0.0904774,
+        -0.1202359,
+        1.1660912
+      ],
+      "bbox_size_m": [
+        0.0138256,
+        0.0135041,
+        0.0195689
+      ]
+    },
+    "LNX_Baroque_Pearl_2_05": {
+      "part": "LNX_Baroque_Pearl_2_05",
+      "mesh_data": "LNX_Baroque_Pearl_2_05",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 181.0244,
+            "mapped_surface_m2": 0.0010808,
+            "total_surface_m2": 0.0010808,
+            "px_per_m2": 167492.14,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.0762373,
+        -0.1468873,
+        1.1301873
+      ],
+      "bbox_max_m": [
+        -0.0596108,
+        -0.1306474,
+        1.1537206
+      ],
+      "bbox_size_m": [
+        0.0166265,
+        0.0162399,
+        0.0235333
+      ]
+    },
+    "LNX_Baroque_Pearl_2_06": {
+      "part": "LNX_Baroque_Pearl_2_06",
+      "mesh_data": "LNX_Baroque_Pearl_2_06",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 143.8404,
+            "mapped_surface_m2": 0.0008588,
+            "total_surface_m2": 0.0008588,
+            "px_per_m2": 167490.48,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.042291,
+        -0.1525053,
+        1.1225395
+      ],
+      "bbox_max_m": [
+        -0.0274701,
+        -0.138029,
+        1.1435173
+      ],
+      "bbox_size_m": [
+        0.0148209,
+        0.0144763,
+        0.0209777
+      ]
+    },
+    "LNX_Baroque_Pearl_2_07": {
+      "part": "LNX_Baroque_Pearl_2_07",
+      "mesh_data": "LNX_Baroque_Pearl_2_07",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 152.9867,
+            "mapped_surface_m2": 0.0009134,
+            "total_surface_m2": 0.0009134,
+            "px_per_m2": 167491.97,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        -0.0076424,
+        -0.1493987,
+        1.1191828
+      ],
+      "bbox_max_m": [
+        0.0076424,
+        -0.1344694,
+        1.1408172
+      ],
+      "bbox_size_m": [
+        0.0152848,
+        0.0149293,
+        0.0216343
+      ]
+    },
+    "LNX_Baroque_Pearl_2_08": {
+      "part": "LNX_Baroque_Pearl_2_08",
+      "mesh_data": "LNX_Baroque_Pearl_2_08",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 172.9528,
+            "mapped_surface_m2": 0.0010326,
+            "total_surface_m2": 0.0010326,
+            "px_per_m2": 167490.8,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0267547,
+        -0.1501631,
+        1.121527
+      ],
+      "bbox_max_m": [
+        0.0430064,
+        -0.1342893,
+        1.1445298
+      ],
+      "bbox_size_m": [
+        0.0162517,
+        0.0158738,
+        0.0230029
+      ]
+    },
+    "LNX_Baroque_Pearl_2_09": {
+      "part": "LNX_Baroque_Pearl_2_09",
+      "mesh_data": "LNX_Baroque_Pearl_2_09",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 129.0722,
+            "mapped_surface_m2": 0.0007706,
+            "total_surface_m2": 0.0007706,
+            "px_per_m2": 167489.42,
+            "linear_px_per_m": 409.25,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0609043,
+        -0.145478,
+        1.1320181
+      ],
+      "bbox_max_m": [
+        0.0749438,
+        -0.1317649,
+        1.1518898
+      ],
+      "bbox_size_m": [
+        0.0140395,
+        0.013713,
+        0.0198717
+      ]
+    },
+    "LNX_Baroque_Pearl_2_10": {
+      "part": "LNX_Baroque_Pearl_2_10",
+      "mesh_data": "LNX_Baroque_Pearl_2_10",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 190.8637,
+            "mapped_surface_m2": 0.0011396,
+            "total_surface_m2": 0.0011396,
+            "px_per_m2": 167490.19,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.0888539,
+        -0.1351049,
+        1.1442244
+      ],
+      "bbox_max_m": [
+        0.1059265,
+        -0.1184294,
+        1.1683891
+      ],
+      "bbox_size_m": [
+        0.0170725,
+        0.0166755,
+        0.0241647
+      ]
+    },
+    "LNX_Baroque_Pearl_2_11": {
+      "part": "LNX_Baroque_Pearl_2_11",
+      "mesh_data": "LNX_Baroque_Pearl_2_11",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 124.7173,
+            "mapped_surface_m2": 0.0007446,
+            "total_surface_m2": 0.0007446,
+            "px_per_m2": 167490.64,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1148267,
+        -0.1134066,
+        1.1655638
+      ],
+      "bbox_max_m": [
+        0.1286274,
+        -0.099927,
+        1.1850975
+      ],
+      "bbox_size_m": [
+        0.0138006,
+        0.0134797,
+        0.0195336
+      ]
+    },
+    "LNX_Baroque_Pearl_2_12": {
+      "part": "LNX_Baroque_Pearl_2_12",
+      "mesh_data": "LNX_Baroque_Pearl_2_12",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 182.272,
+            "mapped_surface_m2": 0.0010882,
+            "total_surface_m2": 0.0010882,
+            "px_per_m2": 167491.97,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.131311,
+        -0.0973171,
+        1.1862167
+      ],
+      "bbox_max_m": [
+        0.1479947,
+        -0.0810214,
+        1.2098311
+      ],
+      "bbox_size_m": [
+        0.0166837,
+        0.0162957,
+        0.0236144
+      ]
+    },
+    "LNX_Baroque_Pearl_2_13": {
+      "part": "LNX_Baroque_Pearl_2_13",
+      "mesh_data": "LNX_Baroque_Pearl_2_13",
+      "vertices_base": 34,
+      "vertices_evaluated": 34,
+      "triangles_base": 64,
+      "triangles_evaluated": 64,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 142.3228,
+            "mapped_surface_m2": 0.0008497,
+            "total_surface_m2": 0.0008497,
+            "px_per_m2": 167489.64,
+            "linear_px_per_m": 409.25,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.1428523,
+        -0.0793489,
+        1.2127578
+      ],
+      "bbox_max_m": [
+        0.1575949,
+        -0.0649492,
+        1.2336247
+      ],
+      "bbox_size_m": [
+        0.0147426,
+        0.0143997,
+        0.0208669
+      ]
+    },
+    "LNX_Left_Eardrop_Loop": {
+      "part": "LNX_Left_Eardrop_Loop",
+      "mesh_data": "LNX_Left_Eardrop_Loop",
+      "vertices_base": 144,
+      "vertices_evaluated": 144,
+      "triangles_base": 288,
+      "triangles_evaluated": 288,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 17,
+          "texel_density": {
+            "mapped_pixel_area": 274.8559,
+            "mapped_surface_m2": 0.001641,
+            "total_surface_m2": 0.001641,
+            "px_per_m2": 167491.89,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.2073,
+        -0.0017,
+        1.5383158
+      ],
+      "bbox_max_m": [
+        0.2447,
+        0.0037,
+        1.5751476
+      ],
+      "bbox_size_m": [
+        0.0374,
+        0.0054,
+        0.0368319
+      ]
+    },
+    "LNX_Left_Eardrop_Pearl": {
+      "part": "LNX_Left_Eardrop_Pearl",
+      "mesh_data": "LNX_Left_Eardrop_Pearl",
+      "vertices_base": 130,
+      "vertices_evaluated": 130,
+      "triangles_base": 256,
+      "triangles_evaluated": 256,
+      "topology_base": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "topology_evaluated": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "edges_with_more_than_two_faces": 0,
+        "isolated_vertices": 0,
+        "zero_area_faces": 0
+      },
+      "uv_layer_count": 1,
+      "uv_layers": [
+        {
+          "name": "UVMap",
+          "active": true,
+          "active_render": true,
+          "island_count": 9,
+          "texel_density": {
+            "mapped_pixel_area": 449.9954,
+            "mapped_surface_m2": 0.0026867,
+            "total_surface_m2": 0.0026867,
+            "px_per_m2": 167491.86,
+            "linear_px_per_m": 409.26,
+            "zero_uv_area_triangles": 0
+          }
+        }
+      ],
+      "shape_key_names": [],
+      "shape_key_count_excluding_basis": 0,
+      "material_slots": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "used_material_slots": [
+        0
+      ],
+      "modifiers": [],
+      "skin": {
+        "armatures": [],
+        "armature_modifiers": [],
+        "bone_parent": null,
+        "parent_bone": null,
+        "weighted_vertices": 0,
+        "unweighted_vertices": null,
+        "envelope_influence_not_quantified": false,
+        "over_four_influences": 0,
+        "non_normalized_vertices": 0
+      },
+      "bbox_min_m": [
+        0.213,
+        -0.012,
+        1.4949015
+      ],
+      "bbox_max_m": [
+        0.239,
+        0.014,
+        1.5325619
+      ],
+      "bbox_size_m": [
+        0.026,
+        0.026,
+        0.0376604
+      ]
+    }
+  },
+  "active_scene_triangles_base": 23144,
+  "active_scene_triangles_evaluated": 23144,
+  "active_scene_mesh_bbox_m": {
+    "min": [
+      -0.6399416,
+      -0.368,
+      0.0
+    ],
+    "max": [
+      0.6399416,
+      0.444,
+      1.7390444
+    ],
+    "size": [
+      1.2798832,
+      0.812,
+      1.7390444
+    ]
+  },
+  "character_objects": [
+    "LNX_Continuous_Body",
+    "LNX_Head_Sculpt",
+    "LNX_Eye_L",
+    "LNX_Eye_R",
+    "LNX_Ear_L",
+    "LNX_Cheek_Ruff_L_1",
+    "LNX_Cheek_Ruff_L_2",
+    "LNX_Cheek_Ruff_L_3",
+    "LNX_Ear_R",
+    "LNX_Cheek_Ruff_R_1",
+    "LNX_Cheek_Ruff_R_2",
+    "LNX_Cheek_Ruff_R_3",
+    "LNX_High_Waist_Bodice",
+    "LNX_High_Waist_Sash",
+    "LNX_Draped_Gown_Skirt",
+    "LNX_Baroque_Pearl_1_01",
+    "LNX_Baroque_Pearl_1_02",
+    "LNX_Baroque_Pearl_1_03",
+    "LNX_Baroque_Pearl_1_04",
+    "LNX_Baroque_Pearl_1_05",
+    "LNX_Baroque_Pearl_1_06",
+    "LNX_Baroque_Pearl_1_07",
+    "LNX_Baroque_Pearl_1_08",
+    "LNX_Baroque_Pearl_1_09",
+    "LNX_Baroque_Pearl_1_10",
+    "LNX_Baroque_Pearl_1_11",
+    "LNX_Baroque_Pearl_2_01",
+    "LNX_Baroque_Pearl_2_02",
+    "LNX_Baroque_Pearl_2_03",
+    "LNX_Baroque_Pearl_2_04",
+    "LNX_Baroque_Pearl_2_05",
+    "LNX_Baroque_Pearl_2_06",
+    "LNX_Baroque_Pearl_2_07",
+    "LNX_Baroque_Pearl_2_08",
+    "LNX_Baroque_Pearl_2_09",
+    "LNX_Baroque_Pearl_2_10",
+    "LNX_Baroque_Pearl_2_11",
+    "LNX_Baroque_Pearl_2_12",
+    "LNX_Baroque_Pearl_2_13",
+    "LNX_Left_Eardrop_Loop",
+    "LNX_Left_Eardrop_Pearl"
+  ],
+  "armature_count": 0,
+  "armatures": [],
+  "shape_key_count_excluding_basis": 0,
+  "material_count": 2,
+  "materials": [
+    {
+      "name": "MAT_CHR_LNX_BodyOutfit",
+      "on_objects": [
+        "LNX_Baroque_Pearl_1_01",
+        "LNX_Baroque_Pearl_1_02",
+        "LNX_Baroque_Pearl_1_03",
+        "LNX_Baroque_Pearl_1_04",
+        "LNX_Baroque_Pearl_1_05",
+        "LNX_Baroque_Pearl_1_06",
+        "LNX_Baroque_Pearl_1_07",
+        "LNX_Baroque_Pearl_1_08",
+        "LNX_Baroque_Pearl_1_09",
+        "LNX_Baroque_Pearl_1_10",
+        "LNX_Baroque_Pearl_1_11",
+        "LNX_Baroque_Pearl_2_01",
+        "LNX_Baroque_Pearl_2_02",
+        "LNX_Baroque_Pearl_2_03",
+        "LNX_Baroque_Pearl_2_04",
+        "LNX_Baroque_Pearl_2_05",
+        "LNX_Baroque_Pearl_2_06",
+        "LNX_Baroque_Pearl_2_07",
+        "LNX_Baroque_Pearl_2_08",
+        "LNX_Baroque_Pearl_2_09",
+        "LNX_Baroque_Pearl_2_10",
+        "LNX_Baroque_Pearl_2_11",
+        "LNX_Baroque_Pearl_2_12",
+        "LNX_Baroque_Pearl_2_13",
+        "LNX_Continuous_Body",
+        "LNX_Draped_Gown_Skirt",
+        "LNX_High_Waist_Bodice",
+        "LNX_High_Waist_Sash",
+        "LNX_Left_Eardrop_Loop",
+        "LNX_Left_Eardrop_Pearl"
+      ],
+      "shared_between_parts": true,
+      "node_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 3,
+        "SEPARATE_COLOR": 1,
+        "MATH": 1,
+        "NORMAL_MAP": 1
+      },
+      "node_paths": [
+        "Principled BSDF",
+        "Material Output",
+        "Image Texture",
+        "Image Texture.001",
+        "Image Texture.002",
+        "Separate Color",
+        "Math",
+        "Normal Map"
+      ]
+    },
+    {
+      "name": "MAT_CHR_LNX_HeadHand",
+      "on_objects": [
+        "LNX_Cheek_Ruff_L_1",
+        "LNX_Cheek_Ruff_L_2",
+        "LNX_Cheek_Ruff_L_3",
+        "LNX_Cheek_Ruff_R_1",
+        "LNX_Cheek_Ruff_R_2",
+        "LNX_Cheek_Ruff_R_3",
+        "LNX_Continuous_Body",
+        "LNX_Ear_L",
+        "LNX_Ear_R",
+        "LNX_Eye_L",
+        "LNX_Eye_R",
+        "LNX_Head_Sculpt"
+      ],
+      "shared_between_parts": true,
+      "node_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 3,
+        "SEPARATE_COLOR": 1,
+        "MATH": 1,
+        "NORMAL_MAP": 1
+      },
+      "node_paths": [
+        "Principled BSDF",
+        "Material Output",
+        "Image Texture",
+        "Image Texture.001",
+        "Image Texture.002",
+        "Separate Color",
+        "Math",
+        "Normal Map"
+      ]
+    }
+  ],
+  "texture_count": 6,
+  "images": [
+    {
+      "name": "T_CHR_LNX_BodyOutfit_BaseColor.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "sRGB",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\LNX\\T_CHR_LNX_BodyOutfit_BaseColor.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_LNX_BodyOutfit_Mask.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\LNX\\T_CHR_LNX_BodyOutfit_Mask.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_LNX_BodyOutfit_Normal.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\LNX\\T_CHR_LNX_BodyOutfit_Normal.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_LNX_BodyOutfit"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_LNX_HeadHand_BaseColor.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "sRGB",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\LNX\\T_CHR_LNX_HeadHand_BaseColor.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_LNX_HeadHand_Mask.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\LNX\\T_CHR_LNX_HeadHand_Mask.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "placeholder": false
+    },
+    {
+      "name": "T_CHR_LNX_HeadHand_Normal.png",
+      "source": "FILE",
+      "size_px": [
+        2048,
+        2048
+      ],
+      "packed": false,
+      "packed_files": 0,
+      "colorspace": "Non-Color",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\batch_v2\\..\\exports\\batch6_v2\\textures\\LNX\\T_CHR_LNX_HeadHand_Normal.png",
+      "external_exists": true,
+      "referenced_by": [
+        "MAT_CHR_LNX_HeadHand"
+      ],
+      "placeholder": false
+    }
+  ],
+  "character_measurements": {
+    "bbox_min_m": [
+      -0.6399416,
+      -0.368,
+      0.0
+    ],
+    "bbox_max_m": [
+      0.6399416,
+      0.444,
+      1.7390444
+    ],
+    "bbox_size_m": [
+      1.2798831,
+      0.812,
+      1.7390444
+    ],
+    "root_or_body_origin_object": "LNX_Continuous_Body",
+    "root_or_body_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_center_m": [
+      0.0,
+      -0.0384074,
+      0.0
+    ],
+    "origin_minus_foot_center_m": [
+      0.0,
+      0.0384074,
+      0.0
+    ],
+    "origin_within_2cm_of_foot_center": false,
+    "ground_within_2cm_of_zero": true,
+    "expected_front_axis": "-Y",
+    "front_axis_evidence": {
+      "eye_minus_skull_center_y_m": -0.082839,
+      "inferred_axis": "-Y"
+    },
+    "root_local_axes_world": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "triangles_evaluated": 23144,
+    "key_region_intersections": {
+      "threshold_m": 0.001,
+      "abdomen_shirt_hem": {
+        "status": "estimated",
+        "penetrating_vertex_count": 2,
+        "candidate_vertex_count": 96,
+        "by_pair": [
+          {
+            "source": "LNX_Continuous_Body",
+            "target": "LNX_High_Waist_Bodice",
+            "count": 2
+          }
+        ],
+        "method": "front_projection_lower_20_percent"
+      },
+      "shoulder_mantle": {
+        "status": "not_applicable",
+        "penetrating_vertex_count": null,
+        "reason": "未识别到独立的候选表面"
+      },
+      "eyelid_eyeball": {
+        "status": "estimated",
+        "penetrating_vertex_count": 0,
+        "candidate_vertex_count": 24,
+        "open_eye_targets": [],
+        "by_pair": [
+          {
+            "source": "LNX_Head_Sculpt",
+            "target": "LNX_Eye_L",
+            "explicit_lid_group": false,
+            "count": 0
+          },
+          {
+            "source": "LNX_Head_Sculpt",
+            "target": "LNX_Eye_R",
+            "explicit_lid_group": false,
+            "count": 0
+          }
+        ],
+        "method": "closed_eye_ray_parity; eye_aabb limits fallback facial vertices"
+      },
+      "finger_palm": {
+        "status": "self_intersection_screen",
+        "penetrating_vertex_count": null,
+        "intersection_candidate_vertex_count": 0,
+        "intersecting_nonadjacent_triangle_pairs": 0,
+        "candidate_vertex_count": 1652,
+        "reason": "手指和手掌共用连续拓扑，无法定义两个独立体积；列交叠三角形关联顶点，供复核"
+      }
+    }
+  }
+}

@@ -1,0 +1,531 @@
+{
+  "source_sha256": "f59fcf0a3aeeade40a597bcb8140ce883d7479fff90a63f1dd30708426cf5c84",
+  "geometry": {
+    "character_triangles": 21838,
+    "scene_triangles": 23852,
+    "bones": 62,
+    "shape_keys": 8,
+    "unweighted": 0,
+    "nonmanifold": 0,
+    "flipped_winding": 0,
+    "degenerate_faces": 0
+  },
+  "bytes_total": 5562970,
+  "files": [
+    {
+      "atlas": "HeadHand",
+      "role": "BaseColor",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_HeadHand_BaseColor.png",
+      "pixels": "4096 × 4096",
+      "bytes": 1139113
+    },
+    {
+      "atlas": "HeadHand",
+      "role": "Normal",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_HeadHand_Normal.png",
+      "pixels": "4096 × 4096",
+      "bytes": 606321
+    },
+    {
+      "atlas": "HeadHand",
+      "role": "Mask",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_HeadHand_Mask.png",
+      "pixels": "4096 × 4096",
+      "bytes": 695025
+    },
+    {
+      "atlas": "BodyOutfit",
+      "role": "BaseColor",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_BodyOutfit_BaseColor.png",
+      "pixels": "2048 × 2048",
+      "bytes": 539273
+    },
+    {
+      "atlas": "BodyOutfit",
+      "role": "Normal",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_BodyOutfit_Normal.png",
+      "pixels": "2048 × 2048",
+      "bytes": 1553168
+    },
+    {
+      "atlas": "BodyOutfit",
+      "role": "Mask",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_BodyOutfit_Mask.png",
+      "pixels": "2048 × 2048",
+      "bytes": 419752
+    },
+    {
+      "atlas": "Eye",
+      "role": "BaseColor",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_Eye_BaseColor.png",
+      "pixels": "1024 × 1024",
+      "bytes": 139691
+    },
+    {
+      "atlas": "Eye",
+      "role": "Normal",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_Eye_Normal.png",
+      "pixels": "1024 × 1024",
+      "bytes": 4544
+    },
+    {
+      "atlas": "Eye",
+      "role": "Mask",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_Eye_Mask.png",
+      "pixels": "1024 × 1024",
+      "bytes": 12637
+    },
+    {
+      "atlas": "FurCard",
+      "role": "BaseColor",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_FurCard_BaseColor.png",
+      "pixels": "1024 × 1024",
+      "bytes": 260732
+    },
+    {
+      "atlas": "FurCard",
+      "role": "Normal",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_FurCard_Normal.png",
+      "pixels": "1024 × 1024",
+      "bytes": 148391
+    },
+    {
+      "atlas": "FurCard",
+      "role": "Mask",
+      "path": "D:\\Gemini\\Antigravity\\workspace\\BluffHouse\\Art\\Characters\\textures\\CH01_WAL\\T_CHR_WAL_FurCard_Mask.png",
+      "pixels": "1024 × 1024",
+      "bytes": 44323
+    }
+  ],
+  "uv_density": {
+    "HeadHand": {
+      "islands": 588,
+      "coverage": 0.4818565437508082,
+      "overall_px_per_m": 1290.5712095601461,
+      "part_px_per_m": {
+        "skin": 1290.5711937926117,
+        "tusk": 1290.571355180998,
+        "mustache": 1290.5708019103472
+      },
+      "max_relative_density_deviation": 3.1586773041603067e-07
+    },
+    "BodyOutfit": {
+      "islands": 919,
+      "coverage": 0.3411256326659887,
+      "overall_px_per_m": 513.7782049673758,
+      "part_px_per_m": {
+        "hat": 513.7781915848992,
+        "hat_trim": 513.7784368210629,
+        "belt": 513.7782581040153,
+        "buckle": 513.7784509028139,
+        "bracer": 513.7782798678012,
+        "trousers": 513.7782169750831,
+        "cuff": 513.7780928648533,
+        "boot": 513.7782035094727,
+        "sole": 513.7782289803929,
+        "tankard_wood": 513.7781740186736,
+        "tankard_iron": 513.7779395719169,
+        "mantle_base": 513.7781809608489,
+        "mantle_tuft": 513.7782295782068
+      },
+      "max_relative_density_deviation": 5.165564758158325e-07
+    },
+    "Eye": {
+      "islands": 12,
+      "coverage": 0.4643535761527753,
+      "overall_px_per_m": 2902.087454068775,
+      "part_px_per_m": {
+        "eye": 2902.087454068775
+      },
+      "max_relative_density_deviation": 0.0
+    },
+    "FurCard": {
+      "islands": 155,
+      "coverage": 0.3475774423106083,
+      "overall_px_per_m": 1865.094239706541,
+      "part_px_per_m": {
+        "mantle_card": 1865.0941377811494,
+        "mustache_card": 1865.0942432439808
+      },
+      "max_relative_density_deviation": 5.464892305351299e-08
+    }
+  },
+  "samples": {
+    "皮肤主色": {
+      "target_hex": "5A4A42",
+      "target_roughness": "0.52–0.74",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        91.31,
+        75.12,
+        66.87
+      ],
+      "mean_hex": "#5B4B43",
+      "roughness_mean": 0.7133,
+      "roughness_range": [
+        0.5412,
+        0.7412
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 6254315,
+      "atlases": [
+        "HeadHand"
+      ]
+    },
+    "腹部浅色": {
+      "target_hex": "8E7766",
+      "target_roughness": "0.68–0.78",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        136.2,
+        113.8,
+        97.86
+      ],
+      "mean_hex": "#887262",
+      "roughness_mean": 0.7283,
+      "roughness_range": [
+        0.6784,
+        0.7608
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 1199758,
+      "atlases": [
+        "HeadHand"
+      ]
+    },
+    "皮肤斑点": {
+      "target_hex": "382A24",
+      "target_roughness": "0.78",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        65.98,
+        51.39,
+        44.81
+      ],
+      "mean_hex": "#42332D",
+      "roughness_mean": 0.7804,
+      "roughness_range": [
+        0.7804,
+        0.7804
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 56533,
+      "atlases": [
+        "HeadHand"
+      ]
+    },
+    "獠牙": {
+      "target_hex": "D9C7A3 / 8B6D4B",
+      "target_roughness": "0.35–0.58",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        179.84,
+        156.12,
+        121.07
+      ],
+      "mean_hex": "#B49C79",
+      "roughness_mean": 0.4593,
+      "roughness_range": [
+        0.349,
+        0.5804
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 129906,
+      "atlases": [
+        "HeadHand"
+      ]
+    },
+    "口腔与唇内缘": {
+      "target_hex": "4E2326",
+      "target_roughness": "0.28–0.38",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        85.93,
+        45.55,
+        46.02
+      ],
+      "mean_hex": "#562E2E",
+      "roughness_mean": 0.3571,
+      "roughness_range": [
+        0.3098,
+        0.3804
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 20315,
+      "atlases": [
+        "HeadHand"
+      ]
+    },
+    "巩膜": {
+      "target_hex": "D8CCB8 / 8A564C",
+      "target_roughness": "0.12",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        206.32,
+        189.43,
+        170.66
+      ],
+      "mean_hex": "#CEBDAB",
+      "roughness_mean": 0.1216,
+      "roughness_range": [
+        0.1216,
+        0.1216
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 470225,
+      "atlases": [
+        "Eye"
+      ]
+    },
+    "虹膜与瞳孔": {
+      "target_hex": "8C5A1E / 2B1B10 / 0B0908",
+      "target_roughness": "虹膜 0.08，角膜 0.03",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        104.6,
+        68.92,
+        28.01
+      ],
+      "mean_hex": "#69451C",
+      "roughness_mean": 0.0784,
+      "roughness_range": [
+        0.0784,
+        0.0784
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 16723,
+      "atlases": [
+        "Eye"
+      ]
+    },
+    "毛皮披肩": {
+      "target_hex": "3E291E / C4B39A / 6F5844",
+      "target_roughness": "0.78–0.88",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        95.98,
+        74.68,
+        58.67
+      ],
+      "mean_hex": "#604B3B",
+      "roughness_mean": 0.8428,
+      "roughness_range": [
+        0.8,
+        0.8706
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 286380,
+      "atlases": [
+        "BodyOutfit",
+        "FurCard"
+      ]
+    },
+    "水手毛线帽": {
+      "target_hex": "4F1D22 / 6B3438",
+      "target_roughness": "0.88–0.94",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        83.69,
+        32.85,
+        37.68
+      ],
+      "mean_hex": "#542126",
+      "roughness_mean": 0.8886,
+      "roughness_range": [
+        0.8784,
+        0.9412
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 116773,
+      "atlases": [
+        "BodyOutfit"
+      ]
+    },
+    "皮带与挂环": {
+      "target_hex": "331F16",
+      "target_roughness": "0.45–0.68",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        51.24,
+        31.22,
+        22.01
+      ],
+      "mean_hex": "#331F16",
+      "roughness_mean": 0.4892,
+      "roughness_range": [
+        0.451,
+        0.6784
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 177886,
+      "atlases": [
+        "BodyOutfit"
+      ]
+    },
+    "黄铜扣与船锚": {
+      "target_hex": "B6863A / 4A3418",
+      "target_roughness": "0.22–0.55",
+      "target_metallic": "0.92 / 0.35",
+      "mean_srgb": [
+        149.33,
+        109.2,
+        47.69
+      ],
+      "mean_hex": "#956D30",
+      "roughness_mean": 0.355,
+      "roughness_range": [
+        0.2392,
+        0.549
+      ],
+      "metallic_mean": 0.7476,
+      "metallic_range": [
+        0.349,
+        0.9216
+      ],
+      "texel_samples": 18340,
+      "atlases": [
+        "BodyOutfit"
+      ]
+    },
+    "左右护腕": {
+      "target_hex": "A87B35 / D1A452",
+      "target_roughness": "0.28–0.46",
+      "target_metallic": "0.90 / 0.35",
+      "mean_srgb": [
+        181.42,
+        136.42,
+        62.49
+      ],
+      "mean_hex": "#B5883E",
+      "roughness_mean": 0.3476,
+      "roughness_range": [
+        0.2784,
+        0.451
+      ],
+      "metallic_mean": 0.784,
+      "metallic_range": [
+        0.3882,
+        0.902
+      ],
+      "texel_samples": 89308,
+      "atlases": [
+        "BodyOutfit"
+      ]
+    },
+    "粗布裤": {
+      "target_hex": "2F2724 / 4B3E34",
+      "target_roughness": "0.84–0.92",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        53.14,
+        44.04,
+        39.5
+      ],
+      "mean_hex": "#352C28",
+      "roughness_mean": 0.8568,
+      "roughness_range": [
+        0.8392,
+        0.9216
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 408610,
+      "atlases": [
+        "BodyOutfit"
+      ]
+    },
+    "水手皮靴": {
+      "target_hex": "241813 / 4D3F33",
+      "target_roughness": "0.40–0.88",
+      "target_metallic": "0.00",
+      "mean_srgb": [
+        57.11,
+        44.08,
+        35.48
+      ],
+      "mean_hex": "#392C23",
+      "roughness_mean": 0.6635,
+      "roughness_range": [
+        0.4,
+        0.8588
+      ],
+      "metallic_mean": 0.0,
+      "metallic_range": [
+        0.0,
+        0.0
+      ],
+      "texel_samples": 266664,
+      "atlases": [
+        "BodyOutfit"
+      ]
+    },
+    "木酒杯与铁箍": {
+      "target_hex": "4A2F1E / 3D3A38",
+      "target_roughness": "木 0.68，铁 0.42",
+      "target_metallic": "木 0.00，铁 0.85",
+      "mean_srgb": [
+        71.35,
+        49.24,
+        35.3
+      ],
+      "mean_hex": "#473123",
+      "roughness_mean": 0.6257,
+      "roughness_range": [
+        0.4196,
+        0.6784
+      ],
+      "metallic_mean": 0.1735,
+      "metallic_range": [
+        0.0,
+        0.851
+      ],
+      "texel_samples": 126104,
+      "atlases": [
+        "BodyOutfit"
+      ]
+    }
+  }
+}
