@@ -1,6 +1,5 @@
 #nullable enable
 
-using System.Collections.Generic;
 using BluffHouse.Game.Art.MeshKit;
 using BluffHouse.Game.Presentation;
 using BluffHouse.Game.Table;
@@ -53,20 +52,17 @@ namespace BluffHouse.Tools
             B25TavernDecorAndCrowdBuilder.BuildWallDecor(envRoot.transform, mats, eastX, northZ);
             B25TavernDecorAndCrowdBuilder.BuildBarStools(envRoot.transform, mats, new[] { -0.18f, 0.38f, 0.94f }, barFrontZ - 0.24f);
             B25TavernDecorAndCrowdBuilder.BuildAmbientCrowdAndBgTable(envRoot.transform, mats, BgTableCenter, barFrontZ);
-            BuildPendantLampsAndLights(envRoot.transform, mats, westX, northZ);
+            Light key = BuildPendantLampsAndLights(envRoot.transform, mats, westX, northZ);
             B2TavernFurnitureBuilder.BuildRoundTableAndChairs(envRoot.transform, mats, SeatRadius);
             B2TavernFurnitureBuilder.BuildTableProps(envRoot.transform, mats);
             B2TavernAssetKit.CombineStaticChildrenByMaterial(envRoot);
-            BuildLightProbeGroup(envRoot.transform);
 
             SeatView[] seatViews = BuildSeatedCharacters(charPrefabs);
             RevolverView revolverView = B2TavernFurnitureBuilder.BuildRevolverWithMeshKit(mats);
             Transform deckOrigin = B2TavernFurnitureBuilder.BuildDeckBoxAtOrigin(mats);
             RewireTableReferences(seatViews, revolverView, deckOrigin);
 
-            ConfigureAmbientAndBakeGi();
-            AssetDatabase.SaveAssets();
-            EditorSceneManager.SaveScene(scene, TableScenePath);
+            TavernLightingBuilder.ApplyAndBake(scene, envRoot.transform, key, seatViews, TavernLightingBuilder.B2BarProbeCenter);
             Debug.Log("[B2TavernGeometryBuilder] Rebuilt Table.unity (B2.5: 6.4x4.4x2.75, decor, crowd, GI baked).");
         }
 
@@ -177,7 +173,7 @@ namespace BluffHouse.Tools
             }
         }
 
-        private static void BuildPendantLampsAndLights(Transform parent, B2Materials m, float westX, float northZ)
+        private static Light BuildPendantLampsAndLights(Transform parent, B2Materials m, float westX, float northZ)
         {
             Mesh mainShade = B2TavernAssetKit.SaveMeshAsset(LatheMeshBuilder.Build("B2_MainLampShade", new[]
             {
@@ -196,9 +192,9 @@ namespace BluffHouse.Tools
             B2TavernFurnitureBuilder.AddStatic("MainLampShade", parent, mainShade, m.LampShade, new Vector3(0f, 2.16f, 0f), Quaternion.identity, false);
             B2TavernFurnitureBuilder.AddStatic("MainLampBulb", parent, bulb60mm, m.BulbEmissive, new Vector3(0f, 2.20f, 0f), Quaternion.identity, false);
             B2TavernFurnitureBuilder.AddStatic("MainLampCord", parent, cordMesh, m.Steel, new Vector3(0f, 2.36f, 0f), Quaternion.identity, false);
-            AddSpotLight("MainHangingLamp_2700K", parent, new Vector3(0f, 2.14f, 0f), 7.0f, 8.0f, 55f, 30f, new Color(1.0f, 0.82f, 0.62f), true);
+            Light key = TavernLightingBuilder.CreateKeyLight(parent, new Vector3(0f, 2.14f, 0f));
 
-            // 2. C5 背景小圆桌吊灯（主桌 40% 强度 = 2.8）+ 自发光球
+            // 2. C5 背景小圆桌吊灯+ 自发光球
             Vector3 bgShadePos = new Vector3(BgTableCenter.x, 2.22f, BgTableCenter.z);
             B2TavernFurnitureBuilder.AddStatic("BgTableLampShade", parent, smallShade, m.LampShade, bgShadePos, Quaternion.identity, false);
             B2TavernFurnitureBuilder.AddStatic("BgTableLampBulb", parent, bulb60mm, m.BulbEmissive, bgShadePos + new Vector3(0f, 0.03f, 0f), Quaternion.identity, false);
@@ -230,6 +226,7 @@ namespace BluffHouse.Tools
             // 7. A3 天花板 2 盏筒灯（intensity=0.6，Baked 补亮暗角）
             AddPointLight("CeilingDownlight_0", parent, new Vector3(-1.35f, RoomHeight - 0.16f, -0.65f), 0.6f, 5.5f, new Color(0.96f, 0.84f, 0.68f), LightmapBakeType.Baked);
             AddPointLight("CeilingDownlight_1", parent, new Vector3(2.85f, RoomHeight - 0.16f, -0.55f), 0.6f, 5.5f, new Color(0.96f, 0.84f, 0.68f), LightmapBakeType.Baked);
+            return key;
         }
 
         private static void AddSpotLight(string name, Transform parent, Vector3 pos, float intensity, float range, float spotAngle, float innerAngle, Color color, bool softShadow)
@@ -333,37 +330,6 @@ namespace BluffHouse.Tools
                 tso.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(tc);
             }
-        }
-
-        private static void BuildLightProbeGroup(Transform parent)
-        {
-            GameObject lpgGo = new GameObject("TableLightProbeGroup");
-            lpgGo.transform.SetParent(parent, false);
-            LightProbeGroup lpg = lpgGo.AddComponent<LightProbeGroup>();
-            List<Vector3> probes = new List<Vector3>(36);
-            float[] xs = { -1.95f, -0.50f, 1.10f, 3.20f };
-            float[] ys = { 0.50f, 1.25f, 2.15f };
-            float[] zs = { -1.10f, 0.65f, 2.35f };
-            foreach (float x in xs) foreach (float y in ys) foreach (float z in zs) probes.Add(new Vector3(x, y, z));
-            lpg.probePositions = probes.ToArray();
-        }
-
-        private static void ConfigureAmbientAndBakeGi()
-        {
-            RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.11f, 0.10f, 0.11f);
-            RenderSettings.ambientEquatorColor = new Color(0.10f, 0.085f, 0.075f);
-            RenderSettings.ambientGroundColor = new Color(0.08f, 0.07f, 0.06f);
-            RenderSettings.ambientIntensity = 1.0f;
-
-            LightingSettings? ls = AssetDatabase.LoadAssetAtPath<LightingSettings>("Assets/_Project/Settings/URP/TableLightingSettings.lighting");
-            if (ls != null)
-            {
-                ls.bakedGI = true; ls.realtimeGI = false; ls.lightmapResolution = 6f; ls.lightmapMaxSize = 1024;
-                ls.albedoBoost = 1.8f; ls.indirectScale = 1.5f; ls.maxBounces = 2;
-                Lightmapping.lightingSettings = ls;
-            }
-            Lightmapping.Bake();
         }
 
         private static void DestroyIfFound(string name)

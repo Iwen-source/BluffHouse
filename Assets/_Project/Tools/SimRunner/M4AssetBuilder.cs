@@ -35,7 +35,8 @@ namespace BluffHouse.Tools
             Shader urpUnlit = Shader.Find("Universal Render Pipeline/Unlit") ?? throw new InvalidOperationException("找不到 URP/Unlit 着色器");
 
             Material cardMat = CreateOrUpdateMaterial(CardsDir + "/Mat_CardAtlas.mat", urpUnlit, LoadTex(CardsDir + "/CardAtlas.png"), Color.white, 0f, 0f);
-            Material feltMat = CreateOrUpdateMaterial(EnvDir + "/Mat_TableFelt.mat", urpLit, LoadTex(EnvDir + "/TableFelt.png"), Color.white, 0.15f, 0f);
+            Material feltMat = CreateOrUpdateMaterial(EnvDir + "/Mat_TableFelt.mat", urpLit, LoadTex(EnvDir + "/TableFelt.png"), TavernLightingBuilder.FeltColor, TavernLightingBuilder.FeltSmoothness, 0f);
+            TavernLightingBuilder.ConfigureFelt(feltMat);
             Material woodMat = CreateOrUpdateMaterial(EnvDir + "/Mat_WoodDark.mat", urpLit, LoadTex(EnvDir + "/WoodGrain.png"), new Color(0.75f, 0.65f, 0.58f), 0.35f, 0.05f);
             Material wallMat = CreateOrUpdateMaterial(EnvDir + "/Mat_TavernWall.mat", urpLit, LoadTex(EnvDir + "/WallBrick.png"), new Color(0.85f, 0.78f, 0.72f), 0.18f, 0f);
             Material neonMat = CreateOrUpdateMaterial(EnvDir + "/Mat_NeonSign.mat", urpUnlit, LoadTex(EnvDir + "/NeonSign.png"), new Color(1.6f, 1.35f, 1.25f, 1f), 0f, 0f);

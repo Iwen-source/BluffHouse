@@ -50,6 +50,9 @@ namespace BluffHouse.Tests.EditMode
             Assert.AreEqual(2048, atlas!.width);
             Assert.AreEqual(2048, atlas.height);
 
+            const string dustMaterialPath = "Assets/_Project/Art/Environment/Mat_TavernDust.mat";
+            Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<Material>(dustMaterialPath), "缺失酒馆灰尘材质");
+
             string[] matGuids = AssetDatabase.FindAssets("t:Material", new[] { "Assets/_Project/Art" });
             Assert.GreaterOrEqual(matGuids.Length, 10, "美术材质数量异常偏少");
             for (int i = 0; i < matGuids.Length; i++)
@@ -58,8 +61,10 @@ namespace BluffHouse.Tests.EditMode
                 Material? mat = AssetDatabase.LoadAssetAtPath<Material>(path);
                 Assert.IsNotNull(mat, "材质加载失败: " + path);
                 string shaderName = mat!.shader != null ? mat.shader.name : string.Empty;
-                bool isUrp = shaderName == "Universal Render Pipeline/Lit" || shaderName == "Universal Render Pipeline/Unlit";
-                Assert.IsTrue(isUrp, "禁止使用非 URP 材质 (" + path + "): " + shaderName);
+                bool isApprovedUrpShader = path == dustMaterialPath
+                    ? shaderName == "Universal Render Pipeline/Particles/Unlit"
+                    : shaderName == "Universal Render Pipeline/Lit" || shaderName == "Universal Render Pipeline/Unlit";
+                Assert.IsTrue(isApprovedUrpShader, "材质未使用指定的 URP 着色器 (" + path + "): " + shaderName);
             }
 
             AudioBank? bank = AssetDatabase.LoadAssetAtPath<AudioBank>("Assets/_Project/Audio/AudioBank.asset");

@@ -36,8 +36,6 @@ namespace BluffHouse.Tools
         private static void BuildTableScene(M4BuiltAssets assets)
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.14f, 0.11f, 0.09f, 1f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogColor = new Color(0.06f, 0.04f, 0.04f, 1f);
@@ -47,7 +45,7 @@ namespace BluffHouse.Tools
             GameObject envRoot = new GameObject("Environment_TavernRoom");
             BuildRoomShell(envRoot.transform, assets);
             BuildRoundTableAndChairs(envRoot.transform, assets);
-            BuildLightingAndProbe(envRoot.transform, assets);
+            Light key = BuildFixtures(envRoot.transform, assets);
 
             // 2. URP 后处理 Global Volume（Bloom / Vignette / ColorAdjustments）
             GameObject volGo = new GameObject("GlobalVolume");
@@ -101,7 +99,7 @@ namespace BluffHouse.Tools
             TableController controller = controllerGo.AddComponent<TableController>();
             controller.Configure(assets.LocalizationCsv, cameraRig, handView, revolverView, eventPlayer, seats);
 
-            EditorSceneManager.SaveScene(scene, TableScenePath);
+            TavernLightingBuilder.ApplyAndBake(scene, envRoot.transform, key, seats, new Vector3(0f, 1.37f, 2.25f));
         }
 
         private static void BuildRoomShell(Transform parent, M4BuiltAssets assets)
@@ -147,24 +145,13 @@ namespace BluffHouse.Tools
             }
         }
 
-        private static void BuildLightingAndProbe(Transform parent, M4BuiltAssets assets)
+        private static Light BuildFixtures(Transform parent, M4BuiltAssets assets)
         {
-            // 1 盏悬挂吊灯（主光，Spot，暖色 2700K，0 实时阴影灯）
+            // 主吊灯外壳与灯位由旧版桌景构建器创建。
             CreateStaticCylinder("LampCord", parent, new Vector3(0f, 2.55f, 0f), new Vector3(0.02f, 0.45f, 0.02f), assets.SteelMaterial);
             CreateStaticCylinder("LampShade", parent, new Vector3(0f, 2.10f, 0f), new Vector3(0.48f, 0.14f, 0.48f), assets.BrassMaterial);
 
-            GameObject spotGo = new GameObject("MainHangingLamp_2700K");
-            spotGo.transform.SetParent(parent, false);
-            spotGo.transform.position = new Vector3(0f, 2.04f, 0f);
-            spotGo.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-            Light spot = spotGo.AddComponent<Light>();
-            spot.type = LightType.Spot;
-            spot.color = new Color(1.0f, 0.78f, 0.52f);
-            spot.intensity = 18f;
-            spot.range = 6.5f;
-            spot.spotAngle = 78f;
-            spot.shadows = LightShadows.None;
-            spot.lightmapBakeType = LightmapBakeType.Mixed;
+            Light key = TavernLightingBuilder.CreateKeyLight(parent, new Vector3(0f, 2.04f, 0f));
 
             // 2 盏装饰壁灯（点光，无实时阴影）
             Vector3[] sconces = { new Vector3(-2.75f, 1.95f, 1.4f), new Vector3(2.75f, 1.95f, 1.4f) };
@@ -183,13 +170,7 @@ namespace BluffHouse.Tools
                 pt.lightmapBakeType = LightmapBakeType.Baked;
             }
 
-            // 1 个 Reflection Probe
-            GameObject probeGo = new GameObject("TavernReflectionProbe");
-            probeGo.transform.SetParent(parent, false);
-            probeGo.transform.position = new Vector3(0f, 1.4f, 0f);
-            ReflectionProbe probe = probeGo.AddComponent<ReflectionProbe>();
-            probe.mode = ReflectionProbeMode.Baked;
-            probe.size = new Vector3(6f, 3f, 6f);
+            return key;
         }
 
         private static SeatView[] BuildSeats(M4BuiltAssets assets)
