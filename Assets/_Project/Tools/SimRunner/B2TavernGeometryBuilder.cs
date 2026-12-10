@@ -58,7 +58,7 @@ namespace BluffHouse.Tools
             B2TavernAssetKit.CombineStaticChildrenByMaterial(envRoot);
 
             SeatView[] seatViews = BuildSeatedCharacters(charPrefabs);
-            RevolverView revolverView = B2TavernFurnitureBuilder.BuildRevolverWithMeshKit(mats);
+            RevolverView revolverView = B2TavernFurnitureBuilder.BuildRevolver();
             Transform deckOrigin = B2TavernFurnitureBuilder.BuildDeckBoxAtOrigin(mats);
             RewireTableReferences(seatViews, revolverView, deckOrigin);
 

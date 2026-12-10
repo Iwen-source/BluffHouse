@@ -10,6 +10,8 @@ namespace BluffHouse.Game.Table
     {
         [SerializeField] private Transform? _gunPivot;
         [SerializeField] private Transform? _cylinderPivot;
+        [SerializeField] private Transform? _hammerPivot;
+        [SerializeField] private Transform? _triggerPivot;
         [SerializeField] private AnimationCurve _spinCurve = new AnimationCurve(
             new Keyframe(0f, 0f, 0f, 2.2f),
             new Keyframe(0.35f, 0.55f, 1.4f, 1.4f),
@@ -17,13 +19,19 @@ namespace BluffHouse.Game.Table
 
         private Vector3 _restPosition;
         private Quaternion _restRotation = Quaternion.identity;
+        private Quaternion _hammerRest = Quaternion.identity;
+        private Quaternion _triggerRest = Quaternion.identity;
         private bool _poseCaptured;
 
-        /// <summary>显式绑定枪身与弹巢节点。</summary>
-        public void Configure(Transform gunPivot, Transform cylinderPivot)
+        /// <summary>显式绑定枪身、转轮以及可选的击锤与扳机演出轴心。</summary>
+        public void Configure(Transform gunPivot, Transform cylinderPivot, Transform? hammerPivot = null,
+            Transform? triggerPivot = null)
         {
             _gunPivot = gunPivot;
             _cylinderPivot = cylinderPivot;
+            _hammerPivot = hammerPivot;
+            _triggerPivot = triggerPivot;
+            _poseCaptured = false;
             CaptureRestPose();
         }
 
@@ -63,7 +71,7 @@ namespace BluffHouse.Game.Table
             Vector3 liftPos = _restPosition + (Vector3.up * 0.10f);
             Quaternion startRot = _gunPivot.rotation;
             Vector3 startPos = _gunPivot.position;
-            float startCylAngle = _cylinderPivot != null ? _cylinderPivot.localEulerAngles.z : 0f;
+            Quaternion startCylinder = _cylinderPivot != null ? _cylinderPivot.localRotation : Quaternion.identity;
 
             float elapsed = 0f;
             while (elapsed < spinDuration)
@@ -77,7 +85,7 @@ namespace BluffHouse.Game.Table
                 if (_cylinderPivot != null)
                 {
                     float totalDeg = 1440f * _spinCurve.Evaluate(t);
-                    _cylinderPivot.localRotation = Quaternion.Euler(0f, 0f, startCylAngle + totalDeg);
+                    _cylinderPivot.localRotation = startCylinder * Quaternion.AngleAxis(totalDeg, Vector3.forward);
                 }
 
                 yield return null;
@@ -95,7 +103,9 @@ namespace BluffHouse.Game.Table
             while (elapsed < kickTime)
             {
                 elapsed += Time.unscaledDeltaTime;
-                _gunPivot.rotation = Quaternion.Slerp(baseRot, kickRot, elapsed / kickTime);
+                float t = Mathf.Clamp01(elapsed / kickTime);
+                _gunPivot.rotation = Quaternion.Slerp(baseRot, kickRot, t);
+                ApplyMechanismPose(Mathf.SmoothStep(0f, 1f, t));
                 yield return null;
             }
 
@@ -107,11 +117,21 @@ namespace BluffHouse.Game.Table
                 float k = Mathf.SmoothStep(0f, 1f, elapsed / recover);
                 _gunPivot.rotation = Quaternion.Slerp(kickRot, _restRotation, k);
                 _gunPivot.position = Vector3.Lerp(_gunPivot.position, _restPosition, k);
+                ApplyMechanismPose(1f - k);
                 yield return null;
             }
 
+            ApplyMechanismPose(0f);
             _gunPivot.position = _restPosition;
             _gunPivot.rotation = _restRotation;
+        }
+
+        private void ApplyMechanismPose(float amount)
+        {
+            if (_hammerPivot != null)
+                _hammerPivot.localRotation = _hammerRest * Quaternion.Euler(16f * amount, 0f, 0f);
+            if (_triggerPivot != null)
+                _triggerPivot.localRotation = _triggerRest * Quaternion.Euler(-10f * amount, 0f, 0f);
         }
 
         private void Awake() => CaptureRestPose();
@@ -122,6 +142,8 @@ namespace BluffHouse.Game.Table
             _poseCaptured = true;
             _restPosition = _gunPivot.position;
             _restRotation = _gunPivot.rotation;
+            if (_hammerPivot != null) _hammerRest = _hammerPivot.localRotation;
+            if (_triggerPivot != null) _triggerRest = _triggerPivot.localRotation;
         }
     }
 }

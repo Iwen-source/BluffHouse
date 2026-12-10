@@ -108,18 +108,14 @@ namespace BluffHouse.Tools
             props.transform.SetParent(parent, false);
             const float tableY = 0.76f;
 
-            Mesh chipMesh = B2TavernAssetKit.SaveMeshAsset(LatheMeshBuilder.Build("B2_PokerChip", new[]
-            {
-                new Vector2(0.00f, 0.00f), new Vector2(0.0195f, 0.00f), new Vector2(0.0195f, 0.0034f), new Vector2(0.00f, 0.0034f)
-            }, 16));
             Vector3[] stackOrigins = { new Vector3(-0.42f, tableY, -0.22f), new Vector3(-0.36f, tableY, -0.27f), new Vector3(-0.46f, tableY, -0.28f) };
             int[] stackCounts = { 8, 10, 6 };
             for (int s = 0; s < 3; s++)
             {
                 for (int c = 0; c < stackCounts[s]; c++)
                 {
-                    Vector3 p = stackOrigins[s] + new Vector3(((c % 2) - 0.5f) * 0.0012f, c * 0.0034f, 0f);
-                    AddStatic("Chip_S" + s + "_" + c, props.transform, chipMesh, m.Chips[s], p, Quaternion.identity, false);
+                    Vector3 p = stackOrigins[s] + new Vector3(((c % 2) - 0.5f) * 0.0012f, c * 0.0035f, 0f);
+                    TavernPropBuilder.AddChip(props.transform, "Chip_S" + s + "_" + c, p, s);
                 }
             }
 
@@ -130,30 +126,14 @@ namespace BluffHouse.Tools
             }, 20));
             AddStatic("Ashtray", props.transform, ashtrayMesh, m.Ashtray, new Vector3(0.42f, tableY, -0.18f), Quaternion.identity, false);
 
-            Mesh glassMesh = B2TavernAssetKit.SaveMeshAsset(LatheMeshBuilder.Build("B2_WhiskeyGlass", new[]
-            {
-                new Vector2(0.00f, 0.00f), new Vector2(0.036f, 0.00f), new Vector2(0.041f, 0.088f),
-                new Vector2(0.038f, 0.088f), new Vector2(0.033f, 0.012f), new Vector2(0.00f, 0.012f)
-            }, 20));
-            Mesh liquidMesh = B2TavernAssetKit.SaveMeshAsset(LatheMeshBuilder.Build("B2_WhiskeyLiquid", new[]
-            {
-                new Vector2(0.00f, 0.013f), new Vector2(0.032f, 0.013f), new Vector2(0.035f, 0.042f), new Vector2(0.00f, 0.042f)
-            }, 16));
-            Vector3 glassPos = new Vector3(0.36f, tableY, -0.32f);
-            AddStatic("WhiskeyLiquid", props.transform, liquidMesh, m.WhiskeyLiquid, glassPos, Quaternion.identity, false);
-            AddStatic("WhiskeyGlass", props.transform, glassMesh, m.Glass, glassPos, Quaternion.identity, false);
+            TavernPropBuilder.AddGlass(props.transform, new Vector3(0.24f, tableY, -0.35f));
 
-            // B6: 桌面 2 个烛台（黄铜座 + 0.03m 自发光小球）
-            Mesh holderMesh = B2TavernAssetKit.SaveMeshAsset(LatheMeshBuilder.Build("B25_CandleHolder", new[]
-            {
-                new Vector2(0.00f, 0.00f), new Vector2(0.038f, 0.00f), new Vector2(0.032f, 0.014f),
-                new Vector2(0.014f, 0.025f), new Vector2(0.014f, 0.070f), new Vector2(0.024f, 0.080f), new Vector2(0.00f, 0.080f)
-            }, 16));
+            // 保留原烛火模型与挂点。
             Mesh flameOrb = BuildSphereMesh("B25_CandleOrb_30mm", 0.015f, 12);
             Vector3[] candlePos = { new Vector3(-0.46f, tableY, 0.28f), new Vector3(0.46f, tableY, 0.28f) };
             for (int i = 0; i < 2; i++)
             {
-                AddStatic("CandleHolder_" + i, props.transform, holderMesh, m.Brass, candlePos[i], Quaternion.identity, false);
+                TavernPropBuilder.AddCandle(props.transform, "CandleHolder_" + i, candlePos[i]);
                 AddStatic("CandleOrb_" + i, props.transform, flameOrb, m.CandleEmissive, candlePos[i] + new Vector3(0f, 0.095f, 0f), Quaternion.identity, false);
             }
         }
@@ -168,35 +148,9 @@ namespace BluffHouse.Tools
             return deckOrigin.transform;
         }
 
-        /// <summary>使用 MeshKit 重建左轮手枪道具（杜绝硬边 Cube）。</summary>
-        public static RevolverView BuildRevolverWithMeshKit(B2Materials m)
-        {
-            GameObject root = new GameObject("RevolverProp");
-            root.transform.position = new Vector3(-0.26f, 0.788f, 0.06f);
-            GameObject gunPivot = new GameObject("GunPivot");
-            gunPivot.transform.SetParent(root.transform, false);
-
-            Mesh barrel = SaveBox("B2_RevBarrel", new Vector3(0.024f, 0.028f, 0.18f), 0.004f);
-            Mesh frame = SaveBox("B2_RevFrame", new Vector3(0.032f, 0.045f, 0.08f), 0.005f);
-            Mesh grip = SaveBox("B2_RevGrip", new Vector3(0.028f, 0.09f, 0.042f), 0.006f);
-            Mesh cyl = B2TavernAssetKit.SaveMeshAsset(LatheMeshBuilder.Build("B2_RevCylinder", new[]
-            {
-                new Vector2(0.00f, -0.026f), new Vector2(0.024f, -0.026f), new Vector2(0.024f, 0.026f), new Vector2(0.00f, 0.026f)
-            }, 18));
-
-            AddDynamic("Barrel", gunPivot.transform, barrel, m.Steel, new Vector3(0f, 0.025f, 0.11f), Quaternion.identity, true);
-            AddDynamic("Frame", gunPivot.transform, frame, m.Steel, new Vector3(0f, 0.015f, -0.01f), Quaternion.identity, true);
-            AddDynamic("Grip", gunPivot.transform, grip, m.Wood, new Vector3(0f, -0.022f, -0.06f), Quaternion.Euler(24f, 0f, 0f), true);
-
-            GameObject cylPivot = new GameObject("CylinderPivot");
-            cylPivot.transform.SetParent(gunPivot.transform, false);
-            cylPivot.transform.localPosition = new Vector3(0f, 0.022f, 0.01f);
-            AddDynamic("Cylinder", cylPivot.transform, cyl, m.Steel, Vector3.zero, Quaternion.Euler(90f, 0f, 0f), true);
-
-            RevolverView view = root.AddComponent<RevolverView>();
-            view.Configure(gunPivot.transform, cylPivot.transform);
-            return view;
-        }
+        /// <summary>构建带独立表现轴心的牌桌左轮。</summary>
+        public static RevolverView BuildRevolver() =>
+            TavernPropBuilder.BuildRevolver(new Vector3(-0.26f, 0.788f, 0.06f));
 
         /// <summary>构建高瘦/矮胖/方肩三种 Lathe 酒瓶网格。</summary>
         public static Mesh[] BuildBottleMeshes()
