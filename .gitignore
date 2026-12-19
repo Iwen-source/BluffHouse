@@ -42,5 +42,6 @@ Art/**/__pycache__/
 Art/**/renders/rejected_*/
 Art/**/work/
 Art/Characters/_thirdparty/blender_human_base_meshes/*.zip
+Art/Characters/_thirdparty/blender_human_base_meshes/human-base-meshes-bundle-v1.4.1/
 .codex-runs/
 .memsearch/
