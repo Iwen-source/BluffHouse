@@ -38,21 +38,26 @@
 
 ```mermaid
 flowchart TB
+    classDef ui fill:#1E3A8A,stroke:#60A5FA,color:#FFFFFF,stroke-width:1.5px
+    classDef steam fill:#4C1D95,stroke:#A78BFA,color:#FFFFFF,stroke-width:1.5px
+    classDef net fill:#7C2D12,stroke:#FDBA74,color:#FFFFFF,stroke-width:1.5px
+    classDef core fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,stroke-width:1.5px
+
     subgraph Presentation["表现与交互层 (UnityEngine)"]
-        UI["BluffHouse.UI<br/>主菜单 / 大厅 / 牌桌 HUD / 弹窗 / 设置"]
-        Game["BluffHouse.Game<br/>第一人称相机 / 3D 手牌与轮盘 / 混音 / 本地化 / 成就"]
+        UI["BluffHouse.UI<br/>主菜单 / 大厅 / 牌桌 HUD / 弹窗 / 设置"]:::ui
+        Game["BluffHouse.Game<br/>第一人称相机 / 3D 手牌与轮盘 / 混音 / 本地化 / 成就"]:::ui
     end
 
     subgraph Platform["平台适配层 (可选解耦)"]
-        Steam["BluffHouse.Platform.Steam<br/>Steam Lobby / SDR Transport / P2P 语音 / 成就同步"]
+        Steam["BluffHouse.Platform.Steam<br/>Steam Lobby / SDR Transport / P2P 语音 / 成就同步"]:::steam
     end
 
     subgraph Network["网络与权威同步层"]
-        Net["BluffHouse.Net<br/>Host 权威 MatchServer / ClientStateMirror<br/>小端二进制协议 / FishNet & Loopback Session"]
+        Net["BluffHouse.Net<br/>Host 权威 MatchServer / ClientStateMirror<br/>小端二进制协议 / FishNet &amp; Loopback Session"]:::net
     end
 
     subgraph Kernel["纯 C# 规则内核 (noEngineReferences = true)"]
-        Core["BluffHouse.Core<br/>MatchStateMachine / RuleValidator / RouletteService<br/>3 种 AI 大脑 / FNV-1a StateHash / ReplayRunner"]
+        Core["BluffHouse.Core<br/>MatchStateMachine / RuleValidator / RouletteService<br/>3 种 AI 大脑 / FNV-1a StateHash / ReplayRunner"]:::core
     end
 
     UI --> Game
