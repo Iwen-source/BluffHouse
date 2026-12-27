@@ -41,7 +41,6 @@ ui.table.leave,离开牌桌
 ui.table.cards_unit,张
 ui.table.seat_out,已出局
 ui.table.you_tag,你
-ui.table.banner_play,{0} 声称打出了 {1} 张 {2}
 ui.table.banner_challenge_lie,{0} 质疑 {1}：抓到撒谎！{2} 接受左轮惩罚
 ui.table.banner_challenge_truth,{0} 质疑 {1}：全为真牌！{2} 接受左轮惩罚
 ui.table.banner_roulette_safe,{0} 扣下扳机……咔哒，空枪逃生！
@@ -170,3 +169,11 @@ ui.lobby.lan_addr,局域网直连地址：{0}:{1}
 ui.lobby.copy_addr,复制地址
 ui.lobby.copied_addr,已复制直连地址：{0}:{1}
 ui.table.bot_badge,[AI]
+ui.ach.cmd_ok,命令执行成功
+ui.ach.cmd_err,命令执行失败
+char.preview.velvet_gent,丝绒绅士
+char.preview.amber_barkeep,琥珀酒保
+char.preview.cobalt_guard,钴蓝守卫
+char.preview.orchid_ace,兰花王牌
+char.preview.indigo_magus,靛蓝法师
+char.preview.brass_automaton,黄铜自动机

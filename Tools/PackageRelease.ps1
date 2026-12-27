@@ -14,6 +14,11 @@ if (-not (Test-Path $exePath)) {
 $forbidden = Get-ChildItem -Path $releaseDir -Directory -ErrorAction SilentlyContinue | Where-Object {
     $_.Name -like "*_ButDontShipItWithYourGame" -or $_.Name -like "*_DoNotShip"
 }
+$steamAppId = Join-Path $releaseDir "steam_appid.txt"
+if (Test-Path $steamAppId) {
+    throw "[PackageRelease] steam_appid.txt must never ship in a release zip: $steamAppId"
+}
+
 if ($forbidden) {
     throw "[PackageRelease] Found uncleaned DoNotShip folders in ${releaseDir}: $(($forbidden.Name) -join ', ')"
 }

@@ -8,7 +8,7 @@
 - Unity 6000.0.x LTS + URP，C# 9，.NET Standard 2.1
 - 联机：FishNet 4.x（Transport 层），Steamworks.NET 20.x
 - 测试：Unity Test Framework（NUnit），EditMode 优先
-- UI：uGUI + TextMeshPro；本地化：Unity Localization
+- UI：uGUI + TextMeshPro；本地化：自研 CSV Localizer（Assets/_Project/Settings/Localization，未引入 Unity Localization 包）
 - 版本控制：git，每个 mission 一次 commit
 
 ## 环境依赖

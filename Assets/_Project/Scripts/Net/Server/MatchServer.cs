@@ -180,6 +180,13 @@ namespace BluffHouse.Net.Server
 
         private void HandleHello(int connectionId, HelloMsg msg)
         {
+            if (_registry.TryGetSeatByConnection(connectionId, out _))
+            {
+                // 同一连接重复 Hello 会占用第二个座位并让旧座位成为孤儿，直接拒绝。
+                RejectHandshake(connectionId, "already_joined");
+                return;
+            }
+
             if (!Protocol.ProtocolVersion.IsCompatible(msg.ProtocolVersion))
             {
                 RejectHandshake(connectionId, "protocol_mismatch");

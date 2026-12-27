@@ -142,8 +142,8 @@ BluffHouse/
 │   │   ├── Audio/                     # BluffHouse.mixer、AudioBank 与合成 WAV 音效
 │   │   ├── Art/                       # 扑克图集、环境贴图、角色与道具 Prefab（建模较粗糙）
 │   │   ├── Tests/
-│   │   │   ├── EditMode/              # 62 条规则、AI、回放、本地化与脱敏单元测试
-│   │   │   └── PlayMode/              # 38 条联机同步、UDP 压测、演出流与生命周期集成测试
+│   │   │   ├── EditMode/              # 规则、AI、回放、本地化与脱敏单元测试
+│   │   │   └── PlayMode/              # 联机同步、UDP 压测、演出流与生命周期集成测试
 │   │   └── Tools/SimRunner/           # 10000 局平衡性压测器与自动化出包/场景构建工具
 │   └── ThirdParty/                    # FishNet 4.x、Steamworks.NET 20.x
 ├── Art/                               # Blender 角色/道具源文件与导出产物（Git LFS 管理）
@@ -161,7 +161,7 @@ BluffHouse/
 | **引擎与语言** | Unity `6000.0.x` LTS（URP）、C# 9、`.NET Standard 2.1` |
 | **联机与平台** | FishNet 4.x（Transport 层）、Steamworks.NET 20.x（Lobby / SDR / P2P 语音 / 成就） |
 | **UI 与本地化** | uGUI + TextMeshPro（含动态 CJK 字体回退）、中英双语实时切换 |
-| **自动化测试** | Unity Test Framework：EditMode `62/62` + PlayMode `38/38`（含真 UDP 联机与断线重连） |
+| **自动化测试** | Unity Test Framework：EditMode + PlayMode（含真 UDP 联机与断线重连；通过数以本机 Unity 运行结果为准，CI 只做静态门禁与 Core 编译） |
 | **平衡性压测** | `SimRunner` 10,000 局混合压测：`fails=0`、`avgTurns=75.58`、`avgRoulette=17.98`、`firstWin=24.40%`、`replayOk=100/100` |
 | **工程约束** | 业务 `.cs` 单文件 ≤ 400 行；C# 编译 0 error / 0 warning；Release 体积 ~47 MB（zip） |
 

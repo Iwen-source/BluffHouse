@@ -12,6 +12,12 @@ namespace BluffHouse.Net.Server
 
         private void HandleReconnect(int connectionId, ReconnectMsg msg)
         {
+            if (_registry.TryGetSeatByConnection(connectionId, out _))
+            {
+                RejectHandshake(connectionId, "already_joined");
+                return;
+            }
+
             if (!Protocol.ProtocolVersion.IsCompatible(msg.ProtocolVersion))
             {
                 RejectHandshake(connectionId, "protocol_mismatch");

@@ -70,6 +70,7 @@ namespace BluffHouse.Game.Localization
             }
 
             string[] lines = csvText.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            bool headerChecked = false;
             for (int i = 0; i < lines.Length; i++)
             {
                 string line = lines[i].Trim();
@@ -77,7 +78,11 @@ namespace BluffHouse.Game.Localization
                 int comma = line.IndexOf(',');
                 if (comma <= 0) continue;
                 string key = line.Substring(0, comma).Trim();
-                if (i == 0 && string.Equals(key, "key", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!headerChecked)
+                {
+                    headerChecked = true;
+                    if (string.Equals(key, "key", StringComparison.OrdinalIgnoreCase)) continue;
+                }
                 string val = line.Substring(comma + 1).Trim();
                 if (val.Length >= 2 && val[0] == '"' && val[val.Length - 1] == '"')
                 {
