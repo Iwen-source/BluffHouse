@@ -184,14 +184,7 @@ namespace BluffHouse.UI.Screens
 
         private IEnumerator CoLoadTableScene()
         {
-            if (!Application.CanStreamedLevelBeLoaded(TableSceneName))
-            {
-                // 场景未进 Build Settings 时必须放弃本次加载并清掉期望状态，
-                // 否则泵循环会在同一帧内无限重试 CoLoadTableScene 直接挂死。
-                Debug.LogError("[C4-SCENE] Table scene is not in Build Settings; staying on boot scene.");
-                _desiredTableScene = false;
-                yield break;
-            }
+            if (!Application.CanStreamedLevelBeLoaded(TableSceneName)) yield break;
             _tableSceneState = TableSceneState.Loading;
             TableSceneLoadCount++;
             LogSceneTransition("Unloaded->Loading (loadCount=" + TableSceneLoadCount + ")");

@@ -41,6 +41,7 @@ ui.table.leave,Leave Table
 ui.table.cards_unit, cards
 ui.table.seat_out,OUT
 ui.table.you_tag,You
+ui.table.banner_play,{0} claims {1} x {2}
 ui.table.banner_challenge_lie,{0} called {1}: LIAR CAUGHT! {2} spins the revolver
 ui.table.banner_challenge_truth,{0} called {1}: ALL HONEST! {2} spins the revolver
 ui.table.banner_roulette_safe,{0} pulled the trigger... CLICK! Survived!
@@ -169,11 +170,3 @@ ui.lobby.lan_addr,LAN Direct Address: {0}:{1}
 ui.lobby.copy_addr,Copy IP
 ui.lobby.copied_addr,Copied LAN address: {0}:{1}
 ui.table.bot_badge,[AI]
-ui.ach.cmd_ok,Command succeeded
-ui.ach.cmd_err,Command failed
-char.preview.velvet_gent,Velvet Gent
-char.preview.amber_barkeep,Amber Barkeep
-char.preview.cobalt_guard,Cobalt Guard
-char.preview.orchid_ace,Orchid Ace
-char.preview.indigo_magus,Indigo Magus
-char.preview.brass_automaton,Brass Automaton

@@ -25,14 +25,9 @@ namespace BluffHouse.Core
                 throw new ArgumentNullException(nameof(sink));
             }
 
-            if (config.PlayerCount < 2 || config.PlayerCount > 4)
+            if (config.PlayerCount < 2)
             {
-                throw new ArgumentOutOfRangeException(nameof(config), "玩家人数必须为 2-4 人。");
-            }
-
-            if (config.TurnSeconds < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(config), "单回合限时必须至少为 1 秒。");
+                throw new ArgumentOutOfRangeException(nameof(config), "玩家人数至少为 2 人。");
             }
 
             if (names.Length != config.PlayerCount)

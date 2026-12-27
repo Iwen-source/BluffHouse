@@ -60,8 +60,7 @@ namespace BluffHouse.Net.Protocol
         /// <summary>将二进制帧解码为强类型协议消息；长度非法或格式损坏时抛出 ProtocolFrameException。</summary>
         public static INetMessage Decode(byte[] frame, int offset, int count)
         {
-            if (frame == null || offset < 0 || count < HeaderSize || count > ProtocolVersion.MaxFrameBytes
-                || offset > frame.Length - count)
+            if (frame == null || count < HeaderSize || count > ProtocolVersion.MaxFrameBytes)
             {
                 throw new ProtocolFrameException("非法帧长度: " + count);
             }
@@ -76,28 +75,7 @@ namespace BluffHouse.Net.Protocol
             using (MemoryStream ms = new MemoryStream(frame, offset + HeaderSize, payloadLen, false))
             using (BinaryReader r = new BinaryReader(ms, Encoding.UTF8, false))
             {
-                INetMessage message;
-                try
-                {
-                    message = ReadPayload(r, type);
-                }
-                catch (ProtocolFrameException)
-                {
-                    throw;
-                }
-                catch (Exception ex) when (ex is EndOfStreamException || ex is IOException || ex is FormatException)
-                {
-                    // 畸形帧（截断/长度谎报）统一归为协议异常，调用方只需处理这一种并断开连接，
-                    // 不能让 EndOfStreamException 穿透到服务器/客户端消息处理里。
-                    throw new ProtocolFrameException("帧内容截断或损坏: " + ex.GetType().Name);
-                }
-
-                if (ms.Position != ms.Length)
-                {
-                    throw new ProtocolFrameException("帧包含多余尾部字节。");
-                }
-
-                return message;
+                return ReadPayload(r, type);
             }
         }
 
@@ -126,7 +104,6 @@ namespace BluffHouse.Net.Protocol
                 case HelloAckMsg m:
                     w.Write(m.Ok); w.Write(m.Seat); WriteStr(w, m.Token, 64); WriteStr(w, m.Reason, 64); break;
                 case LobbyStateMsg m:
-                    if (m.Players.Length > byte.MaxValue) throw new ProtocolFrameException("大厅玩家数超长。");
                     w.Write((byte)m.Players.Length);
                     for (int i = 0; i < m.Players.Length; i++)
                     {
@@ -261,9 +238,7 @@ namespace BluffHouse.Net.Protocol
 
         private static void WriteIntArray(BinaryWriter w, int[] arr)
         {
-            if (arr == null) throw new ProtocolFrameException("整型数组为空。");
-            if (arr.Length > byte.MaxValue) throw new ProtocolFrameException("整型数组超长: " + arr.Length);
-            int len = arr.Length;
+            int len = Math.Min(arr.Length, byte.MaxValue);
             w.Write((byte)len);
             for (int i = 0; i < len; i++) w.Write(arr[i]);
         }
@@ -278,7 +253,7 @@ namespace BluffHouse.Net.Protocol
 
         private static void WriteFixedBytes(BinaryWriter w, byte[] arr, int size)
         {
-            for (int i = 0; i < size; i++) w.Write(arr != null && i < arr.Length ? arr[i] : (byte)0);
+            for (int i = 0; i < size; i++) w.Write(i < arr.Length ? arr[i] : (byte)0);
         }
 
         private static byte[] ReadFixedBytes(BinaryReader r, int size)
@@ -291,12 +266,7 @@ namespace BluffHouse.Net.Protocol
         private static void WriteStr(BinaryWriter w, string value, int maxChars)
         {
             string safe = value ?? string.Empty;
-            if (safe.Length > maxChars)
-            {
-                int cut = maxChars;
-                if (cut > 0 && char.IsHighSurrogate(safe[cut - 1])) cut--;
-                safe = safe.Substring(0, cut);
-            }
+            if (safe.Length > maxChars) safe = safe.Substring(0, maxChars);
             byte[] bytes = Encoding.UTF8.GetBytes(safe);
             w.Write((ushort)bytes.Length);
             w.Write(bytes);
@@ -307,16 +277,8 @@ namespace BluffHouse.Net.Protocol
             ushort byteLen = r.ReadUInt16();
             if (byteLen > maxChars * 4) throw new ProtocolFrameException("字符串字节超长: " + byteLen);
             byte[] bytes = r.ReadBytes(byteLen);
-            if (bytes.Length != byteLen) throw new ProtocolFrameException("字符串字节截断。");
             string s = Encoding.UTF8.GetString(bytes);
-            if (s.Length > maxChars)
-            {
-                int cut = maxChars;
-                if (cut > 0 && char.IsHighSurrogate(s[cut - 1])) cut--;
-                s = s.Substring(0, cut);
-            }
-
-            return s;
+            return s.Length > maxChars ? s.Substring(0, maxChars) : s;
         }
     }
 }

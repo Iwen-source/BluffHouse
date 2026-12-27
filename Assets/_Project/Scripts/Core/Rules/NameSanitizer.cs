@@ -27,10 +27,7 @@ namespace BluffHouse.Core
             for (int i = 0; i < rawName!.Length; i++)
             {
                 char ch = rawName[i];
-                // '<' '>' 会被 TextMeshPro 当作富文本标签解析（昵称注入），双向控制符可伪装显示顺序，一并过滤。
-                if (char.IsControl(ch) || ch == '<' || ch == '>'
-                    || ch == '\u200B' || ch == '\u200C' || ch == '\u200D' || ch == '\uFEFF'
-                    || (ch >= '\u202A' && ch <= '\u202E') || (ch >= '\u2066' && ch <= '\u2069'))
+                if (char.IsControl(ch) || ch == '\u200B' || ch == '\u200C' || ch == '\u200D' || ch == '\uFEFF')
                 {
                     continue;
                 }
@@ -46,9 +43,7 @@ namespace BluffHouse.Core
 
             if (trimmed.Length > MaxLength)
             {
-                int cut = MaxLength;
-                if (char.IsHighSurrogate(trimmed[cut - 1])) cut--;
-                return trimmed.Substring(0, cut);
+                return trimmed.Substring(0, MaxLength);
             }
 
             return trimmed;

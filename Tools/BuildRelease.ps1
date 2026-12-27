@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Version = "0.5.0",
     [string]$ReleaseTag = "",
     [string]$UnityPath = "D:\Unity\Editors\6000.0.85f2\Editor\Unity.exe",
@@ -46,7 +46,6 @@ if (-not $SkipUnityBuild) {
         }
     }
     if ([string]::IsNullOrWhiteSpace($commitHash)) { $commitHash = "unknown" }
-    if ($commitHash -notmatch '^[A-Za-z0-9._-]+$') { throw "[BuildRelease] ReleaseTag/commit hash contains characters unsafe for generated C#: $commitHash" }
     $buildInfoPath = Join-Path $ProjectPath "Assets\_Project\Scripts\Game\Bootstrap\BuildInfo.cs"
     $buildInfoContent = @"
 #nullable enable
@@ -121,8 +120,6 @@ Get-ChildItem -Path $outDir -Directory -ErrorAction SilentlyContinue | Where-Obj
 $afterBytes = (Get-ChildItem -Path $outDir -Recurse -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
 $afterMB = [math]::Round($afterBytes / 1MB, 2)
 $savedMB = [math]::Round(($beforeBytes - $afterBytes) / 1MB, 2)
-
-Remove-Item -Force (Join-Path $outDir "steam_appid.txt") -ErrorAction SilentlyContinue
 
 $exeInfo = Get-Item $exePath
 $dllInfo = Get-Item $gameAssemblyPath

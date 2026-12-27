@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Security.Cryptography;
 using BluffHouse.Core;
 using BluffHouse.Net.Protocol;
 
@@ -52,6 +51,7 @@ namespace BluffHouse.Net.Server
         /// <summary>最大座位数。</summary>
         public const int MaxSeats = 4;
 
+        private readonly DeterministicRng _rng;
         private readonly SeatRegistration?[] _seats = new SeatRegistration?[MaxSeats];
         private readonly Dictionary<int, int> _connToSeat = new Dictionary<int, int>();
         private readonly Dictionary<string, int> _tokenToSeat = new Dictionary<string, int>();
@@ -62,8 +62,7 @@ namespace BluffHouse.Net.Server
         /// <summary>初始化客户端注册表。</summary>
         public ClientRegistry(DeterministicRng rng)
         {
-            // rng 参数保留兼容既有调用；令牌已改用密码学随机源，不再消费确定性序列。
-            if (rng == null) throw new ArgumentNullException(nameof(rng));
+            _rng = rng ?? throw new ArgumentNullException(nameof(rng));
         }
 
         /// <summary>尝试为新连接分配最小空闲座位；若同一账号重复加入则标出需踢掉的旧连接。</summary>
@@ -195,17 +194,7 @@ namespace BluffHouse.Net.Server
 
             if (HostSeat == seat)
             {
-                // 房主离开大厅后由剩余座位中最小者接任，避免房间无人能开局/踢人；
-                // 仅当房间已空时才无房主。对局中房主离开的解散规则在 MatchServer 处理。
                 HostSeat = -1;
-                for (int i = 0; i < MaxSeats; i++)
-                {
-                    if (_seats[i] != null)
-                    {
-                        HostSeat = i;
-                        break;
-                    }
-                }
             }
 
             return oldConn;
@@ -278,18 +267,9 @@ namespace BluffHouse.Net.Server
 
         private string GenerateToken(int seat)
         {
-            // 重连令牌是座位接管凭证，必须用密码学随机源，不能用可预测的确定性 RNG 序列。
-            byte[] bytes = new byte[16];
-            using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
-            {
-                rng.GetBytes(bytes);
-            }
-
-            return string.Format(
-                CultureInfo.InvariantCulture,
-                "BH{0}_{1}",
-                seat,
-                BitConverter.ToString(bytes).Replace("-", string.Empty));
+            int partA = _rng.Next(1000000);
+            int partB = _rng.Next(1000000);
+            return string.Format(CultureInfo.InvariantCulture, "BH{0}_{1:D6}{2:D6}", seat, partA, partB);
         }
     }
 }
