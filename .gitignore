@@ -14,6 +14,9 @@ Recordings/
 .vscode/
 .idea/
 *.csproj
+!Tools/CoreTests/BluffHouse.Core.Tests.csproj
+Tools/CoreTests/bin/
+Tools/CoreTests/obj/
 *.unityproj
 *.sln
 *.suo

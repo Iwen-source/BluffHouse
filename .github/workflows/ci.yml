@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    name: Core C# Unit Tests (.NET 8)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build and run BluffHouse.Core NUnit tests
+        run: dotnet test Tools/CoreTests/BluffHouse.Core.Tests.csproj --configuration Release --verbosity normal
+
+  unity-integrity:
+    name: Unity Project Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate _Project .meta pairing and JSON manifests
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, sys
+
+          errors = []
+
+          # 1. Verify .meta pairing under Assets/_Project
+          proj_root = os.path.join("Assets", "_Project")
+          for dirpath, dirnames, filenames in os.walk(proj_root):
+              fs = set(filenames)
+              ds = set(dirnames)
+              for d in dirnames:
+                  if d.startswith("."):
+                      continue
+                  if f"{d}.meta" not in fs:
+                      errors.append(f"Missing .meta for directory: {os.path.join(dirpath, d)}")
+              for f in filenames:
+                  if f.startswith(".") or f.endswith(".meta"):
+                      continue
+                  if f"{f}.meta" not in fs:
+                      errors.append(f"Missing .meta for file: {os.path.join(dirpath, f)}")
+              for f in filenames:
+                  if f.endswith(".meta"):
+                      target = f[:-5]
+                      if target not in fs and target not in ds:
+                          errors.append(f"Orphan .meta file: {os.path.join(dirpath, f)}")
+
+          # 2. Validate JSON for all _Project .asmdef and Packages/manifest.json
+          json_targets = sorted(glob.glob(os.path.join(proj_root, "**", "*.asmdef"), recursive=True))
+          for extra in ("Packages/manifest.json", "Packages/packages-lock.json"):
+              if os.path.exists(extra):
+                  json_targets.append(extra)
+          for path in json_targets:
+              try:
+                  with open(path, encoding="utf-8-sig") as fh:
+                      json.load(fh)
+              except Exception as exc:
+                  errors.append(f"Invalid JSON in {path}: {exc}")
+
+          if errors:
+              for e in errors:
+                  print(e, file=sys.stderr)
+              sys.exit(1)
+
+          print(f"Unity integrity check passed ({len(json_targets)} JSON manifests validated, 0 .meta issues).")
+          PY

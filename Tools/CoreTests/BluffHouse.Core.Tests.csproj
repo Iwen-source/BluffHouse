@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>BluffHouse.Core.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\Assets\_Project\Scripts\Core\**\*.cs" LinkBase="Core" />
+    <Compile Include="..\..\Assets\_Project\Tests\EditMode\AiBrainTests.cs" Link="Tests\AiBrainTests.cs" />
+    <Compile Include="..\..\Assets\_Project\Tests\EditMode\DeckTests.cs" Link="Tests\DeckTests.cs" />
+    <Compile Include="..\..\Assets\_Project\Tests\EditMode\EdgeCaseTests.cs" Link="Tests\EdgeCaseTests.cs" />
+    <Compile Include="..\..\Assets\_Project\Tests\EditMode\ReplayTests.cs" Link="Tests\ReplayTests.cs" />
+    <Compile Include="..\..\Assets\_Project\Tests\EditMode\RuleValidatorPhaseTests.cs" Link="Tests\RuleValidatorPhaseTests.cs" />
+    <Compile Include="..\..\Assets\_Project\Tests\EditMode\StateMachineTests.cs" Link="Tests\StateMachineTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>
